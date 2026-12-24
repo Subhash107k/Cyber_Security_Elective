@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -35,24 +35,42 @@
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Student Learning Portfolio · Days 1–4</span>
-          <h1 id="hero-title">Cybersecurity &amp; Cryptography Study Notes</h1>
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Student Learning Portfolio · Days 1–4
+          </span>
+          <h1 id="hero-title">Cybersecurity &amp; Cryptography <span class="hero-accent">Study Notes</span></h1>
           <p class="hero-lead">
             A calm, beginner-friendly record of what I studied across four classes—from core security
             principles and real-world incidents to classical ciphers, stream ciphers, Python labs, AES,
             RSA, and OpenSSL—available both on the web and as day-by-day PDF and Word notebooks.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="days/day-1.html">Start at Day 1</a>
-            <a class="btn btn-secondary" href="#notebooks">PDF &amp; Word Notebooks</a>
-            <a class="btn btn-secondary" href="references.html">Sources &amp; References</a>
+            <a class="btn btn-primary btn-lg" href="days/day-1.html">
+              <span>Start at Day 1</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#notebooks">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>PDF &amp; Word Notebooks</span>
+            </a>
+            <a class="btn btn-ghost-light btn-lg" href="references.html">Sources &amp; References</a>
           </div>
         </div>
 
         <aside class="progress-card" aria-label="Learning progress summary">
-          <h2>Study Progress</h2>
-          <p id="progress-summary-text">4 of 4 documented class days published</p>
+          <div class="progress-card-head">
+            <div>
+              <h2>Study Progress</h2>
+              <p id="progress-summary-text">4 of 4 documented class days published</p>
+            </div>
+            <span class="progress-pill">100%</span>
+          </div>
           <div class="progress-bar-track" role="progressbar" aria-label="Documented class days" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
             <div id="progress-bar-fill" class="progress-bar-fill" style="width: 100%;"></div>
           </div>
@@ -70,6 +88,12 @@
               <span class="stat-label">PDF/DOCX Files</span>
             </div>
           </div>
+          <div class="progress-quick-links" aria-label="Quick jump to class days">
+            <a href="days/day-1.html">Day 1</a>
+            <a href="days/day-2.html">Day 2</a>
+            <a href="days/day-3.html">Day 3</a>
+            <a href="days/day-4.html">Day 4</a>
+          </div>
         </aside>
       </div>
     </section>
@@ -78,6 +102,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">Structured Curriculum</span>
             <h2 id="days-heading">Four-Day Study Path</h2>
             <p class="section-subtitle">
               Each class follows the same nine-part layout: overview, studied topics, plain-English explanations,
@@ -238,10 +263,11 @@
       </div>
     </section>
 
-    <section id="notebooks" class="section" aria-labelledby="notebooks-heading">
+    <section id="notebooks" class="section section-alt" aria-labelledby="notebooks-heading">
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">Printable &amp; Editable Study Materials</span>
             <h2 id="notebooks-heading">Day-by-Day Study Notebooks (PDF &amp; Word)</h2>
             <p class="section-subtitle">
               View or download each class day as a printable A4 PDF notebook (with vector diagrams, separate review
@@ -251,17 +277,37 @@
         </div>
 
         <div class="notebook-featured">
-          <div>
-            <span class="badge badge-blue">Complete Compiled Edition</span>
-            <h3>Complete Cybersecurity &amp; Cryptography Study Notebook (Days 1–4)</h3>
-            <p>
-              All four class days combined into one polished PDF with a cover page, table of contents, all 11 vector
-              diagrams, Python &amp; OpenSSL references, answer keys, ruled note sheets, and full sources appendix.
-            </p>
+          <div class="notebook-featured-body">
+            <div class="featured-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 7h6M9 11h6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="badge badge-glass">Complete Compiled Edition</span>
+              <h3>Complete Cybersecurity &amp; Cryptography Study Notebook (Days 1–4)</h3>
+              <p>
+                All four class days combined into one polished PDF with a cover page, table of contents, all 11 vector
+                diagrams, Python &amp; OpenSSL references, answer keys, ruled note sheets, and full sources appendix.
+              </p>
+            </div>
           </div>
           <div class="notebook-actions">
-            <a class="btn btn-primary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" target="_blank" rel="noopener">View Complete PDF</a>
-            <a class="btn btn-secondary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" download>Download Complete PDF</a>
+            <a class="btn btn-primary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" target="_blank" rel="noopener">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M2.5 10s3-5.5 7.5-5.5S17.5 10 17.5 10s-3 5.5-7.5 5.5S2.5 10 2.5 10z"/>
+                <circle cx="10" cy="10" r="2.2"/>
+              </svg>
+              <span>View Complete PDF</span>
+            </a>
+            <a class="btn btn-secondary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" download>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download Complete PDF</span>
+            </a>
           </div>
         </div>
 
@@ -341,6 +387,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">Academic &amp; Engineering Standards</span>
             <h2 id="about-portfolio-heading">Portfolio Principles</h2>
             <p class="section-subtitle">
               Built to stay accurate, readable for beginners, safe to practice locally, and simple to grow after future classes.
@@ -350,6 +397,11 @@
 
         <div class="info-grid">
           <div class="info-card">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M4 6h16M4 12h10M4 18h14" stroke-linecap="round"/>
+              </svg>
+            </div>
             <h3>Plain English &amp; Clear Labels</h3>
             <p>
               Technical terms are defined the first time they appear. In real-world case studies, publicly confirmed
@@ -357,6 +409,12 @@
             </p>
           </div>
           <div class="info-card">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" stroke-linejoin="round"/>
+                <path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <h3>Safe Educational Practice</h3>
             <p>
               Every cipher script, XOR demo, and toy RSA factorization runs locally on synthetic test data. Simplified
@@ -364,6 +422,12 @@
             </p>
           </div>
           <div class="info-card">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 4l8 4-8 4-8-4 8-4z" stroke-linejoin="round"/>
+                <path d="M4 12l8 4 8-4M4 16l8 4 8-4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <h3>Ready for Day 5 &amp; Beyond</h3>
             <p>
               The site runs with plain HTML, CSS, and vanilla JavaScript—no build tools required. Adding a new class
@@ -372,7 +436,7 @@
           </div>
         </div>
 
-        <div class="callout callout-info" style="max-width: none; margin-top: 1.5rem;">
+        <div class="callout callout-info admin-notice">
           <p class="callout-title">Class Administrative Details</p>
           <p>
             Course code, instructor name, semester dates, and upcoming Day 5 syllabus:
