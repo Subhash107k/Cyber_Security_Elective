@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 — Stream Ciphers, Randomness &amp; Python Lab | Cybersecurity Learning Notes</title>
+  <meta name="description" content="Day 3 study notes covering stream ciphers, keystreams, ASCII XOR math (65 XOR 44 = 109), nonce rules, synchronous vs self-synchronizing ciphers, TRNG/PRNG/CSPRNG, entropy, one-time pad, and safe Python cryptography exercises.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Cybersecurity Learning Notes</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html">Day 1</a>
+        <a href="day-2.html">Day 2</a>
+        <a href="day-3.html" aria-current="page">Day 3</a>
+        <a href="day-4.html">Day 4</a>
+        <a href="../index.html#notebooks">Notebooks</a>
+        <a href="../references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Day Title and Short Overview -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Day 3</span>
+        </nav>
+        <span class="eyebrow">Day 3 · Stream Ciphers &amp; Python Lab</span>
+        <h1>Day 3 — Stream Ciphers, Randomness &amp; Python Lab</h1>
+        <p class="lead">
+          How stream ciphers encrypt data one byte at a time using XOR and a keystream, why a public nonce must never
+          be reused with the same key, how cryptographic randomness differs from ordinary random numbers, and safe
+          local Python exercises using the <code>cryptography</code> library.
+        </p>
+        <div class="meta-bar">
+          <span><strong>Focus:</strong> Stream Ciphers, Entropy &amp; Python <code>cryptography</code></span>
+          <span><strong>Class Date / Instructor:</strong> To be added from class notes.</span>
+          <span><strong>Labs:</strong> 4 runnable scripts in <code>labs/day-3/</code></span>
+        </div>
+        <div class="notebook-bar" aria-label="Day 3 notebook downloads">
+          <span class="notebook-bar-label">Day 3 Study Notebook:</span>
+          <a class="btn btn-primary btn-sm" href="../notebooks/pdf/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.pdf" target="_blank" rel="noopener">View PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/pdf/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.pdf" download>Download PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/docx/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.docx" download>Word (.docx)</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container day-layout">
+      <aside class="toc-sidebar" aria-label="On this page">
+        <h2 class="toc-title">On This Page</h2>
+        <ul class="toc-list">
+          <li><a href="#what-i-studied">1. What I Studied</a></li>
+          <li><a href="#stream-ciphers">2. Stream Ciphers &amp; XOR</a></li>
+          <li><a href="#xor-example">3. ASCII XOR Worked Example</a></li>
+          <li><a href="#nonce-rules">4. Key, Nonce, Counter &amp; Rules</a></li>
+          <li><a href="#sync-vs-self-sync">5. Sync vs. Self-Synchronizing</a></li>
+          <li><a href="#randomness-entropy">6. TRNG, PRNG, CSPRNG &amp; Entropy</a></li>
+          <li><a href="#otp-limits">7. One-Time Pad Limits</a></li>
+          <li><a href="#python-cryptography">8. Python <code>cryptography</code> &amp; AES-GCM</a></li>
+          <li><a href="#practical-exercise">9. Practical Python Lab</a></li>
+          <li><a href="#what-i-learned">10. What I Learned Today</a></li>
+          <li><a href="#review-questions">11. Review Questions</a></li>
+          <li><a href="#review-answers">12. Hidden Answers</a></li>
+          <li><a href="#next-class">13. Next Class Preview</a></li>
+        </ul>
+      </aside>
+
+      <article class="day-content">
+        <!-- 2. What I Studied -->
+        <section id="what-i-studied" class="content-card">
+          <h2>What I Studied</h2>
+          <ul class="studied-grid">
+            <li>What a stream cipher and keystream are</li>
+            <li>XOR operation and why encryption/decryption is reversible</li>
+            <li>One-character ASCII XOR example (<code>A = 65 ⊕ 44 = 109</code>)</li>
+            <li>Secret key, nonce, counter/position, and keystream as separate concepts</li>
+            <li>Why a nonce may be public yet must never repeat with the same key</li>
+            <li>Synchronous vs. self-synchronizing stream ciphers</li>
+            <li>TRNG, ordinary PRNG, and CSPRNG</li>
+            <li>Entropy and why long output cannot fix a weak seed</li>
+            <li>One-time pad (OTP) requirements and real-world limits</li>
+            <li>Python <code>cryptography</code> high-level (<code>Fernet</code>) and low-level (<code>hazmat</code>) APIs</li>
+            <li>AES-GCM authenticated encryption and strict nonce safety</li>
+            <li>Running local educational Python demos inside a virtual environment</li>
+          </ul>
+        </section>
+
+        <div class="callout callout-info" style="max-width: none;">
+          <p class="callout-title">Safety Scope — Local Educational Practice Only</p>
+          <p>
+            All Day 3 scripts run locally on synthetic test messages inside your own project folder. Never attempt to
+            capture traffic, crack keys, or test attacks against real Wi-Fi networks, websites, or user accounts.
+          </p>
+        </div>
+
+        <!-- 3. Explanations + 4. Diagrams -->
+        <section id="stream-ciphers" class="content-card">
+          <h2>Stream Ciphers, Keystreams, and XOR</h2>
+          <p>
+            A <strong>stream cipher</strong> encrypts plaintext continuously—one bit or one byte at a time—instead of
+            waiting to fill a fixed-size block. Inside the cipher, a <strong>keystream generator</strong> stretches a
+            secret key (combined with a unique nonce and position counter) into a long, unpredictable sequence of bytes
+            called the <strong>keystream</strong>.
+          </p>
+          <p>
+            To encrypt, the cipher combines each plaintext bit with the matching keystream bit using the
+            <strong>XOR (exclusive OR)</strong> operation, written as <code>⊕</code> in math or <code>^</code> in Python.
+            XOR outputs <code>1</code> when the two input bits are <em>different</em> and <code>0</code> when they are the <em>same</em>:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plaintext Bit (P)</th>
+                  <th>Keystream Bit (K)</th>
+                  <th>Ciphertext Bit (C = P ⊕ K)</th>
+                  <th>Decrypted Bit (C ⊕ K)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>0 ⊕ 0 = 0</code> (matches P)</td></tr>
+                <tr><td><code>0</code></td><td><code>1</code></td><td><code>1</code></td><td><code>1 ⊕ 1 = 0</code> (matches P)</td></tr>
+                <tr><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td><td><code>1 ⊕ 0 = 1</code> (matches P)</td></tr>
+                <tr><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>0 ⊕ 1 = 1</code> (matches P)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why Encrypting and Decrypting with the Same Keystream Works</h3>
+          <p>
+            XOR has two neat mathematical properties: any value XORed with itself equals zero (<code>K ⊕ K = 0</code>),
+            and any value XORed with zero stays unchanged (<code>P ⊕ 0 = P</code>). Therefore, applying the exact same
+            keystream a second time cancels itself out:
+          </p>
+          <p><span class="formula">(P ⊕ K) ⊕ K = P ⊕ (K ⊕ K) = P ⊕ 0 = P</span></p>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 720 215" width="720" height="215" role="img" aria-labelledby="stream-svg-title stream-svg-desc">
+              <title id="stream-svg-title">Stream Cipher Encryption and Decryption Architecture</title>
+              <desc id="stream-svg-desc">Secret Key, Unique Nonce, and Counter feed into a Keystream Generator, which produces keystream bytes XORed with Plaintext to form Ciphertext, and XORed again on the receiving side to recover Plaintext.</desc>
+              <!-- Inputs -->
+              <rect x="16" y="16" width="175" height="36" rx="7" fill="#0F2442"/>
+              <text x="103" y="39" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Secret Key (kept private)</text>
+
+              <rect x="16" y="62" width="175" height="36" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="103" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F2442">Nonce (public, unique)</text>
+
+              <rect x="16" y="108" width="175" height="36" rx="7" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+              <text x="103" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">Counter / Position</text>
+
+              <!-- Arrows to generator -->
+              <line x1="191" y1="34" x2="235" y2="68" stroke="#0F2442" stroke-width="2"/>
+              <line x1="191" y1="80" x2="235" y2="80" stroke="#0F2442" stroke-width="2"/>
+              <line x1="191" y1="126" x2="235" y2="92" stroke="#0F2442" stroke-width="2"/>
+
+              <!-- Generator -->
+              <rect x="238" y="48" width="166" height="64" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="321" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">Keystream Generator</text>
+              <text x="321" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#1E4273">(e.g., ChaCha20)</text>
+
+              <!-- Keystream arrow to XOR -->
+              <line x1="404" y1="80" x2="480" y2="80" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="480,75 490,80 480,85" fill="#0F2442"/>
+              <text x="444" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">Keystream K</text>
+
+              <!-- Plaintext down to XOR -->
+              <rect x="448" y="14" width="128" height="32" rx="7" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+              <text x="512" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F766E">Plaintext P</text>
+              <line x1="512" y1="46" x2="512" y2="57" stroke="#0F766E" stroke-width="2"/>
+              <polygon points="507,56 512,64 517,56" fill="#0F766E"/>
+
+              <!-- XOR Circle -->
+              <circle cx="512" cy="80" r="18" fill="#FFFFFF" stroke="#0F2442" stroke-width="2.2"/>
+              <line x1="512" y1="62" x2="512" y2="98" stroke="#0F2442" stroke-width="2"/>
+              <line x1="494" y1="80" x2="530" y2="80" stroke="#0F2442" stroke-width="2"/>
+
+              <!-- Output Ciphertext -->
+              <line x1="530" y1="80" x2="574" y2="80" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="574,75 584,80 574,85" fill="#0F2442"/>
+              <rect x="588" y="60" width="118" height="40" rx="8" fill="#0F2442"/>
+              <text x="647" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Ciphertext C</text>
+
+              <!-- Bottom note -->
+              <rect x="16" y="164" width="690" height="36" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+              <text x="361" y="187" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#92400E">Receiver generates the same Keystream K (with Key + same public Nonce + Counter) and computes C ⊕ K = P.</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 3.1:</strong> Key, nonce, counter, and keystream are four distinct pieces in a modern stream cipher.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="xor-example" class="content-card">
+          <h2>Worked One-Character ASCII XOR Example</h2>
+          <p>
+            Computers store characters as numbers using encodings like <strong>ASCII</strong> (where uppercase
+            <code>'A'</code> is decimal <code>65</code>). Let’s encrypt the single letter <code>'A'</code> with a sample
+            keystream byte of <code>44</code>, then decrypt it back.
+          </p>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 700 225" width="700" height="225" role="img" aria-labelledby="xor-svg-title xor-svg-desc">
+              <title id="xor-svg-title">Binary XOR Calculation for A = 65 and Keystream Byte 44</title>
+              <desc id="xor-svg-desc">Two side-by-side binary tables: left side shows 65 (01000001) XOR 44 (00101100) equals 109 (01101101, ASCII m); right side shows 109 XOR 44 equals 65 (ASCII A).</desc>
+
+              <!-- Encrypt panel -->
+              <rect x="16" y="16" width="320" height="192" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <text x="176" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2442">Step 1: Encrypt ('A' ⊕ 44)</text>
+              <text x="34" y="76" font-family="monospace" font-size="13.5" fill="#0F2442">Plaintext 'A' =  65 = 01000001</text>
+              <text x="34" y="104" font-family="monospace" font-size="13.5" fill="#1D4ED8">Keystream     =  44 = 00101100</text>
+              <line x1="34" y1="118" x2="316" y2="118" stroke="#0F2442" stroke-width="1.8"/>
+              <text x="34" y="144" font-family="monospace" font-size="14" font-weight="700" fill="#0F766E">Ciphertext    = 109 = 01101101</text>
+              <text x="176" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Decimal 109 is ASCII 'm' (64+32+8+4+1)</text>
+
+              <!-- Decrypt panel -->
+              <rect x="364" y="16" width="320" height="192" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <text x="524" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2442">Step 2: Decrypt (109 ⊕ 44)</text>
+              <text x="382" y="76" font-family="monospace" font-size="13.5" fill="#0F766E">Ciphertext    = 109 = 01101101</text>
+              <text x="382" y="104" font-family="monospace" font-size="13.5" fill="#1D4ED8">Keystream     =  44 = 00101100</text>
+              <line x1="382" y1="118" x2="664" y2="118" stroke="#0F2442" stroke-width="1.8"/>
+              <text x="382" y="144" font-family="monospace" font-size="14" font-weight="700" fill="#0F2442">Plaintext 'A' =  65 = 01000001</text>
+              <text x="524" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Exact original character 'A' restored!</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 3.2:</strong> Bit-by-bit XOR of <code>65</code> and <code>44</code> yields <code>109</code>; applying XOR <code>44</code> again recovers <code>65 ('A')</code>.
+            </figcaption>
+          </figure>
+
+          <div id="xor-demo" class="interactive-lab">
+            <h4>Interactive Execute &amp; Match Checker: Single-Byte ASCII XOR (Educational Toy Only)</h4>
+            <div class="lab-controls">
+              <div class="lab-field">
+                <label for="xor-char">Single ASCII Character</label>
+                <input id="xor-char" type="text" value="A" maxlength="1" style="width: 90px;" autocomplete="off">
+              </div>
+              <div class="lab-field">
+                <label for="xor-key">Keystream Byte (0–255)</label>
+                <input id="xor-key" type="number" value="44" min="0" max="255" style="width: 120px;">
+              </div>
+              <div class="lab-field">
+                <label for="xor-expected">Expected Ciphertext Byte</label>
+                <input id="xor-expected" type="number" value="109" min="0" max="255" style="width: 135px;">
+              </div>
+              <button id="xor-run-btn" class="btn btn-navy btn-sm" type="button">Execute &amp; Check Match</button>
+            </div>
+            <div id="xor-match-badge" class="match-status match-ok" aria-live="polite">MATCH ✓ Ciphertext (109) == Expected (109) &amp; Decrypt == 'A'</div>
+            <pre id="xor-output" class="lab-output" aria-live="polite">Plaintext : 'A'  =  65  = 01000001
+Keystream : key  =  44  = 00101100
+------------------------------------------
+Ciphertext: 'm'  = 109  = 01101101  (P XOR K)
+Decrypted : 'A'  =  65  = 01000001  (C XOR K)
+Encrypt Match   : [MATCH] Actual 109 == Expected 109
+Decrypt Match   : [MATCH] Recovered 'A' == Original 'A'</pre>
+          </div>
+        </section>
+
+        <section id="nonce-rules" class="content-card">
+          <h2>Secret Key, Nonce, Counter, and Keystream: Four Separate Concepts</h2>
+          <p>
+            A common beginner mistake is mixing up the secret key, the nonce, the counter, and the keystream. Each plays
+            a completely different role:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concept</th>
+                  <th>What It Is</th>
+                  <th>Secret or Public?</th>
+                  <th>Core Rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Secret Key</strong></td>
+                  <td>Long-term random secret shared by sender and receiver (e.g., 256 bits)</td>
+                  <td><strong>Strictly Secret</strong></td>
+                  <td>Generate with a CSPRNG; never hardcode or commit to Git.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nonce</strong> (“number used once”)</td>
+                  <td>A unique per-message value (e.g., 96 bits / 12 bytes in AES-GCM)</td>
+                  <td><strong>May be Public</strong> (sent with ciphertext)</td>
+                  <td><strong>Never reuse the same nonce with the same secret key</strong> when uniqueness is required.</td>
+                </tr>
+                <tr>
+                  <td><strong>Counter / Position</strong></td>
+                  <td>Internal block/byte index (<code>0, 1, 2, …</code>) inside one message</td>
+                  <td>Public / derived sequentially</td>
+                  <td>Advances cleanly so each position within a message gets fresh keystream bytes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Keystream</strong></td>
+                  <td>The output stream of pseudorandom bytes produced from Key + Nonce + Counter</td>
+                  <td><strong>Strictly Secret</strong> (never transmitted)</td>
+                  <td>Must look random and never repeat across two different plaintexts.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-danger">
+            <p class="callout-title">Why Reusing a Nonce with the Same Key Breaks Security</p>
+            <p>
+              Even though a nonce is allowed to be public, reusing the same <code>(Key, Nonce)</code> pair produces the
+              <strong>exact same keystream <code>K</code></strong> for two different messages <code>P₁</code> and <code>P₂</code>.
+              An eavesdropper who captures both ciphertexts can simply XOR them together:
+            </p>
+            <p><span class="formula">C₁ ⊕ C₂ = (P₁ ⊕ K) ⊕ (P₂ ⊕ K) = P₁ ⊕ P₂</span></p>
+            <p>
+              The secret keystream cancels out completely, leaking the XOR of the two plaintexts! In <strong>AES-GCM</strong>,
+              nonce reuse is even worse: it also lets an attacker forge valid authentication tags for fake messages.
+            </p>
+          </div>
+        </section>
+
+        <section id="sync-vs-self-sync" class="content-card">
+          <h2>Synchronous vs. Self-Synchronizing Stream Ciphers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Synchronous Stream Cipher</th>
+                  <th>Self-Synchronizing Stream Cipher</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>How keystream is generated</strong></td>
+                  <td>Depends only on key, nonce, and internal counter/state—independent of plaintext or ciphertext.</td>
+                  <td>Depends on the key and the previous <code>N</code> ciphertext bits/bytes.</td>
+                </tr>
+                <tr>
+                  <td><strong>If 1 ciphertext bit flips in transit</strong></td>
+                  <td>Only that single corresponding plaintext bit flips (no error propagation), though without an authentication tag the flip goes undetected.</td>
+                  <td>Corrupts up to <code>N</code> subsequent decrypted bits while the flipped bit passes through the shift register.</td>
+                </tr>
+                <tr>
+                  <td><strong>If a bit is dropped or inserted</strong></td>
+                  <td>Sender and receiver lose alignment for the rest of the stream unless re-synchronized.</td>
+                  <td>Automatically recovers synchronization after receiving <code>N</code> undamaged ciphertext bits.</td>
+                </tr>
+                <tr>
+                  <td><strong>Modern usage</strong></td>
+                  <td>Very common (e.g., ChaCha20, AES-CTR, AES-GCM keystream).</td>
+                  <td>Rare today; modern networks use packet framing plus authenticated encryption instead.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="randomness-entropy" class="content-card">
+          <h2>Randomness (TRNG, PRNG, CSPRNG) &amp; Entropy</h2>
+          <p>
+            Cryptography depends heavily on unpredictable numbers for keys, nonces, and salts. Not all “random” numbers
+            in programming are safe for security!
+          </p>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 720 195" width="720" height="195" role="img" aria-labelledby="rng-svg-title rng-svg-desc">
+              <title id="rng-svg-title">Comparison of TRNG, Ordinary PRNG, and CSPRNG</title>
+              <desc id="rng-svg-desc">Three cards comparing True Random Number Generators (physical noise), Ordinary PRNGs (predictable math like Python random), and CSPRNGs (OS-seeded unpredictable generators like Python secrets).</desc>
+
+              <rect x="14" y="16" width="218" height="162" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+              <text x="123" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F766E">TRNG</text>
+              <text x="123" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0F2442">True Random Generator</text>
+              <text x="123" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Uses physical noise</text>
+              <text x="123" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">(thermal/hardware jitter)</text>
+              <text x="123" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0F766E">Role: Seeds OS CSPRNGs</text>
+
+              <rect x="251" y="16" width="218" height="162" rx="10" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+              <text x="360" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#991B1B">Ordinary PRNG</text>
+              <text x="360" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0F2442">e.g., Python random</text>
+              <text x="360" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Fast deterministic math</text>
+              <text x="360" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Predictable from outputs</text>
+              <text x="360" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#991B1B">NEVER use for crypto!</text>
+
+              <rect x="488" y="16" width="218" height="162" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="597" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">CSPRNG</text>
+              <text x="597" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0F2442">e.g., Python secrets</text>
+              <text x="597" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Seeded by OS entropy</text>
+              <text x="597" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Computationally unpredictable</text>
+              <text x="597" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">Use for keys &amp; nonces</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 3.3:</strong> Use Python’s <code>secrets</code> module or <code>os.urandom()</code> (CSPRNG) for security—never Python’s <code>random</code> module.
+            </figcaption>
+          </figure>
+
+          <h3>Entropy and Why a Long Output Cannot Fix a Weak Seed</h3>
+          <p>
+            <strong>Entropy</strong> measures true unpredictability (usually in bits). A coin flip has 1 bit of entropy;
+            a properly generated 256-bit AES key has 256 bits of entropy.
+          </p>
+          <p>
+            A generator cannot create new entropy out of thin air. If someone seeds a generator with a 4-digit PIN
+            (<code>0000</code>–<code>9999</code>, only 10,000 possibilities ≈ 13.3 bits of entropy) and stretches it into
+            a 10-megabyte output, an attacker does <em>not</em> have to guess 10 megabytes—they only have to test
+            10,000 starting seeds to reproduce the entire output!
+          </p>
+        </section>
+
+        <section id="otp-limits" class="content-card">
+          <h2>The One-Time Pad (OTP): Requirements &amp; Limitations</h2>
+          <p>
+            A <strong>One-Time Pad</strong> is a theoretically unbreakable stream cipher proven mathematically by Claude
+            Shannon—<em>but only if all four strict conditions hold</em>:
+          </p>
+          <ol>
+            <li>The key is <strong>truly random</strong> (high entropy, not generated from a weak password).</li>
+            <li>The key is <strong>at least as long as the plaintext</strong>.</li>
+            <li>The key is used <strong>strictly once</strong> and then destroyed (zero reuse).</li>
+            <li>The key is kept <strong>completely secret</strong> and delivered securely to the receiver beforehand.</li>
+          </ol>
+          <p>
+            <strong>Why we rarely use OTP in everyday apps:</strong> Sharing a truly random 2 GB key beforehand just to
+            encrypt a 2 GB video is impractical, accidental reuse destroys secrecy completely, and a raw OTP still
+            provides <strong>no integrity protection</strong> (flipping ciphertext bits flips plaintext bits). Modern
+            authenticated ciphers like AES-GCM solve these practical problems safely.
+          </p>
+        </section>
+
+        <section id="python-cryptography" class="content-card">
+          <h2>Python <code>cryptography</code> Library: High-Level vs. Low-Level Interfaces</h2>
+          <p>
+            Never write your own encryption algorithm for real software. In Python, the standard, widely audited package
+            is <strong><code>cryptography</code></strong> (PyCA), which separates its API into two clear layers:
+          </p>
+          <ul>
+            <li>
+              <strong>High-Level Recipes (<code>cryptography.fernet.Fernet</code>):</strong> Safe, beginner-friendly
+              “batteries included” authenticated encryption. <code>Fernet</code> automatically generates random IVs,
+              handles padding, encrypts with AES-128-CBC, and authenticates with HMAC-SHA256—reducing footguns.
+            </li>
+            <li>
+              <strong>Low-Level Primitives (<code>cryptography.hazmat</code> — “Hazardous Materials”):</strong> Gives
+              direct access to building blocks such as <code>AESGCM</code>, <code>ChaCha20Poly1305</code>, and RSA.
+              Powerful for real protocols, but <em>you</em> are responsible for critical rules like never reusing a
+              nonce with the same key!
+            </li>
+          </ul>
+
+          <h3>AES-GCM &amp; Strict Nonce Uniqueness</h3>
+          <p>
+            <strong>AES-GCM (Galois/Counter Mode)</strong> is an <strong>AEAD</strong> (Authenticated Encryption with
+            Associated Data) mode. It encrypts data fast like a stream cipher <em>and</em> attaches an authentication tag
+            that detects even a 1-bit tamper in either the ciphertext or unencrypted metadata (called Associated Data,
+            such as a packet header). Every encryption with the same key <strong>must use a fresh 12-byte (96-bit)
+            nonce</strong> (generated via <code>os.urandom(12)</code> or a strict unique counter).
+          </p>
+        </section>
+
+        <!-- 5. Practical Exercise (Runnable Python Examples + Venv Instructions) -->
+        <section id="practical-exercise" class="content-card">
+          <h2>Practical Exercise — Safe Local Python Labs</h2>
+          <p>
+            This repository includes four runnable, commented Python scripts in <code>labs/day-3/</code>. Create and
+            activate a local virtual environment (<code>.venv</code>) first so packages stay neatly isolated inside
+            the project.
+          </p>
+
+          <div class="os-tabs" data-os-tabs>
+            <div class="os-tablist" role="tablist" aria-label="Operating system setup commands">
+              <button class="os-tab" type="button" role="tab" id="d3-tab-linux" aria-controls="d3-panel-linux" aria-selected="true">Linux / Kali</button>
+              <button class="os-tab" type="button" role="tab" id="d3-tab-win" aria-controls="d3-panel-win" aria-selected="false" tabindex="-1">Windows (PowerShell)</button>
+            </div>
+            <div id="d3-panel-linux" class="os-panel" role="tabpanel" aria-labelledby="d3-tab-linux">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>bash (Linux / Kali) — Create venv &amp; run Day 3 labs</span>
+                  <button class="copy-btn" type="button" data-copy-code>Copy</button>
+                </div>
+                <pre><code># 1. Create and activate the project virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 2. Install the audited cryptography library
+pip install -r requirements.txt
+
+# 3. Run the four safe local Day 3 scripts
+python labs/day-3/01_xor_ascii_demo.py
+python labs/day-3/02_randomness_demo.py
+python labs/day-3/03_fernet_high_level.py
+python labs/day-3/04_aes_gcm_demo.py</code></pre>
+              </div>
+            </div>
+            <div id="d3-panel-win" class="os-panel" role="tabpanel" aria-labelledby="d3-tab-win" hidden>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>PowerShell (Windows) — Create venv &amp; run Day 3 labs</span>
+                  <button class="copy-btn" type="button" data-copy-code>Copy</button>
+                </div>
+                <pre><code># 1. Create and activate the project virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2. Install the audited cryptography library
+pip install -r requirements.txt
+
+# 3. Run the four safe local Day 3 scripts
+python labs/day-3/01_xor_ascii_demo.py
+python labs/day-3/02_randomness_demo.py
+python labs/day-3/03_fernet_high_level.py
+python labs/day-3/04_aes_gcm_demo.py</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <h3>Example 1: Single-Character ASCII XOR (<code>labs/day-3/01_xor_ascii_demo.py</code>)</h3>
+          <div class="callout callout-warning">
+            <p class="callout-title">Educational Demo Only</p>
+            <p>Raw XOR with a hardcoded byte demonstrates binary mechanics only—never use it as real encryption.</p>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span>labs/day-3/01_xor_ascii_demo.py</span>
+              <button class="copy-btn" type="button" data-copy-code>Copy</button>
+            </div>
+            <pre><code>"""Day 3 Educational Demo: ASCII XOR encryption and decryption."""
+
+# Plaintext character 'A' has ASCII value 65 (binary 01000001)
+plaintext_char = "A"
+plaintext_byte = ord(plaintext_char)
+keystream_byte = 44  # Sample keystream byte (binary 00101100)
+
+# Encrypt with XOR (^)
+ciphertext_byte = plaintext_byte ^ keystream_byte
+
+# Decrypt by applying XOR with the exact same keystream byte
+recovered_byte = ciphertext_byte ^ keystream_byte
+recovered_char = chr(recovered_byte)
+
+print(f"Plaintext  : '{plaintext_char}' = {plaintext_byte:3d} = {plaintext_byte:08b}")
+print(f"Keystream  :      {keystream_byte:3d} = {keystream_byte:08b}")
+print(f"Ciphertext : '{chr(ciphertext_byte)}' = {ciphertext_byte:3d} = {ciphertext_byte:08b}")
+print(f"Decrypted  : '{recovered_char}' = {recovered_byte:3d} = {recovered_byte:08b}")
+assert recovered_char == plaintext_char</code></pre>
+          </div>
+
+          <h3>Example 2: High-Level Fernet Recipe (<code>labs/day-3/03_fernet_high_level.py</code>)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>labs/day-3/03_fernet_high_level.py</span>
+              <button class="copy-btn" type="button" data-copy-code>Copy</button>
+            </div>
+            <pre><code>"""Day 3 Lab: High-level authenticated encryption with Fernet."""
+
+from cryptography.fernet import Fernet, InvalidToken
+
+# Generate a fresh secret key using a CSPRNG (keep keys out of source control)
+key = Fernet.generate_key()
+cipher = Fernet(key)
+
+message = b"Student lab note: Fernet provides confidentiality + integrity."
+token = cipher.encrypt(message)
+decrypted = cipher.decrypt(token)
+
+print("Ciphertext token (Base64):", token.decode())
+print("Decrypted plaintext      :", decrypted.decode())
+
+# Tampering demonstration: altering one character causes verification to fail
+tampered = token[:-1] + (b"A" if token[-1:] != b"A" else b"B")
+try:
+    cipher.decrypt(tampered)
+except InvalidToken:
+    print("Tamper check passed: Fernet rejected the modified ciphertext!")</code></pre>
+          </div>
+
+          <h3>Example 3: Low-Level AES-GCM with Fresh Nonce (<code>labs/day-3/04_aes_gcm_demo.py</code>)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>labs/day-3/04_aes_gcm_demo.py</span>
+              <button class="copy-btn" type="button" data-copy-code>Copy</button>
+            </div>
+            <pre><code>"""Day 3 Lab: Low-level AEAD encryption with AES-GCM and unique 12-byte nonces."""
+
+import os
+from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+# 1. Generate a 256-bit (32-byte) secret key
+key = AESGCM.generate_key(bit_length=256)
+aesgcm = AESGCM(key)
+
+# 2. Generate a fresh 96-bit (12-byte) nonce for EACH encryption with this key
+nonce = os.urandom(12)  # Public value, but NEVER reuse with the same key!
+
+plaintext = b"Lab record: AES-GCM protects both secrecy and integrity."
+associated_data = b"record-id:day3-demo"  # Authenticated, not encrypted
+
+# 3. Encrypt (output includes ciphertext + 16-byte authentication tag)
+ciphertext = aesgcm.encrypt(nonce, plaintext, associated_data)
+
+# 4. Decrypt and verify both ciphertext and associated_data
+recovered = aesgcm.decrypt(nonce, ciphertext, associated_data)
+print("Nonce (hex)     :", nonce.hex())
+print("Ciphertext (hex):", ciphertext.hex())
+print("Recovered text  :", recovered.decode())
+
+# 5. Modifying associated_data (or ciphertext) raises InvalidTag
+try:
+    aesgcm.decrypt(nonce, ciphertext, b"record-id:tampered")
+except InvalidTag:
+    print("Integrity check passed: AES-GCM detected tampered metadata!")</code></pre>
+          </div>
+          <p>
+            Also inspect and run <code>labs/day-3/02_randomness_demo.py</code> to see why <code>random.seed(1234)</code>
+            is completely predictable while <code>secrets.token_bytes()</code> draws fresh cryptographic entropy from
+            your operating system. To execute and check all examples across Days 2–4 in one command, run:
+            <code>python labs/verify_all_examples.py</code>.
+          </p>
+        </section>
+
+        <!-- 6. What I Learned Today -->
+        <section id="what-i-learned" class="content-card">
+          <h2>What I Learned Today</h2>
+          <div class="callout callout-recap" style="max-width: none;">
+            <p class="callout-title">Day 3 Key Takeaways</p>
+            <ul>
+              <li><strong>Stream ciphers XOR plaintext with a keystream</strong>; because <code>(P ⊕ K) ⊕ K = P</code>, the same keystream encrypts and decrypts.</li>
+              <li><strong>Key, nonce, counter, and keystream are separate concepts:</strong> a nonce may be public, but reusing a nonce with the same key destroys confidentiality (and authentication in AES-GCM).</li>
+              <li><strong>Ordinary PRNGs (Python <code>random</code>) are predictable</strong>; security code must use a <strong>CSPRNG</strong> (Python <code>secrets</code> or <code>os.urandom</code>), and long output can never rescue a low-entropy seed.</li>
+              <li><strong>Use established libraries:</strong> Python’s <code>cryptography</code> provides safe high-level <code>Fernet</code> recipes and low-level <code>AESGCM</code> authenticated encryption.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7. Review Questions -->
+        <section id="review-questions" class="content-card">
+          <h2>Review Questions</h2>
+          <ol class="review-list">
+            <li>Using binary XOR, verify why <code>65 ⊕ 44 = 109</code> and why <code>109 ⊕ 44</code> returns <code>65</code>.</li>
+            <li>Does a nonce in AES-GCM need to be kept secret? What rule <em>must</em> be obeyed instead?</li>
+            <li>What happens mathematically if two plaintexts <code>P₁</code> and <code>P₂</code> are encrypted with the exact same keystream <code>K</code>?</li>
+            <li>How does a synchronous stream cipher differ from a self-synchronizing stream cipher when one bit is flipped in transit?</li>
+            <li>Why is Python’s <code>random</code> module unsafe for generating keys or tokens, and what should you use instead?</li>
+            <li>If you stretch a 4-digit PIN seed into a 1 MB random-looking file, why is the file still weak?</li>
+            <li>When should a beginner choose <code>Fernet</code> over <code>cryptography.hazmat</code> primitives like <code>AESGCM</code>?</li>
+          </ol>
+        </section>
+
+        <!-- 8. Expandable Answer Section, Hidden by Default -->
+        <section id="review-answers" class="content-card" data-answers-section>
+          <div class="answers-toolbar">
+            <h2 style="margin: 0; border: none; padding: 0;">Review Answers</h2>
+            <button class="btn btn-outline" type="button" data-toggle-all-answers aria-expanded="false">
+              Expand all answers
+            </button>
+          </div>
+          <p>Answers are hidden by default. Open any item to review the explanation.</p>
+
+          <details class="answer-item">
+            <summary>Question 1 — Binary XOR Verification (65 ⊕ 44 = 109)</summary>
+            <div class="answer-body">
+              <p>
+                <code>65 = 01000001</code> and <code>44 = 00101100</code>. Comparing each bit column (different = 1,
+                same = 0) gives <code>01101101 = 64 + 32 + 8 + 4 + 1 = 109</code>. XORing <code>01101101</code> with
+                <code>00101100</code> flips those exact bits back to <code>01000001 = 65 ('A')</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 2 — Nonce Secrecy vs. Uniqueness</summary>
+            <div class="answer-body">
+              <p>
+                No—a nonce does <strong>not</strong> need to be secret and is normally transmitted or stored alongside
+                the ciphertext. However, it <strong>must never be reused with the same secret key</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 3 — Keystream Reuse Cancellation</summary>
+            <div class="answer-body">
+              <p>
+                XORing the two ciphertexts cancels the keystream completely:
+                <code>C₁ ⊕ C₂ = (P₁ ⊕ K) ⊕ (P₂ ⊕ K) = P₁ ⊕ P₂</code>. That leaks combined plaintext structure and lets
+                attackers recover messages—and in AES-GCM it also compromises authentication.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 4 — Synchronous vs. Self-Synchronizing Bit Flip</summary>
+            <div class="answer-body">
+              <p>
+                In a <strong>synchronous</strong> stream cipher, flipping 1 ciphertext bit flips only that 1 plaintext
+                bit (no error propagation). In a <strong>self-synchronizing</strong> stream cipher, the flipped
+                ciphertext bit feeds back into the keystream state and corrupts up to <code>N</code> subsequent bits
+                before recovering.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 5 — Python random vs. secrets</summary>
+            <div class="answer-body">
+              <p>
+                Python’s <code>random</code> module uses an ordinary PRNG (Mersenne Twister) designed for simulations,
+                not security—its internal state can be predicted from observed outputs. Use Python’s <code>secrets</code>
+                module or <code>os.urandom()</code>, which call the OS CSPRNG.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 6 — Weak Seed vs. Long Output</summary>
+            <div class="answer-body">
+              <p>
+                Output length does not add entropy. A 4-digit PIN has only 10,000 possible seeds, so an attacker can
+                simply re-run the generator for each of those 10,000 seeds to recreate the entire 1 MB output.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 7 — Choosing Fernet vs. hazmat</summary>
+            <div class="answer-body">
+              <p>
+                Beginners should prefer high-level <code>Fernet</code> whenever it fits the problem because it safely
+                handles key formatting, random IVs, encryption, and HMAC integrity automatically. Use
+                <code>hazmat</code> (like <code>AESGCM</code>) only when you need custom protocol interoperability,
+                associated data, or streaming behavior—and follow nonce rules carefully.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. Next Class Preview -->
+        <section id="next-class" class="next-class-card" aria-labelledby="next-class-heading">
+          <div>
+            <h2 id="next-class-heading">Next Class: Day 4 — Block Ciphers, AES, RSA &amp; OpenSSL</h2>
+            <p>
+              Next, we explore fixed-size block ciphers (obsolete DES vs. modern AES rounds), modes of operation and
+              padding, RSA public-key encryption vs. signatures, hybrid file encryption, OpenSSL commands, and Kali
+              Linux / notebook setup.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="day-4.html">Continue to Day 4 →</a>
+        </section>
+
+        <nav class="day-pager" aria-label="Page navigation">
+          <a class="btn btn-outline" href="day-2.html">← Day 2: Classical Ciphers</a>
+          <a class="btn btn-navy" href="day-4.html">Day 4: AES, RSA &amp; OpenSSL →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cybersecurity &amp; Cryptography Learning Notes</strong><br>
+        Day 3 — Stream Ciphers, Randomness &amp; Python Lab · <a href="../references.html">View Sources &amp; References</a>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html">Day 1</a>
+        <a href="day-2.html">Day 2</a>
+        <a href="day-4.html">Day 4</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

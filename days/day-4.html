@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4 — Block Ciphers, AES, RSA &amp; OpenSSL | Cybersecurity Learning Notes</title>
+  <meta name="description" content="Day 4 study notes covering block ciphers, obsolete DES, AES key sizes and four round operations, modes and padding, RSA public/private keys, toy RSA factorization, hybrid encryption, OpenSSL beginner commands, and Kali/Windows setup.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Cybersecurity Learning Notes</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html">Day 1</a>
+        <a href="day-2.html">Day 2</a>
+        <a href="day-3.html">Day 3</a>
+        <a href="day-4.html" aria-current="page">Day 4</a>
+        <a href="../index.html#notebooks">Notebooks</a>
+        <a href="../references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Day Title and Short Overview -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Day 4</span>
+        </nav>
+        <span class="eyebrow">Day 4 · Modern Ciphers &amp; Tooling</span>
+        <h1>Day 4 — Block Ciphers, AES, RSA &amp; OpenSSL</h1>
+        <p class="lead">
+          How block ciphers transform fixed chunks of data, why DES was replaced by AES, how modes and padding work,
+          how RSA public-key encryption differs from digital signatures, why real file encryption uses hybrid schemes,
+          and practical OpenSSL and Kali/Windows lab setup commands.
+        </p>
+        <div class="meta-bar">
+          <span><strong>Focus:</strong> AES, RSA, Hybrid Encryption &amp; OpenSSL</span>
+          <span><strong>Class Date / Instructor:</strong> To be added from class notes.</span>
+          <span><strong>Labs:</strong> 3 Python scripts in <code>labs/day-4/</code> + OpenSSL CLI</span>
+        </div>
+        <div class="notebook-bar" aria-label="Day 4 notebook downloads">
+          <span class="notebook-bar-label">Day 4 Study Notebook:</span>
+          <a class="btn btn-primary btn-sm" href="../notebooks/pdf/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.pdf" target="_blank" rel="noopener">View PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/pdf/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.pdf" download>Download PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/docx/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.docx" download>Word (.docx)</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container day-layout">
+      <aside class="toc-sidebar" aria-label="On this page">
+        <h2 class="toc-title">On This Page</h2>
+        <ul class="toc-list">
+          <li><a href="#what-i-studied">1. What I Studied</a></li>
+          <li><a href="#block-ciphers-des">2. Block Ciphers &amp; DES</a></li>
+          <li><a href="#aes-overview">3. AES Sizes &amp; 4 Round Steps</a></li>
+          <li><a href="#stream-vs-block">4. Stream vs. Block Ciphers</a></li>
+          <li><a href="#modes-padding">5. Modes &amp; Padding</a></li>
+          <li><a href="#rsa-foundations">6. RSA &amp; Toy Factorization</a></li>
+          <li><a href="#public-key-workflows">7. Encryption vs. Signatures</a></li>
+          <li><a href="#hybrid-encryption">8. Hybrid File Encryption</a></li>
+          <li><a href="#openssl-commands">9. OpenSSL Beginner Commands</a></li>
+          <li><a href="#environment-setup">10. Kali/Windows &amp; Notebook Kernel</a></li>
+          <li><a href="#practical-exercise">11. Practical Exercise</a></li>
+          <li><a href="#what-i-learned">12. What I Learned Today</a></li>
+          <li><a href="#review-questions">13. Review Questions</a></li>
+          <li><a href="#review-answers">14. Hidden Answers</a></li>
+          <li><a href="#next-class">15. Next Class Preview</a></li>
+        </ul>
+      </aside>
+
+      <article class="day-content">
+        <!-- 2. What I Studied -->
+        <section id="what-i-studied" class="content-card">
+          <h2>What I Studied</h2>
+          <ul class="studied-grid">
+            <li>What a block cipher is</li>
+            <li>DES block size (64-bit), effective key size (56-bit), 16 rounds, and why DES is obsolete</li>
+            <li>AES block size (128-bit) and key sizes (128, 192, 256 bits)</li>
+            <li>AES four round operations: SubBytes, ShiftRows, MixColumns, AddRoundKey</li>
+            <li>Differences between stream ciphers and block ciphers</li>
+            <li>Modes of operation (ECB, CBC, CTR, GCM) and padding (PKCS#7)</li>
+            <li>Symmetric and asymmetric encryption examples in Python</li>
+            <li>RSA public/private keys and why small keys can be factored</li>
+            <li>Educational toy RSA factorization exercise</li>
+            <li>Correct public-key encryption vs. digital signature workflows</li>
+            <li>Why whole-file encryption uses hybrid encryption instead of direct RSA</li>
+            <li>OpenSSL beginner commands for keys, verification, and local test files</li>
+            <li>Kali Linux &amp; Windows setup + selecting <code>.venv</code> as a Jupyter notebook kernel</li>
+          </ul>
+        </section>
+
+        <!-- 3. Explanations & 4. Diagrams -->
+        <section id="block-ciphers-des" class="content-card">
+          <h2>What a Block Cipher Is &amp; Why DES Is Obsolete</h2>
+          <p>
+            A <strong>block cipher</strong> encrypts data in fixed-size chunks called <strong>blocks</strong> (for
+            example, 64 bits or 128 bits at a time) using a secret symmetric key. Inside the cipher, the data goes
+            through multiple repeated mixing cycles called <strong>rounds</strong>, so changing even a single plaintext
+            bit flips roughly half of the output bits (known as the <em>avalanche effect</em>).
+          </p>
+
+          <h3>DES (Data Encryption Standard) — Historically Important, Now Obsolete</h3>
+          <ul>
+            <li><strong>Block size:</strong> 64 bits (8 bytes).</li>
+            <li><strong>Key size:</strong> 56 effective secret bits (written as 64 bits total, where 8 bits are simple parity-check bits).</li>
+            <li><strong>Structure:</strong> 16 Feistel rounds.</li>
+          </ul>
+          <div class="callout callout-danger">
+            <p class="callout-title">Security Status — DES Is Obsolete</p>
+            <p>
+              With only 56 effective key bits (<code>2⁵⁶</code> possibilities), modern hardware can brute-force DES
+              quickly, and its small 64-bit block size leaks patterns after gigabytes of traffic. NIST officially
+              withdrew DES in 2005 and replaced it with <strong>AES</strong>. Never use DES for real systems.
+            </p>
+          </div>
+        </section>
+
+        <section id="aes-overview" class="content-card">
+          <h2>AES (Advanced Encryption Standard)</h2>
+          <p>
+            <strong>AES</strong> is today’s global standard symmetric block cipher (NIST FIPS 197). Regardless of the
+            key length you pick, AES always operates on a fixed <strong>128-bit (16-byte) block</strong>, visualized as
+            a <code>4 × 4</code> grid of bytes called the <strong>state</strong>.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>AES Variant</th>
+                  <th>Key Size</th>
+                  <th>Block Size</th>
+                  <th>Number of Rounds</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>AES-128</strong></td><td>128 bits (16 bytes)</td><td>128 bits (16 bytes)</td><td>10 rounds</td></tr>
+                <tr><td><strong>AES-192</strong></td><td>192 bits (24 bytes)</td><td>128 bits (16 bytes)</td><td>12 rounds</td></tr>
+                <tr><td><strong>AES-256</strong></td><td>256 bits (32 bytes)</td><td>128 bits (16 bytes)</td><td>14 rounds</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The Four AES Round Operations</h3>
+          <ol>
+            <li><strong>SubBytes:</strong> Replaces each byte using a carefully designed non-linear lookup table (the <em>S-box</em>) to hide simple mathematical patterns (<em>confusion</em>).</li>
+            <li><strong>ShiftRows:</strong> Cyclically shifts bytes left in each row of the 4×4 grid (row 0 shifts by 0, row 1 by 1, row 2 by 2, row 3 by 3) so bytes move across columns.</li>
+            <li><strong>MixColumns:</strong> Mathematically blends the four bytes in each column so every input byte influences every output byte in that column (<em>diffusion</em>). <em>Note: MixColumns is skipped in the final round.</em></li>
+            <li><strong>AddRoundKey:</strong> XORs the 16-byte state with a 16-byte round key expanded from the main secret key.</li>
+          </ol>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 720 170" width="720" height="170" role="img" aria-labelledby="aes-svg-title aes-svg-desc">
+              <title id="aes-svg-title">AES Single Round Pipeline: SubBytes, ShiftRows, MixColumns, AddRoundKey</title>
+              <desc id="aes-svg-desc">A left-to-right pipeline showing a 128-bit 4x4 state block flowing through SubBytes, ShiftRows, MixColumns, and AddRoundKey.</desc>
+
+              <rect x="12" y="42" width="104" height="68" rx="8" fill="#0F2442"/>
+              <text x="64" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">128-bit State</text>
+              <text x="64" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#93C5FD">(4 × 4 bytes)</text>
+
+              <line x1="116" y1="76" x2="140" y2="76" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="140,71 149,76 140,81" fill="#0F2442"/>
+
+              <rect x="152" y="42" width="118" height="68" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="211" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">1. SubBytes</text>
+              <text x="211" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">S-box lookup</text>
+
+              <line x1="270" y1="76" x2="294" y2="76" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="294,71 303,76 294,81" fill="#0F2442"/>
+
+              <rect x="306" y="42" width="118" height="68" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="365" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">2. ShiftRows</text>
+              <text x="365" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Cyclic row shift</text>
+
+              <line x1="424" y1="76" x2="448" y2="76" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="448,71 457,76 448,81" fill="#0F2442"/>
+
+              <rect x="460" y="42" width="118" height="68" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="519" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">3. MixColumns</text>
+              <text x="519" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Column diffusion*</text>
+
+              <line x1="578" y1="76" x2="594" y2="76" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="594,71 603,76 594,81" fill="#0F2442"/>
+
+              <rect x="606" y="42" width="104" height="68" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+              <text x="658" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F766E">4. AddRoundKey</text>
+              <text x="658" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">XOR round key</text>
+
+              <text x="360" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">*Repeated 10 / 12 / 14 rounds (for 128 / 192 / 256-bit keys); MixColumns is omitted on the very last round.</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 4.1:</strong> Each full AES round combines substitution, permutation, mixing, and key addition.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="stream-vs-block" class="content-card">
+          <h2>Stream Ciphers vs. Block Ciphers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Comparison</th>
+                  <th>Stream Cipher</th>
+                  <th>Block Cipher</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Unit processed</strong></td>
+                  <td>1 bit or 1 byte at a time (continuous stream)</td>
+                  <td>Fixed-size blocks (e.g., 128 bits / 16 bytes for AES)</td>
+                </tr>
+                <tr>
+                  <td><strong>Padding needed?</strong></td>
+                  <td>No — ciphertext length matches plaintext length</td>
+                  <td>Yes for ECB/CBC (e.g., PKCS#7); <em>no</em> for CTR/GCM modes</td>
+                </tr>
+                <tr>
+                  <td><strong>How it encrypts</strong></td>
+                  <td>XORs plaintext with a generated keystream</td>
+                  <td>Transforms each block through rounds of substitution &amp; permutation</td>
+                </tr>
+                <tr>
+                  <td><strong>Modern examples</strong></td>
+                  <td>ChaCha20 (often paired as ChaCha20-Poly1305)</td>
+                  <td>AES (usually used in GCM mode)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="modes-padding" class="content-card">
+          <h2>Modes of Operation &amp; Padding (Beginner Overview)</h2>
+          <p>
+            AES encrypts only one 16-byte block at a time. To encrypt a whole email or document safely, we pair AES with
+            a <strong>mode of operation</strong>:
+          </p>
+          <ul>
+            <li>
+              <strong>ECB (Electronic Codebook) — Avoid!</strong> Encrypts every 16-byte block independently with the
+              same key. Identical plaintext blocks produce identical ciphertext blocks, leaking visual or structural
+              patterns.
+            </li>
+            <li>
+              <strong>CBC (Cipher Block Chaining):</strong> XORs each plaintext block with the previous ciphertext block
+              (starting with a random <strong>IV — Initialization Vector</strong>). Hides duplicate blocks, but requires
+              <strong>padding</strong> and a separate MAC (like HMAC) for integrity.
+            </li>
+            <li>
+              <strong>CTR (Counter Mode):</strong> Turns a block cipher into a stream-like keystream generator using a
+              unique nonce + counter. Fast and needs no padding, but requires an authentication tag (like GCM) for integrity.
+            </li>
+            <li>
+              <strong>GCM (Galois/Counter Mode) — Recommended Modern Default:</strong> Combines CTR-style encryption with
+              built-in authentication (AEAD). Needs no padding and detects tampering automatically—provided you never
+              reuse a nonce with the same key.
+            </li>
+          </ul>
+          <p>
+            <strong>What is padding?</strong> Modes like CBC require input length to be an exact multiple of 16 bytes.
+            If a message is 11 bytes long, <strong>PKCS#7 padding</strong> appends five bytes each holding the value
+            <code>0x05</code> to reach 16 bytes (and strips them cleanly on decryption).
+          </p>
+        </section>
+
+        <section id="rsa-foundations" class="content-card">
+          <h2>RSA Public/Private Keys &amp; Toy Factorization</h2>
+          <p>
+            <strong>RSA</strong> (named after Rivest, Shamir, and Adleman) is a foundational asymmetric cryptosystem.
+            Each participant creates a mathematically linked pair of keys:
+          </p>
+          <ul>
+            <li><strong>Public Key <code>(n, e)</code>:</strong> Can be shared openly. Built by multiplying two secret prime numbers <code>p</code> and <code>q</code> to get modulus <code>n = p × q</code>, plus a public exponent <code>e</code> (commonly <code>65537</code>).</li>
+            <li><strong>Private Key <code>(n, d)</code>:</strong> Kept strictly secret. Computed using <code>φ(n) = (p − 1)(q − 1)</code> so that <code>(e × d) mod φ(n) = 1</code>.</li>
+          </ul>
+          <p>
+            <strong>Why RSA security depends on key size:</strong> Multiplying two huge 1024-bit primes together is
+            instant, but factoring their 2048-bit product <code>n</code> back into <code>p</code> and <code>q</code>
+            is computationally infeasible with current classical computers. That is why real systems use at least
+            <strong>2048-bit or 3072-bit RSA keys</strong> (or modern elliptic-curve keys). If <code>n</code> is small,
+            an attacker can factor it in milliseconds and recompute the private key <code>d</code>!
+          </p>
+
+          <div class="callout callout-warning">
+            <p class="callout-title">Toy RSA Factorization Exercise — Educational Only (NOT Real Security)</p>
+            <p>
+              Suppose a tiny toy public key is <code>n = 3233</code>, <code>e = 17</code>. A short Python loop tests
+              odd divisors starting at 3 and immediately discovers <code>3233 = 53 × 61</code>!
+            </p>
+            <ul>
+              <li>Recovered primes: <code>p = 61</code>, <code>q = 53</code></li>
+              <li>Euler’s totient: <code>φ(n) = (61 − 1)(53 − 1) = 60 × 52 = 3120</code></li>
+              <li>Recovered private exponent: <code>d = 17⁻¹ mod 3120 = 2753</code> (check: <code>17 × 2753 = 46801 = 15 × 3120 + 1</code>)</li>
+            </ul>
+            <p>
+              Try running <code>labs/day-4/02_rsa_toy_factor.py</code> locally to see how instantly small keys collapse—and
+              why textbook raw RSA without modern padding (OAEP/PSS) and 2048+ bit keys is never used in production.
+            </p>
+          </div>
+        </section>
+
+        <section id="public-key-workflows" class="content-card">
+          <h2>Correct Public-Key Workflow: Encryption vs. Digital Signatures</h2>
+          <p>
+            Beginners often confuse which key to use when sending a secret vs. signing a file. Memorize these two clear
+            rules:
+          </p>
+          <ul>
+            <li>
+              <strong>For Confidentiality (Encryption):</strong> Encrypt using the <strong>recipient’s public key</strong>;
+              only that recipient can decrypt using their <strong>own private key</strong>.
+            </li>
+            <li>
+              <strong>For Authenticity &amp; Integrity (Digital Signatures):</strong> The sender signs a hash of the
+              message using the <strong>sender’s private key</strong>; anyone can verify the signature using the
+              <strong>sender’s public key</strong>.
+            </li>
+          </ul>
+
+          <div class="callout callout-danger">
+            <p class="callout-title">Common Misconception — Private-Key Operations Do NOT Provide Secrecy</p>
+            <p>
+              Never think of digital signing as “encrypting with a private key for secrecy.” Because the corresponding
+              public key is <strong>public</strong>, anyone can verify or inspect a private-key-signed message. Private-key
+              operations prove <strong>who authored the data and that it was not altered</strong>—they do not hide the
+              message!
+            </p>
+          </div>
+        </section>
+
+        <section id="hybrid-encryption" class="content-card">
+          <h2>Why Whole-File Encryption Uses Hybrid Encryption</h2>
+          <p>
+            You generally <strong>cannot</strong> (and should not) encrypt a whole PDF, video, or database directly with
+            RSA. RSA is mathematically slow and strictly limited in payload size: a 2048-bit RSA key with OAEP-SHA256
+            padding can encrypt at most <strong>190 bytes</strong> of data at once!
+          </p>
+          <p>
+            Instead, real tools (TLS/HTTPS, PGP, cloud KMS, secure file transfer) use <strong>hybrid encryption</strong>:
+          </p>
+          <ol>
+            <li>Generate a fresh random symmetric key (e.g., a 256-bit <strong>AES-GCM</strong> session key).</li>
+            <li>Encrypt the entire file fast with <strong>AES-GCM</strong> using that session key and a unique 12-byte nonce.</li>
+            <li>Encrypt just the tiny 32-byte AES session key using the <strong>recipient’s RSA public key (with OAEP padding)</strong>.</li>
+            <li>Send the encrypted file, the public nonce, and the RSA-wrapped session key together.</li>
+          </ol>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 720 245" width="720" height="245" role="img" aria-labelledby="hybrid-svg-title hybrid-svg-desc">
+              <title id="hybrid-svg-title">Hybrid Encryption for Confidentiality and Digital Signatures for Authenticity</title>
+              <desc id="hybrid-svg-desc">Two side-by-side workflows: Left panel shows Hybrid Encryption where a large file is encrypted with a random AES-GCM key and that small AES key is encrypted with Bob's RSA public key; Right panel shows Digital Signing where Alice signs a SHA-256 hash with her private key and Bob verifies with Alice's public key.</desc>
+
+              <!-- Panel A: Hybrid Encryption -->
+              <rect x="12" y="14" width="342" height="218" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="183" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F2442">A. Confidentiality: Hybrid Encryption</text>
+
+              <rect x="28" y="58" width="132" height="44" rx="7" fill="#EFF6FF" stroke="#1D4ED8"/>
+              <text x="94" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F2442">Large File</text>
+              <text x="94" y="93" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">+ Fresh AES Key</text>
+
+              <line x1="160" y1="80" x2="188" y2="80" stroke="#0F2442" stroke-width="1.8"/>
+              <polygon points="188,75 196,80 188,85" fill="#0F2442"/>
+
+              <rect x="198" y="58" width="140" height="44" rx="7" fill="#0F2442"/>
+              <text x="268" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">AES-256-GCM</text>
+              <text x="268" y="93" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#93C5FD">Encrypted File + Tag</text>
+
+              <rect x="28" y="122" width="132" height="44" rx="7" fill="#F0FDFA" stroke="#0F766E"/>
+              <text x="94" y="141" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">32-byte AES Key</text>
+              <text x="94" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">+ Bob’s Public Key</text>
+
+              <line x1="160" y1="144" x2="188" y2="144" stroke="#0F2442" stroke-width="1.8"/>
+              <polygon points="188,139 196,144 188,149" fill="#0F2442"/>
+
+              <rect x="198" y="122" width="140" height="44" rx="7" fill="#1E4273"/>
+              <text x="268" y="141" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">RSA-OAEP Wrap</text>
+              <text x="268" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#DBEAFE">Encrypted AES Key</text>
+
+              <text x="183" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Bob unwraps AES key with his Private Key,</text>
+              <text x="183" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">then decrypts the large file rapidly with AES.</text>
+
+              <!-- Panel B: Digital Signature -->
+              <rect x="366" y="14" width="342" height="218" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+              <text x="537" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F766E">B. Authenticity: Digital Signature</text>
+
+              <rect x="382" y="58" width="132" height="44" rx="7" fill="#F8FAFC" stroke="#64748B"/>
+              <text x="448" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F2442">Message / File</text>
+              <text x="448" y="93" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Hash with SHA-256</text>
+
+              <line x1="514" y1="80" x2="542" y2="80" stroke="#0F2442" stroke-width="1.8"/>
+              <polygon points="542,75 550,80 542,85" fill="#0F2442"/>
+
+              <rect x="552" y="58" width="140" height="44" rx="7" fill="#FFFBEB" stroke="#B45309"/>
+              <text x="622" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Sign (RSA-PSS)</text>
+              <text x="622" y="93" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Alice’s Private Key</text>
+
+              <rect x="440" y="124" width="194" height="42" rx="7" fill="#F0FDFA" stroke="#0F766E"/>
+              <text x="537" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E">Verify with Alice’s Public Key</text>
+              <text x="537" y="159" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Proves author + zero tampering</text>
+
+              <text x="537" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Notice: The message stays readable unless</text>
+              <text x="537" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">separately encrypted for the recipient.</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 4.2:</strong> Hybrid encryption gives fast secrecy for big files; digital signatures prove authorship and integrity.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="openssl-commands" class="content-card">
+          <h2>OpenSSL Uses &amp; Beginner Commands</h2>
+          <p>
+            <strong>OpenSSL</strong> is a widely used open-source command-line toolkit and cryptographic library for
+            generating keys, inspecting TLS certificates, computing cryptographic hashes, and testing encryption or
+            digital signatures locally.
+          </p>
+          <div class="callout callout-warning">
+            <p class="callout-title">Repository Safety Rule — Never Commit Private Keys</p>
+            <p>
+              Run these local practice commands inside a temporary test folder (such as <code>sandbox_keys/</code>).
+              This repository’s <code>.gitignore</code> blocks <code>*.pem</code>, <code>*.key</code>, and
+              <code>sandbox_keys/</code> so you never accidentally publish a private key to GitHub.
+            </p>
+          </div>
+
+          <div class="os-tabs" data-os-tabs>
+            <div class="os-tablist" role="tablist" aria-label="OpenSSL commands by operating system">
+              <button class="os-tab" type="button" role="tab" id="d4-ssl-linux" aria-controls="d4-ssl-panel-linux" aria-selected="true">Linux / Kali</button>
+              <button class="os-tab" type="button" role="tab" id="d4-ssl-win" aria-controls="d4-ssl-panel-win" aria-selected="false" tabindex="-1">Windows (PowerShell / Git Bash)</button>
+            </div>
+
+            <div id="d4-ssl-panel-linux" class="os-panel" role="tabpanel" aria-labelledby="d4-ssl-linux">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>bash (Linux / Kali) — Safe OpenSSL Beginner Workflow</span>
+                  <button class="copy-btn" type="button" data-copy-code>Copy</button>
+                </div>
+                <pre><code># 0. Verify OpenSSL is installed and create a local practice directory
+openssl version
+mkdir -p sandbox_keys && cd sandbox_keys
+
+# 1. Generate a 2048-bit RSA private key (safe modern minimum for RSA)
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out bob_private.pem
+chmod 600 bob_private.pem
+
+# 2. Extract Bob's matching public key (safe to share with Alice)
+openssl pkey -in bob_private.pem -pubout -out bob_public.pem
+
+# 3. Inspect public key details (size and exponent) without exposing private values
+openssl pkey -pubin -in bob_public.pem -text -noout | head -n 5
+
+# 4. Create a tiny local test message (RSA directly encrypts only small secrets!)
+printf "SessionKey-Demo-123" > secret.txt
+
+# 5. Alice encrypts for Bob using BOB'S PUBLIC KEY with OAEP-SHA256 padding
+openssl pkeyutl -encrypt -pubin -inkey bob_public.pem \
+  -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+  -in secret.txt -out secret.enc
+
+# 6. Bob decrypts using BOB'S PRIVATE KEY
+openssl pkeyutl -decrypt -inkey bob_private.pem \
+  -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+  -in secret.enc -out secret_decrypted.txt
+cat secret_decrypted.txt && echo ""
+
+# 7. Digital signature: sign a SHA-256 digest with private key &amp; verify with public key
+openssl dgst -sha256 -sign bob_private.pem -out secret.sig secret.txt
+openssl dgst -sha256 -verify bob_public.pem -signature secret.sig secret.txt</code></pre>
+              </div>
+            </div>
+
+            <div id="d4-ssl-panel-win" class="os-panel" role="tabpanel" aria-labelledby="d4-ssl-win" hidden>
+              <p style="margin-top: 0;">
+                Windows does not always include <code>openssl</code> in default PowerShell PATH. Install OpenSSL
+                (for example, via Git for Windows — which includes OpenSSL in <em>Git Bash</em> — or
+                <code>winget install ShiningLight.OpenSSL.Light</code>), or use WSL/Kali Linux.
+              </p>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>PowerShell (Windows) — Safe OpenSSL Beginner Workflow</span>
+                  <button class="copy-btn" type="button" data-copy-code>Copy</button>
+                </div>
+                <pre><code># 0. Verify OpenSSL is available and create a local practice directory
+openssl version
+New-Item -ItemType Directory -Force -Path sandbox_keys | Out-Null
+Set-Location sandbox_keys
+
+# 1. Generate a 2048-bit RSA private key
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out bob_private.pem
+
+# 2. Extract Bob's public key
+openssl pkey -in bob_private.pem -pubout -out bob_public.pem
+
+# 3. Create a tiny local test message (ASCII without trailing BOM)
+[System.IO.File]::WriteAllText("$PWD\secret.txt", "SessionKey-Demo-123")
+
+# 4. Encrypt with Bob's PUBLIC key using OAEP-SHA256
+openssl pkeyutl -encrypt -pubin -inkey bob_public.pem `
+  -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 `
+  -in secret.txt -out secret.enc
+
+# 5. Decrypt with Bob's PRIVATE key
+openssl pkeyutl -decrypt -inkey bob_private.pem `
+  -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 `
+  -in secret.enc -out secret_decrypted.txt
+Get-Content secret_decrypted.txt
+
+# 6. Sign with private key and verify with public key
+openssl dgst -sha256 -sign bob_private.pem -out secret.sig secret.txt
+openssl dgst -sha256 -verify bob_public.pem -signature secret.sig secret.txt</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <h4>What Each OpenSSL Command Does</h4>
+          <ul>
+            <li><code>openssl genpkey</code>: Modern command for generating private keys cleanly across algorithms (preferred over legacy <code>genrsa</code>).</li>
+            <li><code>openssl pkey -pubout</code>: Extracts only the shareable public key from a private key file.</li>
+            <li><code>openssl pkeyutl -encrypt / -decrypt</code>: Performs public-key operations with explicit safe <code>oaep</code> + <code>sha256</code> padding.</li>
+            <li><code>openssl dgst -sha256 -sign / -verify</code>: Computes a SHA-256 hash and creates or checks a digital signature (prints <code>Verified OK</code> when valid).</li>
+          </ul>
+        </section>
+
+        <section id="environment-setup" class="content-card">
+          <h2>Kali Linux &amp; Windows Lab Setup + Jupyter Notebook Kernel</h2>
+          <p>
+            Below are clean, side-by-side commands to prepare Python, <code>pip</code>, <code>venv</code>, OpenSSL,
+            Git, and the <code>cryptography</code> library, and then register your project’s virtual environment as a
+            Jupyter notebook kernel.
+          </p>
+
+          <div class="os-tabs" data-os-tabs>
+            <div class="os-tablist" role="tablist" aria-label="Environment setup by operating system">
+              <button class="os-tab" type="button" role="tab" id="d4-env-kali" aria-controls="d4-env-panel-kali" aria-selected="true">Kali Linux / Debian</button>
+              <button class="os-tab" type="button" role="tab" id="d4-env-win" aria-controls="d4-env-panel-win" aria-selected="false" tabindex="-1">Windows (PowerShell)</button>
+            </div>
+
+            <div id="d4-env-panel-kali" class="os-panel" role="tabpanel" aria-labelledby="d4-env-kali">
+              <div class="code-block">
+                <div class="code-header">
+                  <span>bash (Kali Linux) — Core tools, venv, cryptography &amp; Jupyter kernel</span>
+                  <button class="copy-btn" type="button" data-copy-code>Copy</button>
+                </div>
+                <pre><code># 1. Update package lists and ensure core tools are installed
+sudo apt update
+sudo apt install -y python3 python3-pip python3-venv openssl git
+
+# 2. Check versions
+python3 --version
+openssl version
+git --version
+
+# 3. Inside your project folder, create and activate .venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 4. Upgrade pip inside .venv and install cryptography (+ ipykernel for notebooks)
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pip install ipykernel jupyterlab
+
+# 5. Register .venv as a selectable Jupyter notebook kernel
+python -m ipykernel install --user --name cyber-elective \
+  --display-name "Python (Cyber Elective .venv)"</code></pre>
+              </div>
+            </div>
+
+            <div id="d4-env-panel-win" class="os-panel" role="tabpanel" aria-labelledby="d4-env-win" hidden>
+              <div class="code-block">
+                <div class="code-header">
+                  <span>PowerShell (Windows) — Core tools, venv, cryptography &amp; Jupyter kernel</span>
+                  <button class="copy-btn" type="button" data-copy-code>Copy</button>
+                </div>
+                <pre><code># 1. Verify Python and Git (install from python.org and git-scm.com if missing)
+python --version
+git --version
+
+# 2. Inside your project folder, create and activate .venv
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# (If PowerShell blocks script activation once, allow scripts for current user:)
+# Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+# 3. Upgrade pip inside .venv and install cryptography (+ ipykernel for notebooks)
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pip install ipykernel jupyterlab
+
+# 4. Register .venv as a selectable Jupyter notebook kernel
+python -m ipykernel install --user --name cyber-elective `
+  --display-name "Python (Cyber Elective .venv)"</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <h3>How to Select the Virtual Environment as a Notebook Kernel</h3>
+          <ul>
+            <li><strong>In JupyterLab / Jupyter Notebook:</strong> Run <code>jupyter lab</code> from inside the activated <code>.venv</code>, open your notebook, click the kernel name in the top-right corner (or <em>Kernel → Change Kernel</em>), and select <strong>Python (Cyber Elective .venv)</strong>.</li>
+            <li><strong>In VS Code:</strong> Open any <code>.ipynb</code> notebook, click <strong>Select Kernel</strong> in the top-right corner, choose <strong>Python Environments</strong>, and pick your project’s <code>.venv</code> interpreter.</li>
+            <li><strong>Quick verification cell:</strong> Run <code>import sys, cryptography; print(sys.executable, cryptography.__version__)</code> to confirm the notebook is truly using <code>.venv</code>.</li>
+          </ul>
+        </section>
+
+        <!-- 5. Practical Exercise -->
+        <section id="practical-exercise" class="content-card">
+          <h2>Practical Exercise — Day 4 Runnable Python Labs</h2>
+          <p>
+            With your project <code>.venv</code> active and <code>cryptography</code> installed, run the three safe local
+            Day 4 scripts:
+          </p>
+          <ul>
+            <li><code>labs/day-4/01_aes_cbc_gcm_demo.py</code> — Shows PKCS#7 padding with AES-CBC vs. modern padding-free authenticated AES-GCM.</li>
+            <li><code>labs/day-4/02_rsa_toy_factor.py</code> — <em>Educational only:</em> factors tiny RSA modulus <code>n = 3233</code> into <code>53 × 61</code> and recovers private exponent <code>d = 2753</code>.</li>
+            <li><code>labs/day-4/03_hybrid_encryption.py</code> — Demonstrates correct hybrid encryption (AES-256-GCM + RSA-2048-OAEP) plus an RSA-PSS digital signature.</li>
+          </ul>
+
+          <div id="rsa-toy-demo" class="interactive-lab">
+            <h4>Interactive Execute &amp; Match Checker: Toy RSA Factorization (Educational Only — NOT Real Security)</h4>
+            <div class="lab-controls">
+              <div class="lab-field">
+                <label for="rsa-n">Toy Modulus n (p × q)</label>
+                <input id="rsa-n" type="number" value="3233" min="15" max="1000000" style="width: 125px;">
+              </div>
+              <div class="lab-field">
+                <label for="rsa-e">Public Exponent e</label>
+                <input id="rsa-e" type="number" value="17" min="3" max="65537" style="width: 110px;">
+              </div>
+              <div class="lab-field">
+                <label for="rsa-m">Message Integer m (&lt; n)</label>
+                <input id="rsa-m" type="number" value="65" min="1" max="999999" style="width: 125px;">
+              </div>
+              <button id="rsa-run-btn" class="btn btn-navy btn-sm" type="button">Execute &amp; Check Match</button>
+            </div>
+            <div id="rsa-match-badge" class="match-status match-ok" aria-live="polite">ALL 3 CHECKS MATCH ✓ (n factored, d valid, decrypted m == 65)</div>
+            <pre id="rsa-output" class="lab-output" aria-live="polite">Factored primes  : p = 53, q = 61  [MATCH: 53 × 61 == 3233]
+Totient φ(n)     : (53 - 1) × (61 - 1) = 3120
+Recovered key d  : 2753  [MATCH: (17 × 2753) mod 3120 == 1]
+Encrypt (m^e%n)  : 65^17 mod 3233 = 2790
+Decrypt (c^d%n)  : 2790^2753 mod 3233 = 65  [MATCH: Recovered == Original]</pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Run Day 4 Python Labs &amp; All-Day Match Verifier (inside .venv)</span>
+              <button class="copy-btn" type="button" data-copy-code>Copy</button>
+            </div>
+            <pre><code>python labs/day-4/01_aes_cbc_gcm_demo.py
+python labs/day-4/02_rsa_toy_factor.py
+python labs/day-4/03_hybrid_encryption.py
+
+# Execute all 26 checks across Days 2, 3, and 4 and verify MATCH status:
+python labs/verify_all_examples.py</code></pre>
+          </div>
+          <p><em>Additional class lab handout tasks:</em> To be added from class notes.</p>
+        </section>
+
+        <!-- 6. What I Learned Today -->
+        <section id="what-i-learned" class="content-card">
+          <h2>What I Learned Today</h2>
+          <div class="callout callout-recap" style="max-width: none;">
+            <p class="callout-title">Day 4 Key Takeaways</p>
+            <ul>
+              <li><strong>DES (64-bit block, 56-bit key, 16 rounds) is obsolete</strong>; modern systems use <strong>AES</strong> (128-bit block; 128/192/256-bit keys) built on <strong>SubBytes, ShiftRows, MixColumns, and AddRoundKey</strong>.</li>
+              <li><strong>Avoid ECB mode; prefer authenticated modes like AES-GCM</strong>, which encrypt data without padding and detect tampering automatically.</li>
+              <li><strong>Small RSA keys collapse instantly to factorization</strong>—production RSA requires 2048+ bits with OAEP/PSS padding.</li>
+              <li><strong>Keep key directions straight:</strong> encrypt with the <em>recipient’s public key</em> (decrypt with their private key); sign with the <em>sender’s private key</em> (verify with their public key).</li>
+              <li><strong>Use hybrid encryption for files</strong> (AES for bulk data + RSA-OAEP for the tiny AES session key), and always keep generated <code>.pem</code> private keys out of Git.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7. Review Questions -->
+        <section id="review-questions" class="content-card">
+          <h2>Review Questions</h2>
+          <ol class="review-list">
+            <li>What are DES’s block size, effective key size, and round count, and why is DES obsolete today?</li>
+            <li>Name the three standard AES key sizes, AES’s fixed block size, and its four round operations.</li>
+            <li>Why is ECB mode unsafe for encrypting multi-block files or images, and why is AES-GCM preferred?</li>
+            <li>If Alice wants to send a confidential secret to Bob using RSA, whose key does she encrypt with, and which key does Bob use to decrypt?</li>
+            <li>Why does “encrypting with a private key” NOT provide confidentiality, and what are private-key operations actually used for?</li>
+            <li>Why do real applications use hybrid encryption instead of encrypting an entire large file directly with RSA?</li>
+            <li>Why can a toy RSA key like <code>n = 3233</code> be broken easily, and what command registers your project <code>.venv</code> as a Jupyter notebook kernel?</li>
+          </ol>
+        </section>
+
+        <!-- 8. Expandable Answer Section, Hidden by Default -->
+        <section id="review-answers" class="content-card" data-answers-section>
+          <div class="answers-toolbar">
+            <h2 style="margin: 0; border: none; padding: 0;">Review Answers</h2>
+            <button class="btn btn-outline" type="button" data-toggle-all-answers aria-expanded="false">
+              Expand all answers
+            </button>
+          </div>
+          <p>Answers are hidden by default. Open any question to verify your reasoning.</p>
+
+          <details class="answer-item">
+            <summary>Question 1 — DES Specifications &amp; Obsolescence</summary>
+            <div class="answer-body">
+              <p>
+                DES has a <strong>64-bit block size</strong>, a <strong>56-bit effective key size</strong> (64 bits
+                total including 8 parity bits), and <strong>16 rounds</strong>. It is obsolete because 56-bit keys can
+                be brute-forced by modern computers and 64-bit blocks are too small for high-volume traffic.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 2 — AES Key Sizes, Block Size &amp; Round Operations</summary>
+            <div class="answer-body">
+              <p>
+                AES supports <strong>128-, 192-, and 256-bit keys</strong> with a fixed <strong>128-bit (16-byte)
+                block size</strong>. Its four round operations are <strong>SubBytes</strong>, <strong>ShiftRows</strong>,
+                <strong>MixColumns</strong> (omitted in the final round), and <strong>AddRoundKey</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 3 — Why ECB Is Unsafe &amp; Why AES-GCM Is Preferred</summary>
+            <div class="answer-body">
+              <p>
+                ECB encrypts identical plaintext blocks into identical ciphertext blocks, revealing repeated patterns
+                in the data. <strong>AES-GCM</strong> avoids pattern leaks (using a unique nonce + counter), requires
+                no padding, and adds an authentication tag that catches tampering automatically.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 4 — Correct Public-Key Encryption Direction</summary>
+            <div class="answer-body">
+              <p>
+                Alice encrypts using <strong>Bob’s public key</strong>. Bob decrypts using <strong>Bob’s private key</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 5 — Private-Key Operations &amp; Digital Signatures</summary>
+            <div class="answer-body">
+              <p>
+                Because the matching public key is openly available, anyone could reverse/verify a private-key
+                operation—so it cannot hide secrets. Private-key operations are used for <strong>digital signatures</strong>
+                to prove <strong>authenticity</strong> (who signed it) and <strong>integrity</strong> (it was not modified).
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 6 — Why Hybrid Encryption Is Used for Whole Files</summary>
+            <div class="answer-body">
+              <p>
+                RSA is slow and can only directly encrypt data smaller than its key size minus padding overhead (e.g.,
+                at most 190 bytes for 2048-bit RSA with OAEP-SHA256). Hybrid encryption uses fast AES-GCM with a random
+                session key for the file and RSA-OAEP only to encrypt that small 32-byte AES key.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 7 — Toy RSA Factorization &amp; Jupyter Kernel Registration</summary>
+            <div class="answer-body">
+              <p>
+                When <code>n</code> is small (like <code>3233</code>), a simple program quickly finds its prime factors
+                (<code>53 × 61</code>), computes <code>φ(n) = 3120</code>, and recovers private key <code>d = 2753</code>.
+                To register your virtual environment as a notebook kernel, activate <code>.venv</code>, install
+                <code>ipykernel</code>, and run:
+                <code>python -m ipykernel install --user --name cyber-elective --display-name "Python (Cyber Elective .venv)"</code>.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. Next Class Preview -->
+        <section id="next-class" class="next-class-card" aria-labelledby="next-class-heading">
+          <div>
+            <h2 id="next-class-heading">Next Class: Day 5 — To Be Added From Class Notes</h2>
+            <p>
+              Day 5 topics are <strong>To be added from class notes.</strong> When the next class finishes, copy
+              <code>days/day-template.html</code> to <code>days/day-5.html</code> and add one entry in
+              <code>assets/js/site-data.js</code> to publish it cleanly.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="../index.html">Return to Home</a>
+        </section>
+
+        <nav class="day-pager" aria-label="Page navigation">
+          <a class="btn btn-outline" href="day-3.html">← Day 3: Stream Ciphers &amp; Python</a>
+          <a class="btn btn-navy" href="../references.html">Sources &amp; References →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cybersecurity &amp; Cryptography Learning Notes</strong><br>
+        Day 4 — Block Ciphers, AES, RSA &amp; OpenSSL · <a href="../references.html">View Sources &amp; References</a>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html">Day 1</a>
+        <a href="day-2.html">Day 2</a>
+        <a href="day-3.html">Day 3</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

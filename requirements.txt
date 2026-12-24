@@ -1,0 +1,2 @@
+# Audited Python cryptographic library for Day 3 and Day 4 local labs
+cryptography>=42.0.0

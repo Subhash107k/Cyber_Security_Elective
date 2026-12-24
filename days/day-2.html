@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2 — Cryptography Foundations &amp; Classical Ciphers | Cybersecurity Learning Notes</title>
+  <meta name="description" content="Day 2 study notes covering cryptography fundamentals, encryption vs integrity, Alice/Bob/Oscar, symmetric vs asymmetric crypto, Caesar, substitution, and affine ciphers, modular arithmetic, frequency analysis, and Kerckhoffs's principle.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Cybersecurity Learning Notes</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html">Day 1</a>
+        <a href="day-2.html" aria-current="page">Day 2</a>
+        <a href="day-3.html">Day 3</a>
+        <a href="day-4.html">Day 4</a>
+        <a href="../index.html#notebooks">Notebooks</a>
+        <a href="../references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Day Title and Short Overview -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Day 2</span>
+        </nav>
+        <span class="eyebrow">Day 2 · Classical Cryptography</span>
+        <h1>Day 2 — Cryptography Foundations &amp; Classical Ciphers</h1>
+        <p class="lead">
+          How cryptography turns readable messages into scrambled data, why secrecy alone does not prove a message is
+          untampered, how classical ciphers use modular arithmetic, and why attackers break them easily today.
+        </p>
+        <div class="meta-bar">
+          <span><strong>Focus:</strong> Crypto Core Concepts &amp; Classical Math</span>
+          <span><strong>Class Date / Instructor:</strong> To be added from class notes.</span>
+          <span><strong>Reading Time:</strong> ~13 minutes</span>
+        </div>
+        <div class="notebook-bar" aria-label="Day 2 notebook downloads">
+          <span class="notebook-bar-label">Day 2 Study Notebook:</span>
+          <a class="btn btn-primary btn-sm" href="../notebooks/pdf/Day-2-Cryptography-Foundations-and-Classical-Ciphers.pdf" target="_blank" rel="noopener">View PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/pdf/Day-2-Cryptography-Foundations-and-Classical-Ciphers.pdf" download>Download PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/docx/Day-2-Cryptography-Foundations-and-Classical-Ciphers.docx" download>Word (.docx)</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container day-layout">
+      <aside class="toc-sidebar" aria-label="On this page">
+        <h2 class="toc-title">On This Page</h2>
+        <ul class="toc-list">
+          <li><a href="#what-i-studied">1. What I Studied</a></li>
+          <li><a href="#crypto-basics">2. Cryptography &amp; Key Terms</a></li>
+          <li><a href="#security-goals">3. Encryption ≠ Integrity</a></li>
+          <li><a href="#symmetric-vs-asymmetric">4. Symmetric vs. Asymmetric</a></li>
+          <li><a href="#alice-bob-oscar">5. Alice, Bob &amp; Oscar</a></li>
+          <li><a href="#modular-math">6. Modular Math &amp; Inverses</a></li>
+          <li><a href="#classical-ciphers">7. Caesar, Substitution &amp; Affine</a></li>
+          <li><a href="#breaking-classical">8. Keyspace, Brute Force &amp; Frequency</a></li>
+          <li><a href="#kerckhoffs-principle">9. Kerckhoffs’s Principle</a></li>
+          <li><a href="#practical-exercise">10. Practical Exercise</a></li>
+          <li><a href="#what-i-learned">11. What I Learned Today</a></li>
+          <li><a href="#review-questions">12. Review Questions</a></li>
+          <li><a href="#review-answers">13. Hidden Answers</a></li>
+          <li><a href="#next-class">14. Next Class Preview</a></li>
+        </ul>
+      </aside>
+
+      <article class="day-content">
+        <!-- 2. What I Studied -->
+        <section id="what-i-studied" class="content-card">
+          <h2>What I Studied</h2>
+          <ul class="studied-grid">
+            <li>What cryptography is and where it is used daily</li>
+            <li>Plaintext, ciphertext, encryption, and decryption</li>
+            <li>Confidentiality, integrity, and authenticity</li>
+            <li>Why encryption alone does not guarantee integrity</li>
+            <li>Cryptology, cryptography, and cryptanalysis</li>
+            <li>Symmetric versus asymmetric cryptography</li>
+            <li>Alice, Bob, and Oscar communication model</li>
+            <li>Modular arithmetic and remainders (35 mod 26 = 9)</li>
+            <li>GCD, coprime numbers, and modular inverses</li>
+            <li>Substitution, Caesar/shift, and affine ciphers</li>
+            <li>Keyspace, key length, brute-force attacks, and frequency analysis</li>
+            <li>Kerckhoffs’s principle and why classical ciphers are insecure today</li>
+          </ul>
+        </section>
+
+        <!-- 3. Explanations & Examples -->
+        <section id="crypto-basics" class="content-card">
+          <h2>What Cryptography Is &amp; Core Vocabulary</h2>
+          <p>
+            <strong>Cryptography</strong> is the science of using math and secret keys to protect information—keeping
+            messages private, detecting tampering, and proving who sent a message. You rely on it every time you see
+            <code>https://</code> in a browser, log into online banking, send end-to-end encrypted chat messages, connect
+            to Wi-Fi, or install signed software updates.
+          </p>
+
+          <h3>Four Everyday Terms</h3>
+          <ul>
+            <li><strong>Plaintext:</strong> The original, readable message (for example, <code>CAT</code> or a bank payment request).</li>
+            <li><strong>Ciphertext:</strong> The scrambled, unreadable output after locking the plaintext (for example, <code>FDW</code>).</li>
+            <li><strong>Encryption:</strong> The process of converting plaintext into ciphertext using an algorithm (a cipher) and a key.</li>
+            <li><strong>Decryption:</strong> The reverse process of turning ciphertext back into plaintext using the right key.</li>
+          </ul>
+
+          <h3>Cryptology, Cryptography, and Cryptanalysis</h3>
+          <ul>
+            <li><strong>Cryptology:</strong> The complete parent field covering both building and breaking secret-communication systems.</li>
+            <li><strong>Cryptography:</strong> The “building” side—designing and implementing secure ciphers, signatures, and protocols.</li>
+            <li><strong>Cryptanalysis:</strong> The “testing and breaking” side—finding mathematical or practical flaws in ciphers to test how strong they really are.</li>
+          </ul>
+        </section>
+
+        <section id="security-goals" class="content-card">
+          <h2>Confidentiality, Integrity, and Authenticity</h2>
+          <p>
+            Modern cryptography protects more than just secrecy. It supports three distinct security properties:
+          </p>
+          <ul>
+            <li><strong>Confidentiality:</strong> Hiding the contents of a message from unauthorized readers (achieved with encryption).</li>
+            <li><strong>Integrity:</strong> Ensuring the message was not modified in transit (achieved with a message authentication code [MAC], authenticated encryption tag, or digital signature).</li>
+            <li><strong>Authenticity:</strong> Proving that the message truly came from the claimed sender and not an imposter.</li>
+          </ul>
+
+          <div class="callout callout-warning">
+            <p class="callout-title">Important Insight — Why Encryption Alone Does Not Guarantee Integrity</p>
+            <p>
+              Plain encryption only scrambles data; by itself, it does <strong>not</strong> verify whether an attacker
+              tampered with the ciphertext on the network. If an attacker flips bits or swaps pieces of ciphertext
+              without knowing the key, the receiver’s decryption step may still output altered plaintext without warning.
+            </p>
+            <p>
+              <strong>Example:</strong> Imagine an encrypted message reading <code>PAY $100</code>. With a basic
+              unauthenticated cipher, an attacker flipping one specific byte in transit could unknowingly or predictably
+              change the decrypted text into <code>PAY $900</code>. That is why modern apps use
+              <strong>Authenticated Encryption</strong> (like AES-GCM, covered in Day 3) or digital signatures (Day 4).
+            </p>
+          </div>
+        </section>
+
+        <section id="symmetric-vs-asymmetric" class="content-card">
+          <h2>Symmetric vs. Asymmetric Cryptography</h2>
+          <p>
+            Cryptographic systems fall into two major families based on how keys work:
+          </p>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 700 220" width="700" height="220" role="img" aria-labelledby="sym-asym-title sym-asym-desc">
+              <title id="sym-asym-title">Symmetric versus Asymmetric Cryptography</title>
+              <desc id="sym-asym-desc">Two panels comparing symmetric cryptography, where both Alice and Bob use the same shared secret key, against asymmetric cryptography, where Alice encrypts with Bob's public key and Bob decrypts with his private key.</desc>
+
+              <!-- Left Panel: Symmetric -->
+              <rect x="14" y="14" width="322" height="192" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <text x="175" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2442">Symmetric (Same Secret Key)</text>
+              <rect x="34" y="68" width="84" height="44" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="76" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0F2442">Alice</text>
+              <rect x="232" y="68" width="84" height="44" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="274" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0F2442">Bob</text>
+              <line x1="122" y1="90" x2="220" y2="90" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="220,85 230,90 220,95" fill="#0F2442"/>
+              <rect x="116" y="130" width="118" height="36" rx="8" fill="#0F2442"/>
+              <text x="175" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Shared Key K</text>
+              <text x="175" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Fast for bulk data (e.g., AES, ChaCha20)</text>
+
+              <!-- Right Panel: Asymmetric -->
+              <rect x="364" y="14" width="322" height="192" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <text x="525" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2442">Asymmetric (Public &amp; Private Pair)</text>
+              <rect x="384" y="68" width="84" height="44" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="426" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0F2442">Alice</text>
+              <rect x="582" y="68" width="84" height="44" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="624" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0F2442">Bob</text>
+              <line x1="472" y1="90" x2="570" y2="90" stroke="#0F2442" stroke-width="2"/>
+              <polygon points="570,85 580,90 570,95" fill="#0F2442"/>
+
+              <rect x="384" y="130" width="128" height="36" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+              <text x="448" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0F766E">Bob’s Public Key</text>
+
+              <rect x="538" y="130" width="128" height="36" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+              <text x="602" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#92400E">Bob’s Private Key</text>
+              <text x="525" y="190" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569">Solves key sharing &amp; signatures (e.g., RSA)</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 2.1:</strong> Symmetric ciphers reuse one shared secret key; asymmetric ciphers pair a freely shareable public key with a strictly private key.
+            </figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Symmetric Cryptography</th>
+                  <th>Asymmetric (Public-Key) Cryptography</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Keys used</strong></td>
+                  <td>One shared secret key for both encryption and decryption</td>
+                  <td>Two mathematically linked keys: a public key and a private key</td>
+                </tr>
+                <tr>
+                  <td><strong>Speed</strong></td>
+                  <td>Very fast — ideal for large files and streaming data</td>
+                  <td>Slower — ideal for small secrets, key exchange, and digital signatures</td>
+                </tr>
+                <tr>
+                  <td><strong>Main challenge</strong></td>
+                  <td>Safely sharing the secret key beforehand</td>
+                  <td>Verifying that a public key truly belongs to the right person</td>
+                </tr>
+                <tr>
+                  <td><strong>Modern examples</strong></td>
+                  <td>AES, ChaCha20</td>
+                  <td>RSA, Elliptic Curve Cryptography (ECC / Ed25519)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="alice-bob-oscar" class="content-card">
+          <h2>Alice, Bob, and Oscar: The Simple Communication Model</h2>
+          <p>
+            To talk about cryptography clearly without naming real people, textbooks use three standard characters:
+          </p>
+          <ul>
+            <li><strong>Alice:</strong> The sender who wants to send a confidential or verified message.</li>
+            <li><strong>Bob:</strong> The intended receiver.</li>
+            <li><strong>Oscar (Opponent):</strong> The attacker sitting on the insecure network (like public Wi-Fi) who tries to read, copy, or alter the ciphertext traveling between Alice and Bob.</li>
+          </ul>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 720 205" width="720" height="205" role="img" aria-labelledby="abo-title abo-desc">
+              <title id="abo-title">Alice, Bob, and Oscar Communication Model</title>
+              <desc id="abo-desc">Alice encrypts plaintext x with key K into ciphertext y, sends y across an insecure channel monitored by Oscar, and Bob decrypts y with key K back to plaintext x.</desc>
+              <!-- Alice -->
+              <rect x="18" y="28" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="106" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2442">Alice (Sender)</text>
+              <text x="106" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Plaintext x → Encrypt(K)</text>
+              <text x="106" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">Produces Ciphertext y</text>
+
+              <!-- Channel -->
+              <line x1="198" y1="70" x2="512" y2="70" stroke="#0F2442" stroke-width="2.5"/>
+              <polygon points="512,64 524,70 512,76" fill="#0F2442"/>
+              <rect x="275" y="42" width="170" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="360" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0F2442">Insecure Channel (y)</text>
+
+              <!-- Bob -->
+              <rect x="528" y="28" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="616" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2442">Bob (Receiver)</text>
+              <text x="616" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Ciphertext y → Decrypt(K)</text>
+              <text x="616" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F766E">Recovers Plaintext x</text>
+
+              <!-- Oscar -->
+              <line x1="360" y1="72" x2="360" y2="122" stroke="#991B1B" stroke-width="2" stroke-dasharray="5 4"/>
+              <polygon points="354,120 360,132 366,120" fill="#991B1B"/>
+              <rect x="248" y="134" width="224" height="58" rx="10" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+              <text x="360" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#991B1B">Oscar (Adversary)</text>
+              <text x="360" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#334155">Sees y; tries to read or modify messages</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 2.2:</strong> We assume Oscar sees everything sent over the insecure channel, so security must rely on the secret key and strong cryptography—not on hiding the wire.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="modular-math" class="content-card">
+          <h2>Modular Arithmetic, GCD, Coprime Numbers &amp; Modular Inverses</h2>
+          <p>
+            Classical ciphers map the 26 English letters to numbers from <code>0</code> to <code>25</code>
+            (<code>A = 0, B = 1, C = 2, ..., Z = 25</code>). When math goes past 25, we wrap around back to 0 using
+            <strong>modular arithmetic</strong>—just like a 12-hour clock wraps around after 12.
+          </p>
+
+          <h3>Modular Arithmetic and Remainders</h3>
+          <p>
+            Writing <code>a mod m</code> means “divide <code>a</code> by <code>m</code> and keep only the
+            <strong>remainder</strong>.”
+          </p>
+          <div class="callout callout-example">
+            <p class="callout-title">Worked Example — 35 mod 26 = 9</p>
+            <p>
+              Divide 35 by 26: 26 fits into 35 once (<code>1 × 26 = 26</code>), with <strong>9 left over</strong>
+              (<code>35 − 26 = 9</code>).
+            </p>
+            <p><span class="formula">35 = 1 × 26 + 9  ⇒  35 mod 26 = 9</span></p>
+            <p>On the A=0…Z=25 alphabet, position <code>9</code> corresponds to the letter <strong>J</strong>.</p>
+          </div>
+
+          <h3>GCD and Coprime Numbers</h3>
+          <p>
+            The <strong>Greatest Common Divisor (GCD)</strong> of two integers is the largest positive number that
+            divides both evenly. For example, <code>gcd(12, 26) = 2</code> because 2 divides both 12 and 26, whereas
+            <code>gcd(5, 26) = 1</code> because they share no common factor greater than 1.
+          </p>
+          <p>
+            Two numbers whose GCD equals <code>1</code> are called <strong>coprime</strong> (or <em>relatively prime</em>).
+            The 12 numbers between 1 and 25 that are coprime to 26 are:
+            <code>1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25</code> (all odd numbers except 13).
+          </p>
+
+          <h3>Modular Inverses</h3>
+          <p>
+            In ordinary arithmetic, the inverse of 5 is <code>1/5</code> because <code>5 × (1/5) = 1</code>.
+            In modular arithmetic, we do not use fractions; instead, the <strong>modular inverse</strong> of
+            <code>a mod m</code> is an integer <code>a⁻¹</code> such that:
+          </p>
+          <p><span class="formula">(a × a⁻¹) mod m = 1</span></p>
+          <p>
+            A modular inverse exists <strong>if and only if</strong> <code>gcd(a, m) = 1</code> (meaning <code>a</code>
+            and <code>m</code> are coprime). For example, the inverse of <code>5 mod 26</code> is <strong>21</strong>,
+            because <code>5 × 21 = 105 = 4 × 26 + 1</code>, so <code>105 mod 26 = 1</code>. We need this inverse to
+            decrypt an affine cipher!
+          </p>
+        </section>
+
+        <section id="classical-ciphers" class="content-card">
+          <h2>Classical Ciphers: Caesar, Substitution, and Affine</h2>
+          <div class="callout callout-warning">
+            <p class="callout-title">Educational Demonstrations Only — Not Production-Ready</p>
+            <p>
+              Classical ciphers are studied to learn foundational math and cryptanalysis concepts. They are trivially
+              broken in milliseconds by computers and must <strong>never</strong> be used to protect real passwords,
+              files, or messages.
+            </p>
+          </div>
+
+          <h3>1. Caesar (Shift) Cipher</h3>
+          <p>
+            A <strong>Caesar cipher</strong> shifts every letter forward by a fixed key <code>k</code> between 0 and 25:
+          </p>
+          <p>
+            <span class="formula">Encrypt: E(x) = (x + k) mod 26</span>
+            &nbsp;
+            <span class="formula">Decrypt: D(y) = (y − k) mod 26</span>
+          </p>
+
+          <div class="callout callout-example">
+            <p class="callout-title">Worked Example — Caesar Shift: CAT → FDW (Key k = 3)</p>
+            <ul>
+              <li><strong>C</strong> = 2 → <code>(2 + 3) mod 26 = 5</code> → <strong>F</strong></li>
+              <li><strong>A</strong> = 0 → <code>(0 + 3) mod 26 = 3</code> → <strong>D</strong></li>
+              <li><strong>T</strong> = 19 → <code>(19 + 3) mod 26 = 22</code> → <strong>W</strong></li>
+            </ul>
+            <p>
+              Ciphertext: <strong>FDW</strong>. To decrypt with <code>k = 3</code>, subtract 3 from each number:
+              <code>F(5)−3 = 2(C)</code>, <code>D(3)−3 = 0(A)</code>, <code>W(22)−3 = 19(T)</code> → <strong>CAT</strong>.
+            </p>
+          </div>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 700 130" width="700" height="130" role="img" aria-labelledby="caesar-svg-title caesar-svg-desc">
+              <title id="caesar-svg-title">Caesar Shift +3 Example Mapping CAT to FDW</title>
+              <desc id="caesar-svg-desc">Visual strip showing plaintext letters A, C, and T shifting forward by 3 positions to D, F, and W.</desc>
+              <text x="20" y="34" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">Plaintext:</text>
+              <text x="20" y="96" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">Shift +3:</text>
+
+              <!-- Highlighted boxes for A->D, C->F, T->W -->
+              <rect x="115" y="14" width="110" height="32" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="170" y="35" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#0F2442">C (2)</text>
+              <line x1="170" y1="48" x2="170" y2="69" stroke="#1D4ED8" stroke-width="2"/>
+              <polygon points="165,67 170,76 175,67" fill="#1D4ED8"/>
+              <rect x="115" y="78" width="110" height="32" rx="6" fill="#0F2442"/>
+              <text x="170" y="99" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#FFFFFF">F (5)</text>
+
+              <rect x="265" y="14" width="110" height="32" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="320" y="35" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#0F2442">A (0)</text>
+              <line x1="320" y1="48" x2="320" y2="69" stroke="#1D4ED8" stroke-width="2"/>
+              <polygon points="315,67 320,76 325,67" fill="#1D4ED8"/>
+              <rect x="265" y="78" width="110" height="32" rx="6" fill="#0F2442"/>
+              <text x="320" y="99" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#FFFFFF">D (3)</text>
+
+              <rect x="415" y="14" width="110" height="32" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+              <text x="470" y="35" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#0F2442">T (19)</text>
+              <line x1="470" y1="48" x2="470" y2="69" stroke="#1D4ED8" stroke-width="2"/>
+              <polygon points="465,67 470,76 475,67" fill="#1D4ED8"/>
+              <rect x="415" y="78" width="110" height="32" rx="6" fill="#0F2442"/>
+              <text x="470" y="99" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#FFFFFF">W (22)</text>
+
+              <rect x="560" y="36" width="122" height="52" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+              <text x="621" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F766E">Result</text>
+              <text x="621" y="77" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#0F2442">CAT → FDW</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 2.3:</strong> Each plaintext letter advances by 3 positions modulo 26.
+            </figcaption>
+          </figure>
+
+          <h3>2. Monoalphabetic Substitution Cipher</h3>
+          <p>
+            Instead of shifting every letter by the same amount, a <strong>substitution cipher</strong> replaces each
+            letter of the alphabet with another unique letter according to a fixed lookup table (a permutation of A–Z).
+          </p>
+          <div class="callout callout-example">
+            <p class="callout-title">Worked Example — Substitution: ABBA → KDDK</p>
+            <p>Suppose we use the following supplied substitution table (each letter A–Z appears once in the bottom row):</p>
+            <p>
+              <code>Plain : A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</code><br>
+              <code>Cipher: K D M Q W A P Z R T B L N X O E V Y S U F G H I J C</code>
+            </p>
+            <p>
+              Looking up <code>A → K</code> and <code>B → D</code>, the plaintext <strong>ABBA</strong> becomes
+              <strong>KDDK</strong>. Notice the fatal pattern leak: the repeated letter structure
+              (<code>1-2-2-1</code>) survives intact in the ciphertext!
+            </p>
+          </div>
+
+          <h3>3. Affine Cipher</h3>
+          <p>
+            The <strong>affine cipher</strong> combines multiplication and addition modulo 26 using a key pair
+            <code>(a, b)</code> where <code>gcd(a, 26) = 1</code>:
+          </p>
+          <p>
+            <span class="formula">Encrypt: E(x) = (a · x + b) mod 26</span>
+            &nbsp;
+            <span class="formula">Decrypt: D(y) = a⁻¹ · (y − b) mod 26</span>
+          </p>
+          <p>
+            <strong>Why must <code>a</code> be coprime to 26?</strong> If <code>gcd(a, 26) ≠ 1</code> (for example,
+            <code>a = 2</code>), two different plaintext letters encrypt to the same ciphertext letter (<code>A(0)</code>
+            and <code>N(13)</code> both give <code>0</code> when multiplied by 2 mod 26), making unique decryption impossible.
+          </p>
+          <div class="callout callout-example">
+            <p class="callout-title">Worked Example — Affine Cipher with Key (a = 5, b = 8)</p>
+            <p>
+              Check: <code>gcd(5, 26) = 1</code>, and <code>5⁻¹ mod 26 = 21</code>. Encrypting <strong>CAT</strong>:
+              <code>C(2) → (5·2 + 8) mod 26 = 18 (S)</code>,
+              <code>A(0) → (5·0 + 8) mod 26 = 8 (I)</code>,
+              <code>T(19) → (5·19 + 8) mod 26 = 103 mod 26 = 25 (Z)</code> → <strong>SIZ</strong>.
+            </p>
+            <p>
+              Decrypting <code>S(18)</code>: <code>21 · (18 − 8) mod 26 = 210 mod 26 = 2 (C)</code>.
+            </p>
+          </div>
+        </section>
+
+        <section id="breaking-classical" class="content-card">
+          <h2>Keyspace, Brute Force &amp; Frequency Analysis</h2>
+          <p>
+            The <strong>keyspace</strong> is the total number of possible keys a cipher allows. <strong>Key length</strong>
+            (often measured in bits in modern ciphers) determines how large that keyspace is: an <code>n</code>-bit
+            key has <code>2ⁿ</code> possibilities.
+          </p>
+          <ul>
+            <li><strong>Caesar cipher keyspace:</strong> Only 26 shifts (25 useful non-zero shifts).</li>
+            <li><strong>Affine cipher keyspace:</strong> 12 valid values of <code>a</code> × 26 values of <code>b</code> = <strong>312 keys</strong>.</li>
+            <li><strong>Substitution cipher keyspace:</strong> <code>26! ≈ 4 × 10²⁶</code> keys—enormous, yet still weak!</li>
+          </ul>
+
+          <h3>Brute-Force Attacks</h3>
+          <p>
+            A <strong>brute-force attack</strong> simply tries every possible key until the decrypted output turns into
+            readable text. Trying 25 Caesar keys or 312 affine keys takes a computer less than a thousandth of a second.
+          </p>
+
+          <h3>Frequency Analysis (Why a Huge Keyspace Alone Isn’t Enough)</h3>
+          <p>
+            In English text, letters do not appear equally often—<strong>E, T, A, O, I, N</strong> appear far more
+            frequently than <strong>Q, X, Z</strong>. Because Caesar, affine, and simple substitution ciphers always map
+            a given plaintext letter to the <em>same</em> ciphertext letter, they preserve those statistical patterns.
+            <strong>Frequency analysis</strong> counts ciphertext letters and matches the peaks to common English letters.
+          </p>
+
+          <div class="callout callout-example">
+            <p class="callout-title">Worked Short Frequency-Analysis Example</p>
+            <p>Suppose Oscar intercepts this short Caesar-encrypted ciphertext:</p>
+            <p><span class="formula">RJJY RJ FY YMJ YWJJ SJFW YMJ HWJJP</span></p>
+            <ol>
+              <li><strong>Count letter frequencies (27 letters total):</strong> <code>J</code> appears <strong>10 times</strong> (37%), <code>Y</code> appears <strong>5 times</strong> (19%), <code>W</code> appears 3 times, and <code>R, F, M</code> appear twice each.</li>
+              <li><strong>Compare with English patterns:</strong> The most common English letter is <code>E</code>, the second most common is <code>T</code>, and the repeated three-letter word <code>YMJ</code> strongly resembles <code>THE</code>.</li>
+              <li><strong>Calculate the shift:</strong> From <code>E (4)</code> to <code>J (9)</code> is a shift of <code>9 − 4 = 5</code>. Check: <code>T (19) + 5 = 24 (Y)</code> and <code>H (7) + 5 = 12 (M)</code>—both match!</li>
+              <li><strong>Decrypt by shifting back 5:</strong> <code>RJJY RJ FY YMJ YWJJ SJFW YMJ HWJJP</code> → <strong>MEET ME AT THE TREE NEAR THE CREEK</strong>.</li>
+            </ol>
+          </div>
+
+          <h3>Why Classical Ciphers Are Not Secure Today</h3>
+          <ul>
+            <li><strong>Tiny keyspaces:</strong> Caesar (26) and affine (312) fall instantly to brute force.</li>
+            <li><strong>Statistical leakage:</strong> Fixed letter-for-letter substitution leaks letter frequencies and repeated patterns (like <code>ABBA → KDDK</code>).</li>
+            <li><strong>No integrity protection:</strong> An attacker can alter ciphertext without detection.</li>
+            <li><strong>Designed for paper, not CPUs:</strong> Modern computers can test billions of guesses per second, so modern security requires standardized algorithms like AES and RSA.</li>
+          </ul>
+        </section>
+
+        <section id="kerckhoffs-principle" class="content-card">
+          <h2>Kerckhoffs’s Principle</h2>
+          <p>
+            Formulated by Dutch cryptographer Auguste Kerckhoffs in 1883, <strong>Kerckhoffs’s principle</strong> states:
+          </p>
+          <div class="callout callout-info">
+            <p class="callout-title">Kerckhoffs’s Principle</p>
+            <p>
+              A cryptographic system should remain secure even if everything about the system—including the complete
+              algorithm design—is publicly known, <strong>except the secret key</strong>.
+            </p>
+          </div>
+          <p>
+            Why does this matter? Algorithms get shared across millions of phones, browsers, and servers, so attackers
+            will eventually learn how an algorithm works. Relying on a secret algorithm (“security through obscurity”)
+            hides bugs from defenders while giving attackers a soft target. Publicly scrutinized standards like
+            <strong>AES</strong> and <strong>TLS</strong> invite experts worldwide to test them, while each user keeps
+            only their key secret. Never invent your own encryption algorithm for real data.
+          </p>
+        </section>
+
+        <!-- 5. Practical Exercise or Reflection -->
+        <section id="practical-exercise" class="content-card">
+          <h2>Practical Exercise — Interactive Caesar Shift Checker</h2>
+          <p>
+            Use this small educational toy below to verify <code>CAT → FDW</code> with shift <code>3</code>, then test
+            your own short words and observe how shifting backward recovers the original message.
+          </p>
+
+          <div id="caesar-demo" class="interactive-lab">
+            <h4>Interactive Execute &amp; Match Checker: Caesar Shift (Educational Toy Only)</h4>
+            <div class="lab-controls">
+              <div class="lab-field">
+                <label for="caesar-plaintext">Plaintext (letters A–Z)</label>
+                <input id="caesar-plaintext" type="text" value="CAT" maxlength="24" autocomplete="off">
+              </div>
+              <div class="lab-field">
+                <label for="caesar-shift">Shift Key k (0–25)</label>
+                <input id="caesar-shift" type="number" value="3" min="0" max="25">
+              </div>
+              <div class="lab-field">
+                <label for="caesar-expected">Expected Ciphertext</label>
+                <input id="caesar-expected" type="text" value="FDW" maxlength="24" autocomplete="off">
+              </div>
+              <button id="caesar-run-btn" class="btn btn-navy btn-sm" type="button">Execute &amp; Check Match</button>
+            </div>
+            <div id="caesar-match-badge" class="match-status match-ok" aria-live="polite">MATCH ✓ Actual (FDW) == Expected (FDW)</div>
+            <pre id="caesar-output" class="lab-output" aria-live="polite">Actual Ciphertext: FDW
+Match Check: [MATCH] Actual == Expected (FDW)
+Steps: C(2) + 3 mod 26 = 5(F) | A(0) + 3 mod 26 = 3(D) | T(19) + 3 mod 26 = 22(W)</pre>
+          </div>
+
+          <h3>Execute All Day 2 Worked Examples in Python</h3>
+          <p>
+            Run the local Day 2 verification script to execute all 13 modular-math, Caesar, substitution, affine, and
+            frequency-analysis examples and confirm every output matches:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Run Day 2 Example &amp; Match Checker (pure Python — no extra packages needed)</span>
+              <button class="copy-btn" type="button" data-copy-code>Copy</button>
+            </div>
+            <pre><code>python labs/day-2/01_classical_ciphers_check.py
+
+# Expected summary output:
+# [MATCH   ] Modular arithmetic: 35 mod 26             -> Expected: 9 | Actual: 9
+# [MATCH   ] Caesar encrypt: CAT (k=3)                 -> Expected: FDW | Actual: FDW
+# [MATCH   ] Substitution encrypt: ABBA                -> Expected: KDDK | Actual: KDDK
+# [MATCH   ] Affine encrypt: CAT (a=5, b=8)            -> Expected: SIZ | Actual: SIZ
+# [MATCH   ] Frequency-analysis decryption             -> MEET ME AT THE TREE NEAR THE CREEK
+# Summary: 13/13 Day 2 checks matched.</code></pre>
+          </div>
+
+          <h3>Pen-and-Paper Check</h3>
+          <ol>
+            <li>Compute <code>45 mod 26</code> and match the remainder to its alphabet letter (<code>A = 0</code>).</li>
+            <li>Using the supplied substitution table above, encrypt <code>CAB</code> and notice how each unique letter stays fixed.</li>
+            <li>Explain why <code>a = 4</code> is not a valid multiplier for an affine cipher over 26 letters.</li>
+          </ol>
+          <p><em>Additional class problem set details:</em> To be added from class notes.</p>
+        </section>
+
+        <!-- 6. What I Learned Today -->
+        <section id="what-i-learned" class="content-card">
+          <h2>What I Learned Today</h2>
+          <div class="callout callout-recap" style="max-width: none;">
+            <p class="callout-title">Day 2 Key Takeaways</p>
+            <ul>
+              <li><strong>Encryption provides confidentiality, not automatic integrity</strong>—real systems pair encryption with authentication tags or signatures.</li>
+              <li><strong>Symmetric crypto</strong> uses one fast shared secret key; <strong>asymmetric crypto</strong> uses a public/private key pair to solve key distribution and enable signatures.</li>
+              <li><strong>Modular arithmetic</strong> wraps numbers cleanly around an alphabet size; affine decryption requires <code>gcd(a, 26) = 1</code> so a modular inverse exists.</li>
+              <li><strong>Large keyspace alone does not equal security</strong>: substitution ciphers have <code>26!</code> keys yet fall to frequency analysis.</li>
+              <li><strong>Kerckhoffs’s principle</strong> teaches us to trust open, peer-reviewed standards and protect the secret key—never invent custom cryptography.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7. Review Questions -->
+        <section id="review-questions" class="content-card">
+          <h2>Review Questions</h2>
+          <ol class="review-list">
+            <li>Why does encrypting a message not automatically guarantee its integrity?</li>
+            <li>What is the difference between cryptology, cryptography, and cryptanalysis?</li>
+            <li>In the Alice, Bob, and Oscar model, what powers do we assume Oscar has?</li>
+            <li>What is <code>35 mod 26</code>, and why is modular arithmetic used in classical ciphers?</li>
+            <li>Why must the multiplier <code>a</code> in an affine cipher satisfy <code>gcd(a, 26) = 1</code>?</li>
+            <li>A monoalphabetic substitution cipher has <code>26!</code> possible keys. Why can it still be broken without brute-forcing all keys?</li>
+            <li>State Kerckhoffs’s principle in plain English and explain why “security through obscurity” is risky.</li>
+          </ol>
+        </section>
+
+        <!-- 8. Expandable Answer Section, Hidden by Default -->
+        <section id="review-answers" class="content-card" data-answers-section>
+          <div class="answers-toolbar">
+            <h2 style="margin: 0; border: none; padding: 0;">Review Answers</h2>
+            <button class="btn btn-outline" type="button" data-toggle-all-answers aria-expanded="false">
+              Expand all answers
+            </button>
+          </div>
+          <p>Answers are hidden by default. Open any item to check your understanding.</p>
+
+          <details class="answer-item">
+            <summary>Question 1 — Encryption vs. Integrity</summary>
+            <div class="answer-body">
+              <p>
+                Basic encryption hides plaintext from readers, but it does not check whether someone altered the
+                ciphertext during transmission. Without an integrity check (like a MAC, AEAD authentication tag, or
+                digital signature), modified ciphertext can decrypt into corrupted or manipulated plaintext silently.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 2 — Cryptology, Cryptography, Cryptanalysis</summary>
+            <div class="answer-body">
+              <p>
+                <strong>Cryptology</strong> is the overall discipline. <strong>Cryptography</strong> designs secure
+                algorithms and protocols, while <strong>cryptanalysis</strong> analyzes and tests them to uncover
+                weaknesses.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 3 — Oscar’s Role</summary>
+            <div class="answer-body">
+              <p>
+                We assume Oscar controls or monitors the insecure communication channel—he can capture every ciphertext
+                sent between Alice and Bob, and in active threat models he can also modify, replay, or inject messages.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 4 — 35 mod 26</summary>
+            <div class="answer-body">
+              <p>
+                <code>35 mod 26 = 9</code> (since <code>35 = 1 × 26 + 9</code>). Modular arithmetic keeps numerical
+                letter values wrapped neatly inside the 26-letter range <code>0–25</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 5 — Why gcd(a, 26) = 1 in Affine Ciphers</summary>
+            <div class="answer-body">
+              <p>
+                If <code>a</code> and 26 share a common factor greater than 1, <code>a</code> has no modular inverse
+                modulo 26, and multiple plaintext letters collide into the same ciphertext letter—making unique
+                decryption impossible.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 6 — Breaking Substitution Without Brute Force</summary>
+            <div class="answer-body">
+              <p>
+                Every occurrence of the same plaintext letter always turns into the same ciphertext letter, preserving
+                letter frequencies (like common E, T, A) and word patterns (like <code>ABBA → KDDK</code>). Frequency
+                analysis exploits these statistics directly instead of guessing keys one by one.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 7 — Kerckhoffs’s Principle</summary>
+            <div class="answer-body">
+              <p>
+                Security should depend only on keeping the key secret, even if attackers know the full cipher design.
+                “Security through obscurity” is risky because once a secret design leaks or is reverse-engineered,
+                hidden flaws are exposed immediately—whereas public standards get battle-tested by experts worldwide.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. Next Class Preview -->
+        <section id="next-class" class="next-class-card" aria-labelledby="next-class-heading">
+          <div>
+            <h2 id="next-class-heading">Next Class: Day 3 — Stream Ciphers, Randomness &amp; Python Lab</h2>
+            <p>
+              Next, we move from letters to binary bits: how stream ciphers use XOR and keystreams, why nonce reuse
+              breaks security, how computers generate cryptographic randomness, and hands-on Python labs with
+              <code>Fernet</code> and <code>AES-GCM</code>.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="day-3.html">Continue to Day 3 →</a>
+        </section>
+
+        <nav class="day-pager" aria-label="Page navigation">
+          <a class="btn btn-outline" href="day-1.html">← Day 1: Cybersecurity Intro</a>
+          <a class="btn btn-navy" href="day-3.html">Day 3: Stream Ciphers &amp; Python →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cybersecurity &amp; Cryptography Learning Notes</strong><br>
+        Day 2 — Cryptography Foundations &amp; Classical Ciphers · <a href="../references.html">View Sources &amp; References</a>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html">Day 1</a>
+        <a href="day-3.html">Day 3</a>
+        <a href="day-4.html">Day 4</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

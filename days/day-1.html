@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1 — Cybersecurity Introduction | Cybersecurity Learning Notes</title>
+  <meta name="description" content="Day 1 study notes covering cybersecurity definitions, threats and risk, attacker types, CIA Triad, Defense in Depth, data classification, roles, and MGM Resorts and Change Healthcare case studies.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Cybersecurity Learning Notes</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">Home</a>
+        <a href="day-1.html" aria-current="page">Day 1</a>
+        <a href="day-2.html">Day 2</a>
+        <a href="day-3.html">Day 3</a>
+        <a href="day-4.html">Day 4</a>
+        <a href="../index.html#notebooks">Notebooks</a>
+        <a href="../references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Day Title and Short Overview -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Day 1</span>
+        </nav>
+        <span class="eyebrow">Day 1 · Security Foundations</span>
+        <h1>Day 1 — Cybersecurity Introduction</h1>
+        <p class="lead">
+          An introduction to core cybersecurity vocabulary, how threats turn into risk, who launches attacks,
+          how defenders protect information with layered controls, and what two major real-world incidents
+          teach us when analyzed through CIA, AAA, and People/Process/Technology.
+        </p>
+        <div class="meta-bar">
+          <span><strong>Focus:</strong> Security Foundations &amp; Case Analysis</span>
+          <span><strong>Class Date / Instructor:</strong> To be added from class notes.</span>
+          <span><strong>Reading Time:</strong> ~12 minutes</span>
+        </div>
+        <div class="notebook-bar" aria-label="Day 1 notebook downloads">
+          <span class="notebook-bar-label">Day 1 Study Notebook:</span>
+          <a class="btn btn-primary btn-sm" href="../notebooks/pdf/Day-1-Cybersecurity-Introduction.pdf" target="_blank" rel="noopener">View PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/pdf/Day-1-Cybersecurity-Introduction.pdf" download>Download PDF</a>
+          <a class="btn btn-secondary btn-sm" href="../notebooks/docx/Day-1-Cybersecurity-Introduction.docx" download>Word (.docx)</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container day-layout">
+      <aside class="toc-sidebar" aria-label="On this page">
+        <h2 class="toc-title">On This Page</h2>
+        <ul class="toc-list">
+          <li><a href="#what-i-studied">1. What I Studied</a></li>
+          <li><a href="#core-definitions">2. Cyber &amp; InfoSec Basics</a></li>
+          <li><a href="#threat-vulnerability-risk">3. Threat, Vulnerability &amp; Risk</a></li>
+          <li><a href="#attacker-types">4. Common Attacker Types</a></li>
+          <li><a href="#cia-triad">5. CIA Triad &amp; AAA</a></li>
+          <li><a href="#ppt-defense-in-depth">6. PPT &amp; Defense in Depth</a></li>
+          <li><a href="#information-labels">7. Information Labels</a></li>
+          <li><a href="#protocols-standards-industries">8. Protocols, Standards &amp; Industries</a></li>
+          <li><a href="#cybersecurity-roles">9. Cybersecurity Roles</a></li>
+          <li><a href="#real-world-incidents">10. Real-World Case Studies</a></li>
+          <li><a href="#practical-exercise">11. Practical Exercise</a></li>
+          <li><a href="#what-i-learned">12. What I Learned Today</a></li>
+          <li><a href="#review-questions">13. Review Questions</a></li>
+          <li><a href="#review-answers">14. Hidden Answers</a></li>
+          <li><a href="#next-class">15. Next Class Preview</a></li>
+        </ul>
+      </aside>
+
+      <article class="day-content">
+        <!-- 2. What I Studied -->
+        <section id="what-i-studied" class="content-card">
+          <h2>What I Studied</h2>
+          <ul class="studied-grid">
+            <li>What “cyber” and cybersecurity mean</li>
+            <li>Information security versus cybersecurity</li>
+            <li>Attack versus cyberattack</li>
+            <li>Threat, vulnerability, and risk</li>
+            <li>Six common attacker types</li>
+            <li>The CIA Triad and AAA framework</li>
+            <li>People, process, and technology (PPT)</li>
+            <li>Defense in depth (layered security)</li>
+            <li>Five information labels (Public to Secret)</li>
+            <li>Security protocols vs. standards and regulations</li>
+            <li>Security needs across different industries</li>
+            <li>Cybersecurity career roles (Blue, Red, GRC, Engineering, Leadership)</li>
+            <li>Real-world incident analysis: MGM Resorts &amp; Change Healthcare</li>
+          </ul>
+        </section>
+
+        <!-- 3. Simple Explanations with Examples + 4. Diagrams -->
+        <section id="core-definitions" class="content-card">
+          <h2>Cyber, Cybersecurity, and Information Security</h2>
+
+          <h3>What “Cyber” and Cybersecurity Mean</h3>
+          <p>
+            The word <strong>cyber</strong> refers to anything connected to computers, digital networks, or the internet.
+            <strong>Cybersecurity</strong> is the practice of protecting computers, networks, apps, and digital data
+            from unauthorized access, tampering, theft, or disruption.
+          </p>
+
+          <h3>Information Security vs. Cybersecurity</h3>
+          <p>
+            <strong>Information Security (InfoSec)</strong> is the bigger umbrella. It protects valuable information in
+            <em>any</em> form—printed exam papers in a locked cabinet, handwritten medical charts, spoken passwords in
+            a hallway, or files on a cloud server.
+          </p>
+          <p>
+            <strong>Cybersecurity</strong> is the digital and network-focused part of Information Security. Every
+            cybersecurity control is part of information security, but locking a filing cabinet is information security
+            without being cybersecurity.
+          </p>
+
+          <div class="callout callout-example">
+            <p class="callout-title">Beginner Example — Protecting Student Marks</p>
+            <p>
+              Keeping printed grade sheets locked in the exam office is <strong>information security</strong>.
+              Protecting the university’s online grade portal with strong passwords, encryption, and access logs is
+              <strong>cybersecurity</strong>. Both protect the same student records.
+            </p>
+          </div>
+
+          <h3>Attack vs. Cyberattack</h3>
+          <p>
+            An <strong>attack</strong> is any intentional attempt to harm, steal from, or disrupt a person, building,
+            or system. A <strong>cyberattack</strong> is an attack carried out against digital devices, software, or
+            networks—for example, sending a fake text message to steal a one-time password or locking a hospital’s
+            computers with ransomware.
+          </p>
+        </section>
+
+        <section id="threat-vulnerability-risk" class="content-card">
+          <h2>Threat, Vulnerability, and Risk</h2>
+          <p>
+            Beginners often mix up these three words, so it helps to remember their exact roles:
+          </p>
+          <ul>
+            <li>
+              <strong>Vulnerability:</strong> A weakness or gap in a system, process, or habit. Example: a college
+              portal running outdated software with a known bug, or an account with no multi-factor authentication.
+            </li>
+            <li>
+              <strong>Threat:</strong> A person, group, or event capable of taking advantage of a weakness to cause harm.
+              Example: a ransomware gang, a phishing scammer, or even a power outage.
+            </li>
+            <li>
+              <strong>Risk:</strong> The potential for loss or damage when a threat meets a vulnerability, considering
+              both <em>how likely</em> it is and <em>how big the impact</em> would be.
+            </li>
+          </ul>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 720 185" width="720" height="185" role="img" aria-labelledby="risk-svg-title risk-svg-desc">
+              <title id="risk-svg-title">Relationship between Threat, Vulnerability, Risk, and Security Controls</title>
+              <desc id="risk-svg-desc">A horizontal diagram showing Threat plus Vulnerability producing Risk, which is reduced by Security Controls.</desc>
+              <rect x="16" y="42" width="148" height="84" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="90" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2442">THREAT</text>
+              <text x="90" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Attacker or hazard</text>
+              <text x="90" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">(e.g., phishing scammer)</text>
+
+              <text x="188" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#0F2442">+</text>
+
+              <rect x="212" y="42" width="160" height="84" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+              <text x="292" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#92400E">VULNERABILITY</text>
+              <text x="292" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">System or human gap</text>
+              <text x="292" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">(e.g., weak password)</text>
+
+              <line x1="378" y1="84" x2="416" y2="84" stroke="#0F2442" stroke-width="2.5"/>
+              <polygon points="416,78 428,84 416,90" fill="#0F2442"/>
+
+              <rect x="434" y="42" width="128" height="84" rx="10" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+              <text x="498" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#991B1B">RISK</text>
+              <text x="498" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">Likelihood × Impact</text>
+              <text x="498" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">(Account takeover)</text>
+
+              <line x1="568" y1="84" x2="594" y2="84" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <polygon points="594,78 606,84 594,90" fill="#0F766E"/>
+
+              <rect x="610" y="34" width="96" height="100" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+              <text x="658" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F766E">CONTROLS</text>
+              <text x="658" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Reduce risk</text>
+              <text x="658" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">(MFA, patches,</text>
+              <text x="658" y="119" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#334155">training)</text>
+
+              <text x="360" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Security controls rarely bring risk to zero, so organizations manage risk down to an acceptable level.</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 1.1:</strong> A threat exploiting a vulnerability creates risk. Security controls lower the chance or impact of harm.
+            </figcaption>
+          </figure>
+
+          <div class="callout callout-example">
+            <p class="callout-title">Beginner Example — Fake OTP Message</p>
+            <p>
+              Suppose a bank uses SMS <strong>OTP (One-Time Password)</strong> codes to approve transfers. A scammer
+              calling a customer to trick them into reading that code aloud is the <strong>threat</strong>. Treating an
+              SMS code as proof without verifying who is calling—and lacking phishing-resistant login hardware—is the
+              <strong>vulnerability</strong>. Losing money from the bank account is the <strong>risk</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section id="attacker-types" class="content-card">
+          <h2>Common Attacker Types</h2>
+          <p>
+            Attackers differ widely in their goals, funding, and patience. Understanding who might target a system helps
+            defenders plan realistic protections.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Attacker Type</th>
+                  <th>Main Motivation</th>
+                  <th>Simple Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cybercriminals</strong></td>
+                  <td>Direct financial gain</td>
+                  <td>Running ransomware against a hospital or selling stolen payment card numbers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hacktivists</strong></td>
+                  <td>Political, social, or ideological causes</td>
+                  <td>Defacing a public website or overloading a service to draw media attention to a protest.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nation-state actors</strong></td>
+                  <td>Intelligence gathering, geopolitical advantage, or disruption</td>
+                  <td>Well-funded government-backed groups conducting long-term espionage against infrastructure or ministries.</td>
+                </tr>
+                <tr>
+                  <td><strong>Malicious insiders</strong></td>
+                  <td>Revenge, bribery, or personal benefit using existing access</td>
+                  <td>An employee downloading customer spreadsheets or secretly altering student marks before resigning.</td>
+                </tr>
+                <tr>
+                  <td><strong>Corporate spies</strong></td>
+                  <td>Competitive business advantage (industrial espionage)</td>
+                  <td>Stealing unreleased product designs, pricing models, or source code from a rival company.</td>
+                </tr>
+                <tr>
+                  <td><strong>Opportunistic attackers</strong></td>
+                  <td>Easy targets with minimal effort</td>
+                  <td>Automated scripts scanning the internet for default passwords or unpatched home routers.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="cia-triad" class="content-card">
+          <h2>The CIA Triad and AAA Framework</h2>
+          <p>
+            The <strong>CIA Triad</strong> is the classic model describing the three core goals of information security:
+          </p>
+          <ul>
+            <li>
+              <strong>Confidentiality:</strong> Keeping sensitive data private so only authorized people can read it.
+              <em>Example:</em> Only you and authorized faculty can view your personal exam grades.
+            </li>
+            <li>
+              <strong>Integrity:</strong> Ensuring data stays accurate, complete, and unaltered except by authorized
+              actions. <em>Example:</em> Nobody can quietly change a grade from 62 to 92, or change the recipient
+              account number on a high-value bank transfer.
+            </li>
+            <li>
+              <strong>Availability:</strong> Keeping systems and data reachable and working when legitimate users need
+              them. <em>Example:</em> Doctors can open patient allergy records during an emergency—which is why
+              <strong>ransomware disrupting a hospital system</strong> is a severe availability failure.
+            </li>
+          </ul>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 640 310" width="640" height="310" role="img" aria-labelledby="cia-svg-title cia-svg-desc">
+              <title id="cia-svg-title">The CIA Triad: Confidentiality, Integrity, and Availability</title>
+              <desc id="cia-svg-desc">An equilateral triangle diagram connecting Confidentiality at the top, Integrity at bottom left, and Availability at bottom right, with Protected Data in the center.</desc>
+              <polygon points="320,58 145,248 495,248" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="320" cy="186" r="46" fill="#0F2442"/>
+              <text x="320" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">PROTECTED</text>
+              <text x="320" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">DATA</text>
+
+              <!-- Top Node: Confidentiality -->
+              <rect x="215" y="12" width="210" height="62" rx="10" fill="#FFFFFF" stroke="#0F2442" stroke-width="2"/>
+              <text x="320" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2442">Confidentiality</text>
+              <text x="320" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Only authorized eyes can read</text>
+
+              <!-- Bottom Left: Integrity -->
+              <rect x="20" y="232" width="218" height="64" rx="10" fill="#FFFFFF" stroke="#0F2442" stroke-width="2"/>
+              <text x="129" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2442">Integrity</text>
+              <text x="129" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Accurate and untampered data</text>
+
+              <!-- Bottom Right: Availability -->
+              <rect x="402" y="232" width="218" height="64" rx="10" fill="#FFFFFF" stroke="#0F2442" stroke-width="2"/>
+              <text x="511" y="258" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2442">Availability</text>
+              <text x="511" y="278" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Ready and reliable when needed</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 1.2:</strong> The CIA Triad balances privacy (Confidentiality), trustworthiness (Integrity), and uptime (Availability).
+            </figcaption>
+          </figure>
+
+          <h3>AAA: Authentication, Authorization, and Accounting</h3>
+          <p>
+            To evaluate access controls—and analyze real incidents—defenders also use the <strong>AAA framework</strong>:
+          </p>
+          <ul>
+            <li><strong>Authentication:</strong> Proving <em>who</em> you are (e.g., password plus a hardware security key or authenticator app).</li>
+            <li><strong>Authorization:</strong> Controlling <em>what</em> you are allowed to do once logged in (e.g., a student can view grades, only faculty can enter them).</li>
+            <li><strong>Accounting (Auditing):</strong> Recording <em>what happened</em> in logs so teams can spot misuse or investigate an incident later.</li>
+          </ul>
+        </section>
+
+        <section id="ppt-defense-in-depth" class="content-card">
+          <h2>People, Process, Technology, and Defense in Depth</h2>
+          <p>
+            Buying expensive software alone never makes an organization safe. Real security depends on three connected pillars:
+          </p>
+          <ul>
+            <li><strong>People:</strong> Trained staff, students, and leaders who recognize phishing, follow rules, and report mistakes quickly.</li>
+            <li><strong>Process:</strong> Clear repeatable rules and workflows—such as requiring two managers to verify a high-value bank transfer or requiring identity verification before resetting a password at a help desk.</li>
+            <li><strong>Technology:</strong> Tools such as multi-factor authentication (MFA), firewalls, encryption, endpoint protection, and automated backups.</li>
+          </ul>
+
+          <div class="callout callout-example">
+            <p class="callout-title">Beginner Example — Approving a High-Value Bank Transfer</p>
+            <p>
+              Suppose a company needs to wire a large payment to a supplier. <strong>Technology</strong> enforces MFA
+              login on the banking portal. <strong>Process</strong> requires two different people to approve transfers
+              above a set threshold and mandates calling the supplier on a known phone number to confirm bank details.
+              <strong>People</strong> follow that callback rule even when an email claims the transfer is “urgent.”
+            </p>
+          </div>
+
+          <h3>Defense in Depth</h3>
+          <p>
+            <strong>Defense in depth</strong> means placing multiple independent layers of security controls around
+            valuable assets. If one layer fails—such as a user clicking a phishing link—other layers still slow down,
+            block, or detect the attacker before critical data is stolen or destroyed.
+          </p>
+
+          <figure class="diagram-figure">
+            <svg viewBox="0 0 640 270" width="640" height="270" role="img" aria-labelledby="did-svg-title did-svg-desc">
+              <title id="did-svg-title">Defense in Depth Layered Security Model</title>
+              <desc id="did-svg-desc">Five nested rounded rectangles representing layered security from Policies and People on the outside down to Network, Endpoint, Application and Identity, and Data at the center.</desc>
+              <rect x="20" y="14" width="600" height="242" rx="18" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="320" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">Layer 1: Policies, Training &amp; Physical Security (People &amp; Process)</text>
+
+              <rect x="64" y="50" width="512" height="192" rx="15" fill="#DBEAFE" stroke="#1E4273" stroke-width="2"/>
+              <text x="320" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">Layer 2: Perimeter &amp; Network Security (Firewalls, Segmentation, Monitoring)</text>
+
+              <rect x="112" y="86" width="416" height="142" rx="13" fill="#BFDBFE" stroke="#16335B" stroke-width="2"/>
+              <text x="320" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">Layer 3: Devices &amp; Endpoints (Patching, EDR, Disk Encryption)</text>
+
+              <rect x="164" y="122" width="312" height="92" rx="11" fill="#93C5FD" stroke="#0F2442" stroke-width="2"/>
+              <text x="320" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F2442">Layer 4: Identity &amp; Apps (MFA, Least Privilege)</text>
+
+              <rect x="224" y="158" width="192" height="44" rx="9" fill="#0F2442"/>
+              <text x="320" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Core: Encrypted Data &amp; Backups</text>
+            </svg>
+            <figcaption>
+              <strong>Diagram 1.3:</strong> Defense in depth avoids relying on a single control. Each layer protects the layers inside it.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="information-labels" class="content-card">
+          <h2>Information Labels (Data Classification)</h2>
+          <p>
+            Not all information needs the same level of protection. <strong>Data classification</strong> assigns a label
+            to each document or record so everyone knows how carefully to store, share, and dispose of it.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Label</th>
+                  <th>Who May Access It</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Public</strong></td>
+                  <td>Anyone; disclosure causes no harm</td>
+                  <td>University course catalog, public press releases, company homepage.</td>
+                </tr>
+                <tr>
+                  <td><strong>Internal</strong></td>
+                  <td>Employees or enrolled members only</td>
+                  <td>Internal IT help-desk handbook, staff meeting schedules, campus intranet notices.</td>
+                </tr>
+                <tr>
+                  <td><strong>Confidential</strong></td>
+                  <td>Specific authorized groups; leak causes real harm</td>
+                  <td>Student exam marks, employee salary records, private customer contracts.</td>
+                </tr>
+                <tr>
+                  <td><strong>Restricted</strong></td>
+                  <td>Strictly limited, often governed by law or strict policy</td>
+                  <td>Medical patient charts, payment card details, national ID numbers, production database keys.</td>
+                </tr>
+                <tr>
+                  <td><strong>Secret</strong></td>
+                  <td>Highest sensitivity; severe organizational or national impact if exposed</td>
+                  <td>Classified government intelligence, critical encryption root keys, core unpatented trade secrets.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <em>Note:</em> Exact label names vary slightly between organizations (governments often use Public,
+            Confidential, Secret, Top Secret, while businesses commonly use Public, Internal, Confidential, Restricted).
+          </p>
+        </section>
+
+        <section id="protocols-standards-industries" class="content-card">
+          <h2>Security Protocols vs. Standards and Regulations</h2>
+          <p>
+            These three terms describe different kinds of rules in cybersecurity:
+          </p>
+          <ul>
+            <li>
+              <strong>Security Protocols:</strong> Technical step-by-step rules that computers follow to communicate
+              securely. <em>Examples:</em> <strong>TLS</strong> (used by HTTPS to encrypt web traffic), <strong>SSH</strong>
+              (secure remote terminal access), and <strong>WPA3</strong> (modern Wi-Fi security).
+            </li>
+            <li>
+              <strong>Standards &amp; Frameworks:</strong> Published best-practice blueprints created by technical bodies
+              to help organizations build and measure security consistently. <em>Examples:</em> <strong>ISO/IEC 27001</strong>,
+              <strong>NIST Cybersecurity Framework (CSF)</strong>, and <strong>PCI DSS</strong> (an industry payment-card
+              standard enforced via contracts with card networks).
+            </li>
+            <li>
+              <strong>Regulations (Laws):</strong> Legally binding rules passed by governments, with legal fines or
+              penalties for non-compliance. <em>Examples:</em> <strong>GDPR</strong> (European Union data protection law)
+              and <strong>HIPAA</strong> (U.S. healthcare privacy and security law).
+            </li>
+          </ul>
+
+          <h3>Security Requirements Across Different Industries</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Industry</th>
+                  <th>Primary Security Priorities</th>
+                  <th>Key Examples / Rules</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Healthcare</strong></td>
+                  <td>Patient safety (Availability) and medical privacy (Confidentiality)</td>
+                  <td>Hospital EHR uptime during emergencies; HIPAA privacy and breach notification rules.</td>
+                </tr>
+                <tr>
+                  <td><strong>Banking &amp; Finance</strong></td>
+                  <td>Transaction Integrity, fraud prevention, and strict audit trails</td>
+                  <td>Multi-step approval for wire transfers, strong MFA, PCI DSS for card data, financial oversight.</td>
+                </tr>
+                <tr>
+                  <td><strong>Education</strong></td>
+                  <td>Protecting student marks and personal records while keeping portals open</td>
+                  <td>Role-based grading access, student privacy protections (such as FERPA in the U.S.).</td>
+                </tr>
+                <tr>
+                  <td><strong>E-Commerce &amp; Retail</strong></td>
+                  <td>Checkout uptime, account security, and payment protection</td>
+                  <td>TLS/HTTPS on every page, tokenized payments, PCI DSS compliance.</td>
+                </tr>
+                <tr>
+                  <td><strong>Critical Infrastructure</strong></td>
+                  <td>Continuous safe physical operation (power grids, water, transport)</td>
+                  <td>Isolating operational technology (OT) networks from corporate office networks.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="cybersecurity-roles" class="content-card">
+          <h2>Cybersecurity Roles</h2>
+          <p>
+            Cybersecurity is a team discipline with both technical and non-technical paths:
+          </p>
+          <ul>
+            <li>
+              <strong>Blue Team (Defense):</strong> Monitors networks and logs, hunts threats, investigates alerts, and
+              responds to incidents (often inside a Security Operations Center, or SOC).
+            </li>
+            <li>
+              <strong>Red Team (Authorized Offense):</strong> Simulates realistic attackers—always with explicit written
+              permission—to test whether defenses and response teams actually work.
+            </li>
+            <li>
+              <strong>GRC (Governance, Risk, and Compliance):</strong> Writes security policies, tracks organizational
+              risk, manages audits, and aligns teams with standards and laws like ISO 27001 or GDPR.
+            </li>
+            <li>
+              <strong>Security Engineering:</strong> Designs and builds secure systems—such as identity/MFA systems,
+              cloud network rules, encryption pipelines, and automated security checks in code.
+            </li>
+            <li>
+              <strong>Security Leadership:</strong> Roles like the <strong>CISO</strong> (Chief Information Security
+              Officer) or Security Manager, who set strategy, prioritize budget, and explain security risks to executives.
+            </li>
+          </ul>
+        </section>
+
+        <section id="real-world-incidents" class="content-card">
+          <h2>Real-World Incident Case Studies</h2>
+          <p>
+            Studying real incidents shows how failures in people, process, and technology combine. Below, each incident
+            separates <strong>publicly confirmed facts</strong> from <strong>student analysis and inference</strong>.
+          </p>
+
+          <!-- Case Study 1: MGM Resorts -->
+          <div class="case-study">
+            <div class="case-study-header">
+              <h3>Case Study 1: MGM Resorts Cyberattack (September 2023)</h3>
+              <span class="badge badge-navy">Hospitality · Social Engineering &amp; Disruption</span>
+            </div>
+            <div class="fact-analysis-grid">
+              <div class="fact-box">
+                <span class="box-label box-label-fact">Confirmed Public Facts</span>
+                <ul>
+                  <li>In September 2023, MGM Resorts publicly disclosed a cybersecurity incident and shut down several IT systems to protect data.</li>
+                  <li>Public reporting and guest accounts documented disruptions to hotel keycards, slot machines, check-in systems, and online booking.</li>
+                  <li>In an October 5, 2023 SEC Form 8-K filing, MGM estimated a negative impact of roughly $100 million to Adjusted Property EBITDAR and under $10 million in one-time remediation expenses, and stated that unauthorized parties obtained certain customer personal information.</li>
+                  <li>Security researchers and major media reported links to the ALPHV/BlackCat ransomware affiliate group commonly tracked as Scattered Spider and reported social engineering targeting an IT help desk (note: those entry-method details came from third-party reporting rather than MGM’s brief Form 8-K).</li>
+                </ul>
+              </div>
+              <div class="analysis-box">
+                <span class="box-label box-label-analysis">Student Analysis &amp; Inference</span>
+                <ul>
+                  <li><strong>People / Process / Technology:</strong> <em>Inference:</em> If attackers convinced a help desk to reset credentials using public employee details, the gap spanned People (social engineering pressure), Process (weak caller identity verification), and Technology (insufficient phishing-resistant MFA or identity recovery safeguards).</li>
+                  <li><strong>CIA Triad:</strong> Severe <strong>Availability</strong> impact (hotel operations forced to manual workarounds) and <strong>Confidentiality</strong> impact (customer data accessed).</li>
+                  <li><strong>AAA:</strong> <strong>Authentication</strong> was bypassed if account recovery was abused; broad <strong>Authorization</strong> allowed disruption across systems; strong <strong>Accounting</strong> (logging and containment) was vital during recovery.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Study 2: Change Healthcare -->
+          <div class="case-study">
+            <div class="case-study-header">
+              <h3>Case Study 2: Change Healthcare Ransomware Attack (February 2024)</h3>
+              <span class="badge badge-navy">Healthcare · Missing MFA &amp; Ransomware</span>
+            </div>
+            <div class="fact-analysis-grid">
+              <div class="fact-box">
+                <span class="box-label box-label-fact">Confirmed Public Facts</span>
+                <ul>
+                  <li>In February 2024, Change Healthcare (a UnitedHealth Group subsidiary processing massive volumes of U.S. medical claims and prescriptions) suffered a ransomware attack attributed to ALPHV/BlackCat.</li>
+                  <li>Change Healthcare disconnected affected systems to contain the attack, causing widespread disruption to pharmacies, clinics, and billing nationwide.</li>
+                  <li>In May 2024 U.S. Congressional testimony, UnitedHealth Group CEO Andrew Witty testified that attackers entered using compromised credentials on a Citrix remote-access portal that did <em>not</em> have multi-factor authentication (MFA) enabled.</li>
+                  <li>Witty also testified that a ransom (widely reported as $22 million) was paid in an attempt to protect patient data. Later regulatory disclosures to HHS OCR reported that the breach affected well over 100 million individuals (later updated toward ~190 million).</li>
+                </ul>
+              </div>
+              <div class="analysis-box">
+                <span class="box-label box-label-analysis">Student Analysis &amp; Inference</span>
+                <ul>
+                  <li><strong>People / Process / Technology:</strong> <em>Analysis:</em> Technology lacked mandatory MFA on an internet-facing remote portal; Process failed to inventory and enforce MFA uniformly across acquired/legacy infrastructure; People relied on a single compromised credential barrier.</li>
+                  <li><strong>CIA Triad:</strong> Massive <strong>Availability</strong> failure (patients and pharmacies struggled to fill prescriptions and process claims), huge <strong>Confidentiality</strong> breach (sensitive health records exfiltrated), and operational <strong>Integrity</strong> risk while claims had to be reconciled afterward.</li>
+                  <li><strong>AAA:</strong> <strong>Authentication</strong> failed due to no MFA; post-login <strong>Authorization</strong> let attackers move laterally to critical systems; faster <strong>Accounting</strong> and anomaly alerting could reduce dwell time before ransomware deployment.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Practical Exercise or Reflection -->
+        <section id="practical-exercise" class="content-card">
+          <h2>Practical Exercise &amp; Reflection</h2>
+          <p>
+            Practice applying Day 1 concepts to a familiar campus scenario. Write down short answers in your notebook
+            before checking how each piece connects.
+          </p>
+          <div class="callout callout-info">
+            <p class="callout-title">Scenario — University Student Marks Portal</p>
+            <p>
+              Imagine a university portal where instructors upload exam marks and students log in to check their results.
+              Last semester, a student received a fake SMS claiming “Your portal password expires in 10 minutes—reply
+              with your OTP code to keep access.”
+            </p>
+            <ol>
+              <li>Which <strong>information label</strong> best fits student marks: Public, Internal, Confidential, or Secret? Explain why.</li>
+              <li>Identify one <strong>threat</strong>, one <strong>vulnerability</strong>, and one <strong>risk</strong> in this scenario.</li>
+              <li>Suggest one control for <strong>People</strong>, one for <strong>Process</strong>, and one for <strong>Technology</strong> to defend the portal in depth.</li>
+              <li>Which part of the <strong>CIA Triad</strong> is broken if an attacker alters a grade, vs. if ransomware takes the portal offline during result day?</li>
+            </ol>
+          </div>
+
+          <div id="day1-match-check" class="interactive-lab">
+            <h4>Interactive Self-Check: Match Each Scenario to the Right Concept</h4>
+            <div class="check-grid">
+              <div class="lab-field">
+                <label for="d1-q1">1. Best data label for student exam marks</label>
+                <select id="d1-q1">
+                  <option value="Public">Public</option>
+                  <option value="Internal">Internal</option>
+                  <option value="Confidential" selected>Confidential</option>
+                  <option value="Secret">Secret</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="d1-q2">2. Ransomware locks a hospital system (CIA)</label>
+                <select id="d1-q2">
+                  <option value="Confidentiality">Confidentiality</option>
+                  <option value="Integrity">Integrity</option>
+                  <option value="Availability" selected>Availability</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="d1-q3">3. Attacker secretly edits a grade (CIA)</label>
+                <select id="d1-q3">
+                  <option value="Confidentiality">Confidentiality</option>
+                  <option value="Integrity" selected>Integrity</option>
+                  <option value="Availability">Availability</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="d1-q4">4. Missing MFA on remote portal (AAA)</label>
+                <select id="d1-q4">
+                  <option value="Authentication" selected>Authentication</option>
+                  <option value="Authorization">Authorization</option>
+                  <option value="Accounting">Accounting</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom: 0.75rem;">
+              <button id="day1-run-check" class="btn btn-navy btn-sm" type="button">Execute &amp; Check Match</button>
+            </div>
+            <div id="day1-match-badge" class="match-status match-ok" aria-live="polite">ALL MATCHED (4/4)</div>
+            <pre id="day1-check-output" class="lab-output" aria-live="polite">[MATCH   ] Student marks label -&gt; Selected: Confidential
+[MATCH   ] Hospital ransomware (CIA) -&gt; Selected: Availability
+[MATCH   ] Secretly altering a grade (CIA) -&gt; Selected: Integrity
+[MATCH   ] Missing MFA on portal (AAA) -&gt; Selected: Authentication</pre>
+          </div>
+          <p>
+            <em>Class-assigned worksheet or graded reflection details:</em> To be added from class notes.
+          </p>
+        </section>
+
+        <!-- 6. What I Learned Today Recap -->
+        <section id="what-i-learned" class="content-card">
+          <h2>What I Learned Today</h2>
+          <div class="callout callout-recap" style="max-width: none;">
+            <p class="callout-title">Day 1 Key Takeaways</p>
+            <ul>
+              <li><strong>Cybersecurity is the digital subset of Information Security</strong>—both exist to protect valuable data and operations, not just computers.</li>
+              <li><strong>Risk happens where a threat meets a vulnerability.</strong> Controls reduce risk across <strong>People, Process, and Technology</strong> using <strong>Defense in Depth</strong>.</li>
+              <li><strong>CIA (Confidentiality, Integrity, Availability)</strong> defines what we protect, while <strong>AAA (Authentication, Authorization, Accounting)</strong> helps enforce and verify access.</li>
+              <li><strong>Real incidents like MGM Resorts and Change Healthcare</strong> prove that missing basic controls—such as MFA or strong help-desk identity verification—can cause massive financial and human disruption.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7. Review Questions -->
+        <section id="review-questions" class="content-card">
+          <h2>Review Questions</h2>
+          <p>Try answering each question in your own words before expanding the answers below.</p>
+          <ol class="review-list">
+            <li>What is the difference between Information Security and Cybersecurity? Give one example of each.</li>
+            <li>Explain the difference between a threat, a vulnerability, and a risk using a hospital ransomware example.</li>
+            <li>How does a malicious insider differ from an opportunistic attacker?</li>
+            <li>Which part of the CIA Triad is primarily damaged when ransomware encrypts hospital records, and which part is damaged if an attacker secretly edits a patient’s blood type?</li>
+            <li>Why is “People, Process, and Technology” stronger than relying on security software alone?</li>
+            <li>What is the difference between a security protocol (like TLS), a standard (like ISO/IEC 27001), and a regulation (like GDPR or HIPAA)?</li>
+            <li>In the Change Healthcare incident, what confirmed authentication weakness allowed initial entry, and how does that map to the AAA framework?</li>
+          </ol>
+        </section>
+
+        <!-- 8. Expandable Answer Section, Hidden by Default -->
+        <section id="review-answers" class="content-card" data-answers-section>
+          <div class="answers-toolbar">
+            <h2 style="margin: 0; border: none; padding: 0;">Review Answers</h2>
+            <button class="btn btn-outline" type="button" data-toggle-all-answers aria-expanded="false">
+              Expand all answers
+            </button>
+          </div>
+          <p>Answers are hidden by default so you can self-test first. Select any question to reveal its explanation.</p>
+
+          <details class="answer-item">
+            <summary>Question 1 — Information Security vs. Cybersecurity</summary>
+            <div class="answer-body">
+              <p>
+                <strong>Information Security</strong> protects information in all forms—paper, spoken, physical, and
+                digital (for example, locking printed exam papers in a cabinet). <strong>Cybersecurity</strong> is the
+                digital subset focused on computers, software, and networks (for example, requiring MFA and encryption
+                on an online grade portal).
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 2 — Threat, Vulnerability, and Risk (Hospital Ransomware)</summary>
+            <div class="answer-body">
+              <p>
+                The <strong>threat</strong> is the ransomware group targeting healthcare networks. The
+                <strong>vulnerability</strong> might be an unpatched server or a remote-access login without MFA. The
+                <strong>risk</strong> is the likelihood and severe impact of hospital systems going offline and delaying
+                patient care.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 3 — Malicious Insider vs. Opportunistic Attacker</summary>
+            <div class="answer-body">
+              <p>
+                A <strong>malicious insider</strong> already has trusted access inside an organization and abuses it
+                intentionally. An <strong>opportunistic attacker</strong> is usually an outsider scanning broadly for
+                any easy, unprotected target without focusing on one specific victim in advance.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 4 — CIA Triad in a Hospital Scenario</summary>
+            <div class="answer-body">
+              <p>
+                Ransomware locking hospital staff out of medical systems primarily damages <strong>Availability</strong>
+                (and often <strong>Confidentiality</strong> too if patient data was stolen first). Secretly altering a
+                patient’s blood type damages <strong>Integrity</strong>, because the stored information is no longer accurate.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 5 — Why People, Process, and Technology Must Work Together</summary>
+            <div class="answer-body">
+              <p>
+                Software cannot fix unsafe habits or missing rules. For example, even with encrypted banking tools
+                (Technology), a scammer can trick someone into approving a transfer if staff aren’t trained (People)
+                and there is no dual-approval or phone-callback rule (Process).
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 6 — Protocols vs. Standards vs. Regulations</summary>
+            <div class="answer-body">
+              <p>
+                A <strong>protocol</strong> (like TLS) defines how computers technically exchange secure data. A
+                <strong>standard</strong> (like ISO/IEC 27001) provides an agreed best-practice blueprint for managing
+                security. A <strong>regulation</strong> (like GDPR or HIPAA) is a law enforced by a government with
+                legal penalties.
+              </p>
+            </div>
+          </details>
+
+          <details class="answer-item">
+            <summary>Question 7 — Change Healthcare &amp; AAA</summary>
+            <div class="answer-body">
+              <p>
+                According to UnitedHealth Group’s May 2024 Congressional testimony, attackers used compromised
+                credentials on a Citrix remote-access portal that lacked <strong>multi-factor authentication (MFA)</strong>.
+                In the AAA framework, that is a breakdown in <strong>Authentication</strong> (verifying identity with
+                only a single factor instead of stronger multi-factor verification).
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 9. Next Class Preview -->
+        <section id="next-class" class="next-class-card" aria-labelledby="next-class-heading">
+          <div>
+            <h2 id="next-class-heading">Next Class: Day 2 — Cryptography Foundations &amp; Classical Ciphers</h2>
+            <p>
+              Next, we zoom into how mathematics protects messages: plaintext and ciphertext, Alice/Bob/Oscar,
+              modular arithmetic, Caesar and affine ciphers, frequency analysis, and Kerckhoffs’s principle.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="day-2.html">Continue to Day 2 →</a>
+        </section>
+
+        <nav class="day-pager" aria-label="Page navigation">
+          <a class="btn btn-outline" href="../index.html">← Back to Home</a>
+          <a class="btn btn-navy" href="day-2.html">Day 2: Classical Ciphers →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cybersecurity &amp; Cryptography Learning Notes</strong><br>
+        Day 1 — Cybersecurity Introduction · <a href="../references.html">View Sources &amp; References</a>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="day-2.html">Day 2</a>
+        <a href="day-3.html">Day 3</a>
+        <a href="day-4.html">Day 4</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

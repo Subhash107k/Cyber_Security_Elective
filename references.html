@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sources &amp; References — Cybersecurity Learning Notes</title>
+  <meta name="description" content="Authoritative standards, primary incident disclosures, library documentation, and textbooks referenced in the four-day cybersecurity and cryptography learning portfolio.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Cybersecurity Learning Notes</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="days/day-1.html">Day 1</a>
+        <a href="days/day-2.html">Day 2</a>
+        <a href="days/day-3.html">Day 3</a>
+        <a href="days/day-4.html">Day 4</a>
+        <a href="index.html#notebooks">Notebooks</a>
+        <a href="references.html" aria-current="page">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Sources &amp; References</span>
+        </nav>
+        <h1>Sources, Standards &amp; Learning References</h1>
+        <p class="lead">
+          Documentation, public disclosures, technical standards, and beginner-friendly textbooks used to verify
+          factual claims and technical accuracy across Days 1 through 4.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="content-card">
+          <h2>Accuracy &amp; Attribution Policy</h2>
+          <p>
+            These notes combine core cybersecurity and cryptography foundations with official public documentation.
+            Whenever an incident is discussed, publicly confirmed disclosures are separated from student analysis
+            and framework interpretation.
+          </p>
+          <ul>
+            <li><strong>Confirmed facts</strong> come from primary disclosures such as SEC filings, official Congressional testimony, and technical standards.</li>
+            <li><strong>Analysis and inferences</strong> explain how concepts like CIA, AAA, or People/Process/Technology apply to an event.</li>
+            <li><strong>Educational demos</strong> (classical ciphers, toy XOR, toy RSA factorization) are explicitly labeled as learning-only and never recommended for real security.</li>
+            <li><strong>Missing class-specific details</strong> (such as lecture dates or institution-specific assignments) are marked <em>“To be added from class notes.”</em></li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h2>Day 1 — Cybersecurity Fundamentals &amp; Incident Sources</h2>
+          <ul>
+            <li>
+              <strong>NIST Computer Security Resource Center (CSRC) Glossary:</strong>
+              Definitions for cybersecurity, information security, threat, vulnerability, risk, confidentiality, integrity, and availability —
+              <a href="https://csrc.nist.gov/glossary" target="_blank" rel="noopener noreferrer">csrc.nist.gov/glossary</a>
+            </li>
+            <li>
+              <strong>NIST Cybersecurity Framework (CSF) 2.0 (2024):</strong>
+              Industry-neutral guidance on security governance, risk management, and layered defense —
+              <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">nist.gov/cyberframework</a>
+            </li>
+            <li>
+              <strong>ISO/IEC 27001 Information Security Management:</strong>
+              International standard for establishing and maintaining an Information Security Management System (ISMS) —
+              <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener noreferrer">iso.org/standard/27001</a>
+            </li>
+            <li>
+              <strong>MGM Resorts International — SEC Form 8-K Filing (October 5, 2023):</strong>
+              Public company disclosure detailing the September 2023 cybersecurity issue, system shutdowns, customer data access, and estimated financial impact (~$100M Adjusted Property EBITDAR impact and &lt;$10M one-time remediation expenses) —
+              <a href="https://www.sec.gov/edgar/browse/?CIK=0000789570" target="_blank" rel="noopener noreferrer">SEC EDGAR (MGM Resorts filings)</a>
+            </li>
+            <li>
+              <strong>Change Healthcare / UnitedHealth Group — U.S. Congressional Testimony (May 1, 2024) &amp; HHS OCR Portal:</strong>
+              Public testimony by UnitedHealth Group CEO Andrew Witty before the U.S. Senate Finance Committee and House Energy &amp; Commerce Committee regarding the February 2024 ransomware attack, compromised credentials on a Citrix portal without MFA, service disruptions, ransom payment, and patient data impact —
+              <a href="https://www.finance.senate.gov/hearings/hacking-americas-health-care-assessing-the-change-healthcare-cyber-attack-and-whats-next" target="_blank" rel="noopener noreferrer">U.S. Senate Finance Committee Hearing (May 2024)</a> and
+              <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf" target="_blank" rel="noopener noreferrer">HHS OCR Breach Portal</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h2>Day 2 — Cryptography Foundations &amp; Classical Ciphers</h2>
+          <ul>
+            <li>
+              <strong>Christof Paar &amp; Jan Pelzl, <em>Understanding Cryptography</em>:</strong>
+              Beginner-accessible coverage of modular arithmetic, Caesar/substitution/affine ciphers, Alice/Bob/Oscar notation, and Kerckhoffs’s principle —
+              <a href="https://www.crypto-textbook.com/" target="_blank" rel="noopener noreferrer">crypto-textbook.com</a>
+            </li>
+            <li>
+              <strong>Auguste Kerckhoffs (1883), <em>La cryptographie militaire</em>:</strong>
+              Historical origin of Kerckhoffs’s principle (security depends on keeping the key secret, not hiding the algorithm design).
+            </li>
+            <li>
+              <strong>Jean-Philippe Aumasson, <em>Serious Cryptography</em> (No Starch Press):</strong>
+              Clear explanations of why encryption alone does not provide integrity and why modern systems use authenticated encryption.
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h2>Day 3 — Stream Ciphers, Randomness &amp; Python Lab</h2>
+          <ul>
+            <li>
+              <strong>Python Standard Library — <code>secrets</code> module:</strong>
+              Official guidance on generating cryptographically strong random numbers suitable for keys, tokens, and nonces (and why <code>random</code> must not be used for security) —
+              <a href="https://docs.python.org/3/library/secrets.html" target="_blank" rel="noopener noreferrer">docs.python.org/3/library/secrets.html</a>
+            </li>
+            <li>
+              <strong>PyCA <code>cryptography</code> Documentation:</strong>
+              Official reference for the high-level <code>Fernet</code> recipe and low-level <code>hazmat</code> primitives such as <code>AESGCM</code> —
+              <a href="https://cryptography.io/en/latest/" target="_blank" rel="noopener noreferrer">cryptography.io</a>
+            </li>
+            <li>
+              <strong>NIST SP 800-38D — Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC:</strong>
+              Specification of AES-GCM and strict nonce uniqueness requirements —
+              <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/sp/800/38/d/final</a>
+            </li>
+            <li>
+              <strong>NIST SP 800-90B — Recommendation for the Entropy Sources Used for Random Bit Generation:</strong>
+              Foundational background on entropy and random bit generation —
+              <a href="https://csrc.nist.gov/pubs/sp/800/90/b/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/sp/800/90/b/final</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h2>Day 4 — Block Ciphers, AES, RSA, OpenSSL &amp; Lab Setup</h2>
+          <ul>
+            <li>
+              <strong>NIST FIPS 197 (Updated May 2023) — Advanced Encryption Standard (AES):</strong>
+              Official standard defining 128-bit block size, 128/192/256-bit key lengths, and SubBytes, ShiftRows, MixColumns, and AddRoundKey —
+              <a href="https://csrc.nist.gov/pubs/fips/197/upd1/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/fips/197/upd1/final</a>
+            </li>
+            <li>
+              <strong>NIST Legacy DES Withdrawal (FIPS 46-3 withdrawn 2005):</strong>
+              Background on why 56-bit DES is obsolete and replaced by AES.
+            </li>
+            <li>
+              <strong>RFC 8017 — PKCS #1: RSA Cryptography Specifications Version 2.2:</strong>
+              Official specification for RSA key pairs, RSAES-OAEP encryption, and RSASSA-PSS digital signatures —
+              <a href="https://datatracker.ietf.org/doc/html/rfc8017" target="_blank" rel="noopener noreferrer">datatracker.ietf.org/doc/html/rfc8017</a>
+            </li>
+            <li>
+              <strong>OpenSSL Project Documentation (3.x):</strong>
+              Command-line manual pages for <code>genpkey</code>, <code>pkey</code>, <code>pkeyutl</code>, <code>dgst</code>, and <code>enc</code> —
+              <a href="https://docs.openssl.org/" target="_blank" rel="noopener noreferrer">docs.openssl.org</a>
+            </li>
+            <li>
+              <strong>Jupyter / IPython Kernel Documentation:</strong>
+              Registering a Python virtual environment as a Jupyter notebook kernel with <code>ipykernel</code> —
+              <a href="https://ipykernel.readthedocs.io/en/latest/install.html" target="_blank" rel="noopener noreferrer">ipykernel.readthedocs.io</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="callout callout-info" style="max-width: none;">
+          <p class="callout-title">Class-Specific Reading List</p>
+          <p>
+            Additional lecture slides, textbook chapters, or lab handouts assigned by the instructor:
+            <strong>To be added from class notes.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cybersecurity &amp; Cryptography Learning Notes</strong><br>
+        Educational student study portfolio · Static site ready for GitHub Pages.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="days/day-1.html">Day 1</a>
+        <a href="days/day-2.html">Day 2</a>
+        <a href="days/day-3.html">Day 3</a>
+        <a href="days/day-4.html">Day 4</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
