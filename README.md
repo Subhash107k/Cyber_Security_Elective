@@ -1,5 +1,9 @@
 # Cybersecurity & Cryptography Learning Portfolio
 
+> **Live Website:** [https://subhash107k.github.io/Cyber_Security_Elective/](https://subhash107k.github.io/Cyber_Security_Elective/)
+>
+> Quick Links: [Day 1](https://subhash107k.github.io/Cyber_Security_Elective/days/day-1.html) · [Day 2](https://subhash107k.github.io/Cyber_Security_Elective/days/day-2.html) · [Day 3](https://subhash107k.github.io/Cyber_Security_Elective/days/day-3.html) · [Day 4](https://subhash107k.github.io/Cyber_Security_Elective/days/day-4.html) · [PDF & Word Notebooks](https://subhash107k.github.io/Cyber_Security_Elective/#notebooks) · [References](https://subhash107k.github.io/Cyber_Security_Elective/references.html)
+
 A calm, beginner-friendly student learning website and Python lab repository that organizes four classes of cybersecurity and cryptography study notes. Built with plain semantic HTML, responsive CSS, vanilla JavaScript, inline SVG diagrams, and runnable local Python scripts—with zero build tools required for **GitHub Pages**.
 
 ---
@@ -35,6 +39,7 @@ Each class day follows a consistent **nine-part learning layout**:
 Cyber_Security_Elective/
 ├── index.html                      # Home page: purpose, progress, live topic search, 4 day cards
 ├── references.html                 # Authoritative standards, public disclosures, and textbook links
+├── privacy.html                    # Privacy policy, ethical use policy, accuracy & MIT license
 ├── days/
 │   ├── day-1.html                  # Day 1 — Cybersecurity Introduction
 │   ├── day-2.html                  # Day 2 — Cryptography Foundations & Classical Ciphers
@@ -158,8 +163,8 @@ python labs/day-4/03_hybrid_encryption.py
 3. Under **Build and deployment**:
    - Set **Source** to **Deploy from a branch**.
    - Set **Branch** to **`main`** and folder to **`/ (root)`**, then click **Save**.
-4. Wait ~1–2 minutes for GitHub Pages to deploy. Your site will be live at:
-   `https://<your-username>.github.io/<your-repository-name>/`
+4. Wait ~1–2 minutes for GitHub Pages to deploy. Your site is live at:
+   [https://subhash107k.github.io/Cyber_Security_Elective/](https://subhash107k.github.io/Cyber_Security_Elective/)
 
 Because every link in this project uses clean relative paths (and `.nojekyll` is included), the site works identically locally and under a GitHub Pages repository subpath.
 
