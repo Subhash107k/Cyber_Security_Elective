@@ -68,7 +68,7 @@ Cyber_Security_Elective/
 │   │   └── check.py                # Self-checker for the Python tasks
 │   └── assignment-2/
 │       ├── README.md               # Question index
-│       ├── question-1/RSA_Factorization/  # Breaking small RSA keys: notebook, program, screenshots
+│       ├── question-1/             # Breaking small RSA keys: notebook, program, screenshots
 │       ├── question-2/             # RSA with OpenSSL: answer, notebook, shell script, output
 │       ├── question-3/             # Random numbers: program and output
 │       ├── question-4/             # AES-128/192/256 file encryption: program, notebook, sample file
@@ -94,6 +94,7 @@ Cyber_Security_Elective/
 │   ├── js/main.js                  # Search/filtering, copy buttons, OS tabs, interactive demos
 │   └── img/favicon.svg             # Shield SVG favicon
 ├── requirements.txt                # Python `cryptography` package for local labs
+├── .gitattributes              # Keeps LF line endings in shell scripts
 ├── .gitignore                      # Ignores .venv/, *.pem, *.key, sandbox_keys/, etc.
 ├── .nojekyll                       # Serves static files cleanly on GitHub Pages
 ├── LICENSE                         # MIT License
@@ -186,7 +187,7 @@ python assessments/assignment-1/check.py
 
 | Question | Topic | Files | Status |
 |---|---|---|---|
-| 1 | Factoring small RSA keys | [Answer](assessments/assignment-2/question-1/RSA_Factorization/answer.md) · [Notebook](assessments/assignment-2/question-1/RSA_Factorization/rsa_factorization.ipynb) · [Program](assessments/assignment-2/question-1/RSA_Factorization/rsa_interactive.py) | Answered |
+| 1 | Factoring small RSA keys | [Answer](assessments/assignment-2/question-1/answer.md) · [Notebook](assessments/assignment-2/question-1/rsa_factorization.ipynb) · [Program](assessments/assignment-2/question-1/rsa_interactive.py) | Answered |
 | 2 | RSA with OpenSSL | [Answer](assessments/assignment-2/question-2/answer.md) · [Notebook](assessments/assignment-2/question-2/openssl_rsa.ipynb) · [Script](assessments/assignment-2/question-2/openssl_demo.sh) | Answered; screenshots to add |
 | 3 | Random numbers | [Program](assessments/assignment-2/question-3/random_numbers.py) · [Output](assessments/assignment-2/question-3/output.txt) | Program done; written answer to add |
 | 4 | AES-128, AES-192 and AES-256 | [Program](assessments/assignment-2/question-4/aes_file.py) · [Notebook](assessments/assignment-2/question-4/aes_analysis.ipynb) | Program done; written answer to add |
@@ -207,7 +208,7 @@ Run the programs from the repository root with Python 3.10 or newer:
 
 ```bash
 # Question 1: break a small RSA key (asks for a key size and message)
-python assessments/assignment-2/question-1/RSA_Factorization/rsa_interactive.py
+python assessments/assignment-2/question-1/rsa_interactive.py
 
 # Question 2: OpenSSL demo (Linux, or Git Bash on Windows)
 bash assessments/assignment-2/question-2/openssl_demo.sh
