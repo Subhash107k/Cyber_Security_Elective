@@ -6,7 +6,7 @@ folder for each question, with its answer and programs.
 | Assignment | Covers | Marks | Status |
 |---|---|---|---|
 | [Assignment 1](assignment-1/) | Days 1-4 | 50 | Not started |
-| [Assignment 2](assignment-2/) | RSA, OpenSSL, randomness, AES, PQC, brute force | - | In progress: 4 of 8 answers written |
+| [Assignment 2](assignment-2/) | RSA, OpenSSL, randomness, AES, brute force | - | Answers written; screenshots to add |
 
 > **Assignment 1 is a self-made practice paper** based on the Day 1-4 notes. It is not an official
 > class handout. If your instructor gives you a brief, replace the questions with the official ones.
