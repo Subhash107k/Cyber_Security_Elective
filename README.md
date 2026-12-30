@@ -251,7 +251,7 @@ Because every link in this project uses clean relative paths (and `.nojekyll` is
    - Update `totalPlannedDays: 5` (or your full course total).
    - Append a new object for Day 5 inside `SITE_DATA.days` (number, path, title, summary, tags, and topic section anchors).
    - The Home page cards, progress bar, and live topic search will automatically include Day 5!
-3. **Update navigation links:** Add `<a href="days/day-5.html">Day 5</a>` (or `day-5.html` inside `days/`) to the header `<nav>` and update the "Next class" button at the bottom of `days/day-4.html`.
+3. **Update the links:** Add a Day 5 link to the "Study Days" list in each page's footer, and update the "Next class" button at the bottom of `days/day-4.html`. The header menu does not list the days.
 4. **Add any new Python scripts** under `labs/day-5/` and add new references in `references.html`.
 
 ---
