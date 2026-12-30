@@ -1,4 +1,4 @@
-"""Question 6, program 2: recover "12345" by brute force, without knowing the key.
+"""Question 5, program 2: recover "12345" by brute force, without knowing the key.
 
     python decrypt_me.py 16 <hex output of encrypt_me.py>
     python decrypt_me.py 32 <hex> --limit 0      # no time limit

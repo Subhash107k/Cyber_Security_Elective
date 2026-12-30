@@ -1,4 +1,4 @@
-# Question 6
+# Question 5
 
 > KeyLength , Key Space and Brute Force assignment
 > https://forms.gle/kEMxLyedVg834jQp6
@@ -39,7 +39,7 @@ python decrypt_me.py 32 <encrypted data> --limit 0    # no time limit
 
 ## Time taken
 
-Measured with 6 processes on a 12-thread laptop. Full output: [output.txt](output.txt). _Add screenshots here._
+Measured with 6 processes on a 12-thread laptop. Full output: [output.txt](output.txt).
 
 | Key length (bits) | Key space | Result | Time |
 |---:|---:|---|---|
@@ -50,6 +50,15 @@ Measured with 6 processes on a 12-thread laptop. Full output: [output.txt](outpu
 | 128 | 3.40 × 10³⁸ | Not finished | about 3.5 × 10²⁴ years (estimate) |
 | 256 | 1.16 × 10⁷⁷ | Not finished | about 1.3 × 10⁶³ years (estimate) |
 | 1024 | 1.80 × 10³⁰⁸ | Not finished | about 2 × 10²⁹⁴ years (estimate) |
+
+### Screenshot
+
+![Terminal running encrypt_me.py and decrypt_me.py for 8, 16, 64, 128, 256 and 1024 bits](screenshots/01-brute-force.png)
+
+This is a separate run from the table, so the keys, speeds and times are different. It leaves out 32 bits because that search
+takes many minutes. The 32-bit result is in [output.txt](output.txt).
+
+### Notes on the times
 
 The 32-bit key was found after about 65% of the key space. Trying all of it would take about 27 minutes.
 

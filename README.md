@@ -69,10 +69,10 @@ Cyber_Security_Elective/
 │   └── assignment-2/
 │       ├── README.md               # Question index
 │       ├── question-1/             # Breaking small RSA keys: notebook, program, screenshots
-│       ├── question-2/             # RSA with OpenSSL: answer, notebook, shell script, output
+│       ├── question-2/             # RSA with OpenSSL: answer, notebook, shell script, output, screenshot
 │       ├── question-3/             # Random numbers: answer, program, output
 │       ├── question-4/             # AES-128/192/256 file encryption: answer, program, notebook, sample file
-│       └── question-6/             # Key length and brute force: answer, programs, notebook, output
+│       └── question-5/             # Key length and brute force: answer, programs, notebook, output, screenshot
 ├── labs/
 │   ├── README.md                   # Lab setup guide & safety scope
 │   ├── verify_all_examples.py      # All-in-one 26-check MATCH/MISMATCH verifier (Days 2–4)
@@ -171,7 +171,7 @@ python labs/day-4/03_hybrid_encryption.py
 | Assignment | Covers | Status |
 |---|---|---|
 | [Assignment 1](assessments/assignment-1/) | Days 1–4 practice paper (50 marks) | Not started |
-| [Assignment 2](assessments/assignment-2/) | RSA, OpenSSL, randomness, AES, brute force | In progress |
+| [Assignment 2](assessments/assignment-2/) | RSA, OpenSSL, randomness, AES, brute force | Answers written |
 
 ### Assignment 1
 
@@ -187,10 +187,10 @@ python assessments/assignment-1/check.py
 | Question | Topic | Files | Status |
 |---|---|---|---|
 | 1 | Factoring small RSA keys | [Answer](assessments/assignment-2/question-1/answer.md) · [Notebook](assessments/assignment-2/question-1/rsa_factorization.ipynb) · [Program](assessments/assignment-2/question-1/rsa_interactive.py) | Answered |
-| 2 | RSA with OpenSSL | [Answer](assessments/assignment-2/question-2/answer.md) · [Notebook](assessments/assignment-2/question-2/openssl_rsa.ipynb) · [Script](assessments/assignment-2/question-2/openssl_demo.sh) | Answered; screenshots to add |
+| 2 | RSA with OpenSSL | [Answer](assessments/assignment-2/question-2/answer.md) · [Notebook](assessments/assignment-2/question-2/openssl_rsa.ipynb) · [Script](assessments/assignment-2/question-2/openssl_demo.sh) | Answered |
 | 3 | Random numbers | [Answer](assessments/assignment-2/question-3/answer.md) · [Program](assessments/assignment-2/question-3/random_numbers.py) · [Output](assessments/assignment-2/question-3/output.txt) | Answered |
 | 4 | AES-128, AES-192 and AES-256 | [Answer](assessments/assignment-2/question-4/answer.md) · [Program](assessments/assignment-2/question-4/aes_file.py) · [Notebook](assessments/assignment-2/question-4/aes_analysis.ipynb) | Answered |
-| 6 | Key length, key space and brute force | [Answer](assessments/assignment-2/question-6/answer.md) · [Notebook](assessments/assignment-2/question-6/brute_force.ipynb) · [Encrypt](assessments/assignment-2/question-6/encrypt_me.py) · [Decrypt](assessments/assignment-2/question-6/decrypt_me.py) | Answered; screenshots to add |
+| 5 | Key length, key space and brute force | [Answer](assessments/assignment-2/question-5/answer.md) · [Notebook](assessments/assignment-2/question-5/brute_force.ipynb) · [Encrypt](assessments/assignment-2/question-5/encrypt_me.py) · [Decrypt](assessments/assignment-2/question-5/decrypt_me.py) | Answered |
 
 **Main results** (times are from one laptop and change on every run):
 
@@ -215,9 +215,9 @@ python assessments/assignment-2/question-3/random_numbers.py
 # Question 4: encrypt a file with each AES key size (needs requirements.txt installed)
 python assessments/assignment-2/question-4/aes_file.py assessments/assignment-2/question-4/sample.txt
 
-# Question 6: encrypt "12345", then find the key by brute force
-python assessments/assignment-2/question-6/encrypt_me.py 16
-python assessments/assignment-2/question-6/decrypt_me.py 16 68968dcf90   # or your own output from encrypt_me.py
+# Question 5: encrypt "12345", then find the key by brute force
+python assessments/assignment-2/question-5/encrypt_me.py 16
+python assessments/assignment-2/question-5/decrypt_me.py 16 68968dcf90   # or your own output from encrypt_me.py
 ```
 
 To run the notebooks, install the kernel with `python -m pip install ipykernel`, then open them in VS Code or Jupyter.

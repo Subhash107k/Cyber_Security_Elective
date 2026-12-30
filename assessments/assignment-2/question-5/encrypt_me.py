@@ -1,4 +1,4 @@
-"""Question 6, program 1: encrypt "12345" with a random key of the given length in bits.
+"""Question 5, program 1: encrypt "12345" with a random key of the given length in bits.
 
     python encrypt_me.py 16
 """

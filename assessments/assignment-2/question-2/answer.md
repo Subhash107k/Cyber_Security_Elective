@@ -60,7 +60,12 @@ MATCH: decrypted.txt is identical to plain.txt
 [openssl_demo.sh](openssl_demo.sh) runs all the steps on one computer (`bash openssl_demo.sh`), and
 [output.txt](output.txt) is the full output.
 
-_Add screenshots of the commands and of the files sent by WhatsApp or email here._
+### Screenshot
+
+![Terminal running openssl_demo.sh, ending with MATCH](screenshots/01-openssl-demo.png)
+
+This is a separate run from `output.txt`, so the key and the encrypted bytes are different. The script does Alice's and Bob's
+steps on one computer, so the picture does not show the files being sent by WhatsApp or email.
 
 ## What this proves
 

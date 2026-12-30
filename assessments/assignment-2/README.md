@@ -1,15 +1,15 @@
 # Assignment 2 - RSA, OpenSSL, Randomness, AES and Brute Force
 
-Each question has its own folder. In Questions 1, 2 and 6, `answer.md` starts with the original question, unchanged.
-Question 6 had no number in the original assignment.
+Each question has its own folder. In Questions 1, 2 and 5, `answer.md` starts with the original question, unchanged.
+Question 5 had no number in the original assignment.
 
 | Question | Topic | Answer | Programs and notebooks |
 |---|---|---|---|
 | 1 | Factoring small RSA keys | [answer](question-1/answer.md) | [rsa_factorization.ipynb](question-1/rsa_factorization.ipynb), [rsa_interactive.py](question-1/rsa_interactive.py) |
-| 2 | RSA with OpenSSL | [answer](question-2/answer.md) (screenshots to add) | [openssl_rsa.ipynb](question-2/openssl_rsa.ipynb), [openssl_demo.sh](question-2/openssl_demo.sh) |
+| 2 | RSA with OpenSSL | [answer](question-2/answer.md) | [openssl_rsa.ipynb](question-2/openssl_rsa.ipynb), [openssl_demo.sh](question-2/openssl_demo.sh) |
 | 3 | Random numbers | [answer](question-3/answer.md) | [random_numbers.py](question-3/random_numbers.py) |
 | 4 | AES-128, AES-192 and AES-256 | [answer](question-4/answer.md) | [aes_analysis.ipynb](question-4/aes_analysis.ipynb), [aes_file.py](question-4/aes_file.py) |
-| 6 | Key length, key space and brute force | [answer](question-6/answer.md) (screenshots to add) | [brute_force.ipynb](question-6/brute_force.ipynb), [encrypt_me.py](question-6/encrypt_me.py), [decrypt_me.py](question-6/decrypt_me.py) |
+| 5 | Key length, key space and brute force | [answer](question-5/answer.md) | [brute_force.ipynb](question-5/brute_force.ipynb), [encrypt_me.py](question-5/encrypt_me.py), [decrypt_me.py](question-5/decrypt_me.py) |
 
 Question 4 needs `pip install cryptography`. The other programs need only Python or OpenSSL.
 The notebooks also need `pip install ipykernel`.
