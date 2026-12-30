@@ -1,0 +1,20 @@
+How many random numbers? 10
+Smallest number: 1
+Largest number: 100
+
+1. random module, no seed (changes every run)
+   Integers 1 to 100: [91, 34, 57, 54, 40, 85, 91, 24, 4, 93]
+   Float 0 to 1: 0.5256481918227481
+
+2. random module, seed 42 (identical every run, so it is predictable)
+   first : [82, 15, 4, 95, 36, 32, 29, 18, 95, 14]
+   second: [82, 15, 4, 95, 36, 32, 29, 18, 95, 14]
+
+3. secrets module (operating-system randomness, safe for keys)
+   Integers 1 to 100: [8, 17, 35, 54, 54, 89, 88, 57, 80, 51]
+   128-bit key: ef6376575592fe620d6b67f469dab271
+
+4. Is it uniform? Dice rolls even out as the sample grows
+     60 rolls -> 1:9  2:9  3:10  4:11  5:12  6:9  (largest deviation 20.0%)
+   6000 rolls -> 1:989  2:1022  3:997  4:994  5:1029  6:969  (largest deviation 3.1%)
+ 600000 rolls -> 1:99918  2:100496  3:100008  4:99707  5:100079  6:99792  (largest deviation 0.5%)

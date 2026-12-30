@@ -1,4 +1,4 @@
-# Python Cryptography Labs (Days 3 & 4)
+# Python Cryptography Labs (Days 2–4)
 
 All scripts in this folder are **safe, local, educational demonstrations** operating only on synthetic test strings in memory. They do not target external networks, Wi-Fi, websites, or user accounts, and they never write private keys to this repository.
 

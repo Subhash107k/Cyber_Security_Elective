@@ -1,0 +1,52 @@
+> python encrypt_me.py 8
+fb73b72869
+> python decrypt_me.py 8 fb73b72869 --limit 5
+DONE
+Key found  : b6
+Keys tried : 183 of 256
+Time taken : 0.0003 s
+
+> python encrypt_me.py 16
+68968dcf90
+> python decrypt_me.py 16 68968dcf90 --limit 5
+DONE
+Key found  : bbfc
+Keys tried : 48,125 of 65,536
+Time taken : 0.0718 s
+
+> python encrypt_me.py 32
+90dd4e0823
+> python decrypt_me.py 32 90dd4e0823 --limit 0
+DONE
+Key found  : a5871710
+Keys tried : 2,777,093,905 of 4,294,967,296
+Time taken : 1059.3205 s
+
+> python encrypt_me.py 64
+5039fce267
+> python decrypt_me.py 64 5039fce267 --limit 5
+NOT FOUND within 5 s
+Speed      : 3,031,694 keys/s
+Full search: 6.08e+12 s = 1.93e+05 years (estimate)
+
+> python encrypt_me.py 128
+4abc181cb6
+> python decrypt_me.py 128 4abc181cb6 --limit 5
+NOT FOUND within 5 s
+Speed      : 3,060,826 keys/s
+Full search: 1.11e+32 s = 3.52e+24 years (estimate)
+
+> python encrypt_me.py 256
+fdb5e6ccf7
+> python decrypt_me.py 256 fdb5e6ccf7 --limit 5
+NOT FOUND within 5 s
+Speed      : 2,873,169 keys/s
+Full search: 4.03e+70 s = 1.28e+63 years (estimate)
+
+> python encrypt_me.py 1024
+ea9883e184
+> python decrypt_me.py 1024 ea9883e184 --limit 5
+NOT FOUND within 5 s
+Speed      : 2,690,796 keys/s
+Full search: 6.68e+301 s = 2.12e+294 years (estimate)
+

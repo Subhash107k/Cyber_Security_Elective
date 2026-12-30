@@ -59,6 +59,21 @@ Cyber_Security_Elective/
 │       ├── Day-2-Cryptography-Foundations-and-Classical-Ciphers.docx
 │       ├── Day-3-Stream-Ciphers-Randomness-and-Python-Lab.docx
 │       └── Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.docx
+├── assessments/
+│   ├── README.md                   # Assignment index and how to add another
+│   ├── assignment-1/
+│   │   ├── index.html              # Questions (50-mark practice paper, Days 1–4)
+│   │   ├── submission.md           # Answer sheet
+│   │   ├── starter.py              # Python tasks to complete
+│   │   └── check.py                # Self-checker for the Python tasks
+│   └── assignment-2/
+│       ├── README.md               # Question index
+│       ├── question-1/RSA_Factorization/  # Breaking small RSA keys: notebook, program, screenshots
+│       ├── question-2/             # RSA with OpenSSL: answer, notebook, shell script, output
+│       ├── question-3/             # Random numbers: program and output
+│       ├── question-4/             # AES-128/192/256 file encryption: program, notebook, sample file
+│       ├── question-6/             # Key length and brute force: answer, programs, notebook, output
+│       └── question-7/             # Three important learnings: answer
 ├── labs/
 │   ├── README.md                   # Lab setup guide & safety scope
 │   ├── verify_all_examples.py      # All-in-one 26-check MATCH/MISMATCH verifier (Days 2–4)
@@ -105,7 +120,7 @@ Then open **http://localhost:8000** in your browser. Press `Ctrl + C` in the ter
 
 ---
 
-## Running the Local Python Labs (Days 3 & 4)
+## Running the Local Python Labs (Days 2–4)
 
 All scripts run locally on synthetic sample data only.
 
@@ -151,6 +166,68 @@ python labs/day-4/03_hybrid_encryption.py
 
 ---
 
+## Assignments
+
+| Assignment | Covers | Status |
+|---|---|---|
+| [Assignment 1](assessments/assignment-1/) | Days 1–4 practice paper (50 marks) | Not started |
+| [Assignment 2](assessments/assignment-2/) | RSA, OpenSSL, randomness, AES, post-quantum cryptography (PQC), brute force | In progress |
+
+### Assignment 1
+
+A self-made practice paper, not an official class handout. Write answers in `submission.md`, complete `starter.py`,
+then check the Python tasks:
+
+```bash
+python assessments/assignment-1/check.py
+```
+
+### Assignment 2
+
+| Question | Topic | Files | Status |
+|---|---|---|---|
+| 1 | Factoring small RSA keys | [Answer](assessments/assignment-2/question-1/RSA_Factorization/answer.md) · [Notebook](assessments/assignment-2/question-1/RSA_Factorization/rsa_factorization.ipynb) · [Program](assessments/assignment-2/question-1/RSA_Factorization/rsa_interactive.py) | Answered |
+| 2 | RSA with OpenSSL | [Answer](assessments/assignment-2/question-2/answer.md) · [Notebook](assessments/assignment-2/question-2/openssl_rsa.ipynb) · [Script](assessments/assignment-2/question-2/openssl_demo.sh) | Answered; screenshots to add |
+| 3 | Random numbers | [Program](assessments/assignment-2/question-3/random_numbers.py) · [Output](assessments/assignment-2/question-3/output.txt) | Program done; written answer to add |
+| 4 | AES-128, AES-192 and AES-256 | [Program](assessments/assignment-2/question-4/aes_file.py) · [Notebook](assessments/assignment-2/question-4/aes_analysis.ipynb) | Program done; written answer to add |
+| 5 | Interest in PQC | – | To add |
+| 6 | Key length, key space and brute force | [Answer](assessments/assignment-2/question-6/answer.md) · [Notebook](assessments/assignment-2/question-6/brute_force.ipynb) · [Encrypt](assessments/assignment-2/question-6/encrypt_me.py) · [Decrypt](assessments/assignment-2/question-6/decrypt_me.py) | Answered; screenshots to add |
+| 7 | Three important learnings | [Answer](assessments/assignment-2/question-7/answer.md) | Answered |
+| 8 | Session feedback | – | To add |
+
+**Main results** (times are from one laptop and change on every run):
+
+- **RSA:** using only `N` and `e`, an 80-bit key was broken in about 1.1 seconds. Real keys need at least 2048 bits.
+- **OpenSSL:** encrypting with Alice's private key shows who sent the message, but does not keep it secret.
+- **AES-GCM:** a wrong key or a single changed bit is detected and rejected.
+- **Brute force:** a 16-bit key took 0.07 seconds and a 32-bit key took 17.7 minutes. Trying every 64-bit key would take
+  about 190,000 years at the same speed.
+
+Run the programs from the repository root with Python 3.10 or newer:
+
+```bash
+# Question 1: break a small RSA key (asks for a key size and message)
+python assessments/assignment-2/question-1/RSA_Factorization/rsa_interactive.py
+
+# Question 2: OpenSSL demo (Linux, or Git Bash on Windows)
+bash assessments/assignment-2/question-2/openssl_demo.sh
+
+# Question 3: random numbers (asks how many and the range)
+python assessments/assignment-2/question-3/random_numbers.py
+
+# Question 4: encrypt a file with each AES key size (needs requirements.txt installed)
+python assessments/assignment-2/question-4/aes_file.py assessments/assignment-2/question-4/sample.txt
+
+# Question 6: encrypt "12345", then find the key by brute force
+python assessments/assignment-2/question-6/encrypt_me.py 16
+python assessments/assignment-2/question-6/decrypt_me.py 16 68968dcf90   # or your own output from encrypt_me.py
+```
+
+To run the notebooks, install the kernel with `python -m pip install ipykernel`, then open them in VS Code or Jupyter.
+The keys and encrypted files made by Questions 2 and 4 stay on your computer, because `.gitignore` excludes them.
+
+---
+
 ## Publishing with GitHub Pages
 
 1. Commit and push all files to the `main` branch on GitHub:
@@ -185,6 +262,6 @@ Because every link in this project uses clean relative paths (and `.nojekyll` is
 ## Safety & Accuracy Principles
 
 - **No secrets or personal information:** Never commit private keys (`*.pem`, `*.key`), passwords, tokens, or personal details. `.gitignore` blocks common key and `.env` files automatically.
-- **Educational demonstrations only:** Classical ciphers, raw XOR scripts, and toy RSA factorization are clearly labeled as learning tools—never production security.
+- **Educational demonstrations only:** Classical ciphers, raw XOR scripts, toy RSA factorization, and the brute-force toy cipher are clearly labeled as learning tools—never production security.
 - **Facts vs. analysis:** Real-world incident case studies explicitly separate publicly confirmed disclosures from student analysis.
 - **Standard libraries only:** Production examples use audited tools (`cryptography`, OpenSSL, AES-GCM, RSA-OAEP, RSA-PSS) rather than custom cryptography.

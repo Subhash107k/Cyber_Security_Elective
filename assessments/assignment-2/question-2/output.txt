@@ -1,0 +1,26 @@
++ openssl genpkey -quiet -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out alice_private.pem
++ openssl pkey -in alice_private.pem -pubout -out alice_public.pem
++ cat alice_public.pem
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApN1cLqeTngcTNxlntRHn
+OH2GYRQrYrc+61IrJhGCGLeV0nvbiagdIJMLFkSQoZ9Zor+Qkge9SuTp4yJcMxHt
+XF/mTBNGvzoV2dqiN2Z2zDCrJhG2L4lfIdYTLOeVCYgfv2Cm/RQ/brkTsoWYOmyg
+labVSedPLN9v+O3HBoRqF6ayYiPgzSha00ZdZocZ2oaKz3AyVGj0uQQGt/bW6Pr/
+autwTiHNESzZWUQZeR5+4aD+nCuYc43CbAEnKz6xaC/oh8kBQc9FVVCdoO9ijzWn
+zvstXMagnabvzzQ1K99+TpmFJ2zPrIXJWAXFnodHdxXwILLXO+It6QrMzmjhSfyN
+xwIDAQAB
+-----END PUBLIC KEY-----
++ echo 'Hello Bob, this message is from Alice.'
++ openssl pkeyutl -sign -inkey alice_private.pem -in plain.txt -out msg_encrypt
++ od -A x -t x1 msg_encrypt
++ head -n 4
+000000 5f b3 db 78 c1 15 85 60 fb dd 92 4e 43 49 4f 5a
+000010 59 e6 66 1b f0 cc a7 82 32 7f e7 ed d5 0f c4 df
+000020 a1 27 00 13 ac 03 cd 49 e5 50 33 3e 68 1f 9f ae
+000030 77 96 e3 f3 c2 97 fb f6 da e0 06 ef 95 17 4b 05
++ openssl pkeyutl -verifyrecover -pubin -inkey alice_public.pem -in msg_encrypt -out decrypted.txt
++ cat decrypted.txt
+Hello Bob, this message is from Alice.
++ cmp plain.txt decrypted.txt
++ echo 'MATCH: decrypted.txt is identical to plain.txt'
+MATCH: decrypted.txt is identical to plain.txt

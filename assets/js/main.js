@@ -216,6 +216,9 @@
     if (progressFill) {
       var pct = Math.round((completedCount / plannedCount) * 100);
       progressFill.style.width = pct + "%";
+      progressFill.parentElement.setAttribute("aria-valuenow", String(pct));
+      var progressPill = document.getElementById("progress-pill");
+      if (progressPill) progressPill.textContent = pct + "%";
     }
     if (statDays) statDays.textContent = String(completedCount);
     if (statTopics) statTopics.textContent = String(totalTopics);
@@ -544,7 +547,13 @@
 
     function updateXor() {
       var ch = (charInput.value || "A").charAt(0);
-      var p = ch.charCodeAt(0) & 255;
+      var p = ch.charCodeAt(0);
+      if (p > 127) {
+        badge.className = "match-status match-fail";
+        badge.textContent = "Enter a single ASCII character (code 0–127)";
+        outputEl.textContent = "'" + ch + "' is not an ASCII character. Try A, z, or 7.";
+        return;
+      }
       var k = parseInt(keyInput.value, 10);
       if (isNaN(k) || k < 0) k = 0;
       if (k > 255) k = 255;
@@ -658,7 +667,13 @@
         }
       }
 
-      if (!p || p === q) {
+      // p is the smallest factor, so it is prime; q still needs checking.
+      var qIsPrime = q !== null;
+      for (var f = 2; qIsPrime && f * f <= q; f++) {
+        if (q % f === 0) qIsPrime = false;
+      }
+
+      if (!p || p === q || !qIsPrime) {
         badge.className = "match-status match-fail";
         badge.textContent = "MISMATCH ✗  n must be a product of two distinct primes (e.g., 3233 = 53 × 61)";
         outputEl.textContent = "Could not factor n = " + n + " into two distinct primes.";

@@ -1382,8 +1382,9 @@ code {
   margin: 1.25rem 0;
 }
 
-.interactive-lab h4 {
+.interactive-lab h3 {
   margin-top: 0;
+  font-size: 0.98rem;
 }
 
 .lab-controls {
@@ -2496,7 +2497,7 @@ code {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1080px) {
   .nav-toggle {
     display: inline-flex;
   }
@@ -2518,7 +2519,9 @@ code {
     flex-wrap: wrap;
     padding: 0.65rem 0;
   }
+}
 
+@media (max-width: 760px) {
   .day-grid,
   .studied-grid,
   .fact-analysis-grid {
