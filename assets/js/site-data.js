@@ -4,12 +4,10 @@
  * HOW TO ADD A NEW CLASS (e.g., Day 5):
  * 1. Copy days/day-template.html to days/day-5.html and fill in your notes.
  * 2. Add a new object to SITE_DATA.days below.
- * 3. Update totalPlannedDays if desired.
- * The home page cards, progress bar, and topic search update automatically.
+ * The home page day list and topic search update automatically.
  */
 
 window.SITE_DATA = {
-  totalPlannedDays: 4,
   days: [
     {
       number: 1,
@@ -19,11 +17,9 @@ window.SITE_DATA = {
       docxPath: "notebooks/docx/Day-1-Cybersecurity-Introduction.docx",
       title: "Cybersecurity Introduction",
       shortTitle: "Day 1",
-      category: "foundations",
       categoryLabel: "Security Foundations",
-      summary:
-        "Core security vocabulary, attacker types, the CIA Triad, People/Process/Technology, Defense in Depth, data classification, industry requirements, security roles, and two real-world incident analyses.",
-      labLabel: "2 Incident Case Studies",
+      summary: "What security protects, who attacks it, and what went wrong at MGM Resorts and Change Healthcare.",
+      labLabel: "2 real incidents",
       tags: [
         "CIA Triad",
         "Threat & Risk",
@@ -54,11 +50,9 @@ window.SITE_DATA = {
       docxPath: "notebooks/docx/Day-2-Cryptography-Foundations-and-Classical-Ciphers.docx",
       title: "Cryptography Foundations & Classical Ciphers",
       shortTitle: "Day 2",
-      category: "classical-crypto",
       categoryLabel: "Classical Crypto",
-      summary:
-        "How cryptography works, plaintext vs. ciphertext, why encryption alone does not guarantee integrity, Alice/Bob/Oscar, symmetric vs. asymmetric keys, modular math, Caesar/substitution/affine ciphers, frequency analysis, and Kerckhoffs’s principle.",
-      labLabel: "Interactive Caesar Demo",
+      summary: "How secret messages work, and why old ciphers like Caesar are so easy to break.",
+      labLabel: "Interactive Caesar cipher",
       tags: [
         "Plaintext & Ciphertext",
         "Alice, Bob & Oscar",
@@ -89,11 +83,9 @@ window.SITE_DATA = {
       docxPath: "notebooks/docx/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.docx",
       title: "Stream Ciphers, Randomness & Python Lab",
       shortTitle: "Day 3",
-      category: "stream-python",
       categoryLabel: "Stream & Python Lab",
-      summary:
-        "Stream ciphers and XOR reversibility, ASCII XOR worked math, separating key/nonce/counter/keystream, TRNG vs. PRNG vs. CSPRNG, entropy, one-time pad limits, and safe Python cryptography exercises (Fernet & AES-GCM).",
-      labLabel: "4 Runnable Python Scripts",
+      summary: "Encrypting data one byte at a time with XOR, and where safe random numbers come from.",
+      labLabel: "4 Python scripts",
       tags: [
         "Stream Ciphers",
         "XOR (65 ^ 44 = 109)",
@@ -122,11 +114,9 @@ window.SITE_DATA = {
       docxPath: "notebooks/docx/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.docx",
       title: "Block Ciphers, AES, RSA & OpenSSL",
       shortTitle: "Day 4",
-      category: "block-rsa-openssl",
       categoryLabel: "Block, RSA & OpenSSL",
-      summary:
-        "Block ciphers, why DES is obsolete, AES key sizes and four round steps, modes of operation and padding, RSA public/private keys, toy RSA factorization, hybrid encryption, OpenSSL beginner workflows, and Kali/Windows lab setup.",
-      labLabel: "3 Python Labs + OpenSSL",
+      summary: "How AES and RSA protect real data, with OpenSSL commands to try yourself.",
+      labLabel: "3 Python scripts and OpenSSL",
       tags: [
         "DES (Obsolete)",
         "AES Rounds",

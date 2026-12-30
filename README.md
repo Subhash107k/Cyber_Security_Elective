@@ -37,7 +37,7 @@ Each class day follows a consistent **nine-part learning layout**:
 
 ```text
 Cyber_Security_Elective/
-├── index.html                      # Home page: purpose, progress, live topic search, 4 day cards
+├── index.html                      # Home page: cipher demo, day list with topic search, assignments, notebooks
 ├── references.html                 # Authoritative standards, public disclosures, and textbook links
 ├── privacy.html                    # Privacy policy, ethical use policy, accuracy & MIT license
 ├── days/
@@ -88,10 +88,11 @@ Cyber_Security_Elective/
 │       ├── 02_rsa_toy_factor.py
 │       └── 03_hybrid_encryption.py
 ├── assets/
-│   ├── css/styles.css              # Navy & blue responsive, accessible design system
-│   ├── js/site-data.js             # Central metadata powering cards, progress, and search
-│   ├── js/main.js                  # Search/filtering, copy buttons, OS tabs, interactive demos
-│   └── img/favicon.svg             # Shield SVG favicon
+│   ├── css/styles.css              # Design system: colors, type, and layout for every page
+│   ├── js/site-data.js             # Day titles, topics, and links for the day list and search
+│   ├── js/main.js                  # Search, cipher demo, copy buttons, OS tabs, interactive demos
+│   ├── fonts/                      # Local web fonts and their open license (OFL.txt)
+│   └── img/                        # Shield icon and notebook page images
 ├── requirements.txt                # Python `cryptography` package for local labs
 ├── .gitattributes              # Keeps LF line endings in shell scripts
 ├── .gitignore                      # Ignores .venv/, *.pem, *.key, sandbox_keys/, etc.
@@ -248,9 +249,9 @@ Because every link in this project uses clean relative paths (and `.nojekyll` is
 
 1. **Create the HTML page:** Copy `days/day-template.html` to `days/day-5.html` and fill in the 9 clearly marked sections.
 2. **Register Day 5 in `assets/js/site-data.js`:**
-   - Update `totalPlannedDays: 5` (or your full course total).
-   - Append a new object for Day 5 inside `SITE_DATA.days` (number, path, title, summary, tags, and topic section anchors).
-   - The Home page cards, progress bar, and live topic search will automatically include Day 5!
+   - Append a new object for Day 5 inside `SITE_DATA.days` (number, path, title, summary, lab label, tags, and topic section anchors).
+   - The home page day list and topic search will include Day 5 automatically. To keep the page complete without JavaScript, copy a `day-row` block in `index.html` too.
+   - Add a Day 5 row to the notebook table in `index.html`.
 3. **Update the links:** Add a Day 5 link to the "Study Days" list in each page's footer, and update the "Next class" button at the bottom of `days/day-4.html`. The header menu does not list the days.
 4. **Add any new Python scripts** under `labs/day-5/` and add new references in `references.html`.
 

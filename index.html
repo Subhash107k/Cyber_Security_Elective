@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="home-page">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -31,61 +31,47 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Student Learning Portfolio · Days 1–4
-          </span>
-          <h1 id="hero-title">Cybersecurity &amp; Cryptography <span class="hero-accent">Study Notes</span></h1>
-          <p class="hero-lead">
-            A calm, beginner-friendly record of what I studied across four classes—from core security
-            principles and real-world incidents to classical ciphers, stream ciphers, Python labs, AES,
-            RSA, and OpenSSL—available both on the web and as day-by-day PDF and Word notebooks.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="days/day-1.html">
-              <span>Start at Day 1</span>
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a class="btn btn-secondary btn-lg" href="#notebooks">
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>PDF &amp; Word Notebooks</span>
-            </a>
-            <a class="btn btn-ghost-light btn-lg" href="references.html">Sources &amp; References</a>
+      <div class="container">
+        <div class="hero-top">
+          <h1 id="hero-title">Cybersecurity &amp; Cryptography Study Notes</h1>
+          <div>
+            <p class="hero-lead">
+              What I learned in class, written in plain English, with diagrams, worked examples and Python labs you can
+              run yourself.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="days/day-1.html">Start with Day 1</a>
+              <a class="btn btn-secondary" href="#notebooks">Get the PDF notebook</a>
+            </div>
           </div>
         </div>
 
-        <aside class="progress-card" aria-label="Learning progress summary">
-          <div class="progress-card-head">
+        <!-- Works as a static example (shift 3) if JavaScript is off -->
+        <div id="cipher" class="cipher" role="group" aria-label="Try a Caesar cipher">
+          <div class="cipher-controls">
             <div>
-              <h2>Study Progress</h2>
-              <p id="progress-summary-text">4 of 4 documented class days published</p>
+              <label class="cipher-label" for="cipher-text">Type a message</label>
+              <input id="cipher-text" class="cipher-text" type="text" value="HELLO BOB" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
             </div>
-            <span id="progress-pill" class="progress-pill">100%</span>
-          </div>
-          <div class="progress-bar-track" role="progressbar" aria-label="Documented class days" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 100%;"></div>
-          </div>
-          <div class="stat-row">
-            <div class="stat-box">
-              <span id="stat-days" class="stat-value">4</span>
-              <span class="stat-label">Class Days</span>
+            <div>
+              <span class="cipher-label" id="cipher-shift-label">The key</span>
+              <div class="cipher-shift" role="group" aria-labelledby="cipher-shift-label">
+                <button type="button" data-cipher-step="-1" aria-label="Decrease the key">−</button>
+                <output id="cipher-key">3</output>
+                <button type="button" data-cipher-step="1" aria-label="Increase the key">+</button>
+              </div>
             </div>
-            <div class="stat-box">
-              <span id="stat-topics" class="stat-value">37</span>
-              <span class="stat-label">Core Topics</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-value">9</span>
-              <span class="stat-label">PDF/DOCX Files</span>
+            <div class="cipher-result">
+              <span class="cipher-label" id="cipher-output-label">What an attacker sees</span>
+              <output id="cipher-output" class="cipher-output" for="cipher-text" aria-labelledby="cipher-output-label">KHOOR ERE</output>
             </div>
           </div>
-        </aside>
+          <div id="cipher-slide" class="cipher-slide" aria-hidden="true"></div>
+          <p class="cipher-note">
+            This is a Caesar cipher. It has only 25 useful keys, so it is easy to break.
+            <a href="days/day-2.html#breaking-classical">Day 2 shows how</a>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -93,162 +79,110 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Structured Curriculum</span>
-            <h2 id="days-heading">Four-Day Study Path</h2>
-            <p class="section-subtitle">
-              Each class follows the same nine-part layout: overview, studied topics, plain-English explanations,
-              diagrams, exercises, recap, review questions, hidden answers, and next-class preview.
-            </p>
+            <h2 id="days-heading">Class notes, day by day</h2>
+            <p class="section-subtitle">Each day builds on the one before. Every page ends with review questions and hidden answers.</p>
+          </div>
+          <div class="search-box" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label class="sr-only" for="topic-search">Search the class notes</label>
+            <input id="topic-search" class="search-input" type="search" placeholder="Search topics, such as RSA" autocomplete="off">
           </div>
         </div>
+        <p id="search-status" class="search-status" aria-live="polite"></p>
 
-        <div class="filter-panel" role="search" aria-label="Filter and search class notes">
-          <div class="search-row">
-            <div class="search-input-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <label class="sr-only" for="topic-search">Search topics, keywords, or concepts</label>
-              <input
-                id="topic-search"
-                class="search-input"
-                type="search"
-                placeholder="Search topics (e.g., CIA, MGM, Caesar, mod 26, XOR, nonce, AES, RSA, OpenSSL)..."
-                autocomplete="off"
-              >
-            </div>
-          </div>
-
-          <div class="chip-group" role="group" aria-label="Filter by module category">
-            <button class="filter-chip" type="button" data-filter-category="all" aria-pressed="true">All Days</button>
-            <button class="filter-chip" type="button" data-filter-category="foundations" aria-pressed="false">Day 1: Foundations</button>
-            <button class="filter-chip" type="button" data-filter-category="classical-crypto" aria-pressed="false">Day 2: Classical Crypto</button>
-            <button class="filter-chip" type="button" data-filter-category="stream-python" aria-pressed="false">Day 3: Stream &amp; Python</button>
-            <button class="filter-chip" type="button" data-filter-category="block-rsa-openssl" aria-pressed="false">Day 4: Block, RSA &amp; OpenSSL</button>
-          </div>
-
-          <p id="search-status" class="search-status" aria-live="polite">
-            Showing 4 of 4 class days.
-          </p>
-
-          <div id="topic-matches-wrap" class="topic-matches" hidden>
-            <h3>Matching Sections</h3>
-            <ul id="topic-matches-list" class="topic-match-list"></ul>
-          </div>
-        </div>
-
-        <!-- Static fallback cards (enhanced dynamically by assets/js/main.js) -->
-        <div id="day-cards-grid" class="day-grid">
-          <article class="day-card">
-            <div class="day-card-top">
-              <span class="badge badge-navy">Day 1</span>
-              <span class="badge badge-blue">Security Foundations</span>
-            </div>
-            <h3>Cybersecurity Introduction</h3>
-            <p>
-              Core security vocabulary, attacker types, the CIA Triad, People/Process/Technology, Defense in Depth,
-              data classification, industry requirements, security roles, and two real-world incident analyses.
-            </p>
-            <ul class="pill-list" aria-label="Key topics for Day 1">
-              <li>CIA Triad</li>
-              <li>Threat &amp; Risk</li>
-              <li>Defense in Depth</li>
-              <li>Data Labels</li>
-              <li>MGM &amp; Change Healthcare</li>
-            </ul>
-            <div class="day-card-footer">
-              <div class="card-notebook-links">
-                <span>2 Incident Case Studies</span>
-                <a class="mini-pill-link" href="notebooks/pdf/Day-1-Cybersecurity-Introduction.pdf" target="_blank" rel="noopener">PDF</a>
-                <a class="mini-pill-link" href="notebooks/docx/Day-1-Cybersecurity-Introduction.docx" download>DOCX</a>
+        <!-- Static copy of the list. assets/js/main.js rebuilds it from assets/js/site-data.js -->
+        <div id="day-list">
+          <article class="day-row">
+            <span class="day-number" aria-hidden="true">1</span>
+            <div>
+              <h3><a href="days/day-1.html"><span class="sr-only">Day 1: </span>Cybersecurity Introduction</a></h3>
+              <p class="day-summary">What security protects, who attacks it, and what went wrong at MGM Resorts and Change Healthcare.</p>
+              <div class="day-links">
+                <a class="btn btn-outline btn-sm" href="days/day-1.html">Read Day 1</a>
+                <span>2 real incidents</span>
               </div>
-              <a class="card-link" href="days/day-1.html">Open Day 1 notes →</a>
             </div>
+            <ul class="topic-links" aria-label="Topics in Day 1">
+              <li><a href="days/day-1.html#core-definitions">Cyber, Cybersecurity &amp; InfoSec</a></li>
+              <li><a href="days/day-1.html#threat-vulnerability-risk">Attack, Threat, Vulnerability &amp; Risk</a></li>
+              <li><a href="days/day-1.html#attacker-types">Common Attacker Types</a></li>
+              <li><a href="days/day-1.html#cia-triad">CIA Triad &amp; AAA</a></li>
+              <li><a href="days/day-1.html#ppt-defense-in-depth">People, Process &amp; Technology</a></li>
+              <li><a href="days/day-1.html#ppt-defense-in-depth">Defense in Depth</a></li>
+              <li><a href="days/day-1.html#information-labels">Information Labels (Public to Secret)</a></li>
+              <li><a href="days/day-1.html#protocols-standards-industries">Protocols vs. Standards &amp; Regulations</a></li>
+              <li><a href="days/day-1.html#cybersecurity-roles">Cybersecurity Roles (Blue/Red/GRC)</a></li>
+              <li><a href="days/day-1.html#real-world-incidents">MGM Resorts &amp; Change Healthcare Cases</a></li>
+            </ul>
           </article>
-
-          <article class="day-card">
-            <div class="day-card-top">
-              <span class="badge badge-navy">Day 2</span>
-              <span class="badge badge-blue">Classical Crypto</span>
-            </div>
-            <h3>Cryptography Foundations &amp; Classical Ciphers</h3>
-            <p>
-              How cryptography works, plaintext vs. ciphertext, why encryption alone does not guarantee integrity,
-              Alice/Bob/Oscar, symmetric vs. asymmetric keys, modular math, classical ciphers, frequency analysis,
-              and Kerckhoffs’s principle.
-            </p>
-            <ul class="pill-list" aria-label="Key topics for Day 2">
-              <li>Alice, Bob &amp; Oscar</li>
-              <li>Caesar &amp; Affine</li>
-              <li>35 mod 26 = 9</li>
-              <li>Frequency Analysis</li>
-              <li>Kerckhoffs’s Principle</li>
-            </ul>
-            <div class="day-card-footer">
-              <div class="card-notebook-links">
-                <span>Interactive Caesar Demo</span>
-                <a class="mini-pill-link" href="notebooks/pdf/Day-2-Cryptography-Foundations-and-Classical-Ciphers.pdf" target="_blank" rel="noopener">PDF</a>
-                <a class="mini-pill-link" href="notebooks/docx/Day-2-Cryptography-Foundations-and-Classical-Ciphers.docx" download>DOCX</a>
+          <article class="day-row">
+            <span class="day-number" aria-hidden="true">2</span>
+            <div>
+              <h3><a href="days/day-2.html"><span class="sr-only">Day 2: </span>Cryptography Foundations &amp; Classical Ciphers</a></h3>
+              <p class="day-summary">How secret messages work, and why old ciphers like Caesar are so easy to break.</p>
+              <div class="day-links">
+                <a class="btn btn-outline btn-sm" href="days/day-2.html">Read Day 2</a>
+                <span>Interactive Caesar cipher</span>
               </div>
-              <a class="card-link" href="days/day-2.html">Open Day 2 notes →</a>
             </div>
+            <ul class="topic-links" aria-label="Topics in Day 2">
+              <li><a href="days/day-2.html#crypto-basics">Cryptography, Cryptology &amp; Cryptanalysis</a></li>
+              <li><a href="days/day-2.html#security-goals">Why Encryption Alone ≠ Integrity</a></li>
+              <li><a href="days/day-2.html#symmetric-vs-asymmetric">Symmetric vs. Asymmetric Cryptography</a></li>
+              <li><a href="days/day-2.html#alice-bob-oscar">Alice, Bob, and Oscar Model</a></li>
+              <li><a href="days/day-2.html#classical-ciphers">Caesar Shift (CAT → FDW)</a></li>
+              <li><a href="days/day-2.html#classical-ciphers">Substitution (ABBA → KDDK) &amp; Affine</a></li>
+              <li><a href="days/day-2.html#modular-math">Modular Arithmetic (35 mod 26 = 9)</a></li>
+              <li><a href="days/day-2.html#modular-math">GCD, Coprime Numbers &amp; Modular Inverses</a></li>
+              <li><a href="days/day-2.html#breaking-classical">Keyspace, Brute Force &amp; Frequency Analysis</a></li>
+              <li><a href="days/day-2.html#kerckhoffs-principle">Kerckhoffs’s Principle</a></li>
+            </ul>
           </article>
-
-          <article class="day-card">
-            <div class="day-card-top">
-              <span class="badge badge-navy">Day 3</span>
-              <span class="badge badge-blue">Stream &amp; Python Lab</span>
-            </div>
-            <h3>Stream Ciphers, Randomness &amp; Python Lab</h3>
-            <p>
-              Stream ciphers and XOR reversibility, ASCII XOR worked math, separating key/nonce/counter/keystream,
-              TRNG vs. PRNG vs. CSPRNG, entropy, one-time pad limits, and safe Python cryptography exercises
-              (Fernet &amp; AES-GCM).
-            </p>
-            <ul class="pill-list" aria-label="Key topics for Day 3">
-              <li>XOR (65 ^ 44 = 109)</li>
-              <li>Nonce Rules</li>
-              <li>CSPRNG &amp; Entropy</li>
-              <li>Python cryptography</li>
-              <li>AES-GCM</li>
-            </ul>
-            <div class="day-card-footer">
-              <div class="card-notebook-links">
-                <span>4 Runnable Python Scripts</span>
-                <a class="mini-pill-link" href="notebooks/pdf/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.pdf" target="_blank" rel="noopener">PDF</a>
-                <a class="mini-pill-link" href="notebooks/docx/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.docx" download>DOCX</a>
+          <article class="day-row">
+            <span class="day-number" aria-hidden="true">3</span>
+            <div>
+              <h3><a href="days/day-3.html"><span class="sr-only">Day 3: </span>Stream Ciphers, Randomness &amp; Python Lab</a></h3>
+              <p class="day-summary">Encrypting data one byte at a time with XOR, and where safe random numbers come from.</p>
+              <div class="day-links">
+                <a class="btn btn-outline btn-sm" href="days/day-3.html">Read Day 3</a>
+                <span>4 Python scripts</span>
               </div>
-              <a class="card-link" href="days/day-3.html">Open Day 3 notes →</a>
             </div>
+            <ul class="topic-links" aria-label="Topics in Day 3">
+              <li><a href="days/day-3.html#stream-ciphers">Stream Ciphers &amp; Keystreams</a></li>
+              <li><a href="days/day-3.html#xor-example">ASCII XOR Example (A = 65 ⊕ 44 = 109)</a></li>
+              <li><a href="days/day-3.html#nonce-rules">Nonce, Secret Key, Counter &amp; Keystream</a></li>
+              <li><a href="days/day-3.html#sync-vs-self-sync">Synchronous vs. Self-Synchronizing</a></li>
+              <li><a href="days/day-3.html#randomness-entropy">TRNG, Ordinary PRNG &amp; CSPRNG</a></li>
+              <li><a href="days/day-3.html#otp-limits">Entropy &amp; One-Time Pad Limits</a></li>
+              <li><a href="days/day-3.html#python-cryptography">Python cryptography (Fernet &amp; AES-GCM)</a></li>
+              <li><a href="days/day-3.html#practical-exercise">Running Day 3 Scripts in .venv</a></li>
+            </ul>
           </article>
-
-          <article class="day-card">
-            <div class="day-card-top">
-              <span class="badge badge-navy">Day 4</span>
-              <span class="badge badge-blue">Block, RSA &amp; OpenSSL</span>
-            </div>
-            <h3>Block Ciphers, AES, RSA &amp; OpenSSL</h3>
-            <p>
-              Block ciphers, why DES is obsolete, AES key sizes and four round steps, modes of operation and padding,
-              RSA public/private keys, toy RSA factorization, hybrid encryption, OpenSSL beginner workflows, and
-              Kali/Windows lab setup.
-            </p>
-            <ul class="pill-list" aria-label="Key topics for Day 4">
-              <li>DES &amp; AES Rounds</li>
-              <li>Modes &amp; Padding</li>
-              <li>RSA &amp; Hybrid Encryption</li>
-              <li>OpenSSL Commands</li>
-              <li>Kali &amp; Jupyter Kernel</li>
-            </ul>
-            <div class="day-card-footer">
-              <div class="card-notebook-links">
-                <span>3 Python Labs + OpenSSL</span>
-                <a class="mini-pill-link" href="notebooks/pdf/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.pdf" target="_blank" rel="noopener">PDF</a>
-                <a class="mini-pill-link" href="notebooks/docx/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.docx" download>DOCX</a>
+          <article class="day-row">
+            <span class="day-number" aria-hidden="true">4</span>
+            <div>
+              <h3><a href="days/day-4.html"><span class="sr-only">Day 4: </span>Block Ciphers, AES, RSA &amp; OpenSSL</a></h3>
+              <p class="day-summary">How AES and RSA protect real data, with OpenSSL commands to try yourself.</p>
+              <div class="day-links">
+                <a class="btn btn-outline btn-sm" href="days/day-4.html">Read Day 4</a>
+                <span>3 Python scripts and OpenSSL</span>
               </div>
-              <a class="card-link" href="days/day-4.html">Open Day 4 notes →</a>
             </div>
+            <ul class="topic-links" aria-label="Topics in Day 4">
+              <li><a href="days/day-4.html#block-ciphers-des">Block Ciphers &amp; Obsolete DES</a></li>
+              <li><a href="days/day-4.html#aes-overview">AES Key Sizes &amp; Four Round Operations</a></li>
+              <li><a href="days/day-4.html#stream-vs-block">Stream vs. Block Ciphers</a></li>
+              <li><a href="days/day-4.html#modes-padding">Modes of Operation &amp; Padding</a></li>
+              <li><a href="days/day-4.html#rsa-foundations">RSA Keys &amp; Toy Factorization</a></li>
+              <li><a href="days/day-4.html#public-key-workflows">Public-Key Encryption vs. Signatures</a></li>
+              <li><a href="days/day-4.html#hybrid-encryption">Hybrid Encryption for Files</a></li>
+              <li><a href="days/day-4.html#openssl-commands">OpenSSL Beginner Commands</a></li>
+              <li><a href="days/day-4.html#environment-setup">Kali / Windows Setup &amp; Notebook Kernel</a></li>
+            </ul>
           </article>
         </div>
       </div>
@@ -262,220 +196,87 @@
             <p class="section-subtitle">Practice papers and assignments for checking what I learned in class.</p>
           </div>
         </div>
-        <div class="day-grid">
-          <article class="day-card">
-            <div class="day-card-top">
-              <span class="badge badge-navy">Assignment 1</span>
-              <span class="badge badge-blue">50 marks</span>
-            </div>
-            <h3>Security and Cryptography Foundations</h3>
-            <p>Concept questions, hand calculations, five Python tasks, and a short case-study reflection covering Days 1–4.</p>
-            <div class="day-card-footer">
-              <div class="card-notebook-links">
-                <span>Practice paper</span>
-                <a class="mini-pill-link" href="assessments/assignment-1/submission.md" download>Answer sheet</a>
-              </div>
-              <a class="card-link" href="assessments/assignment-1/index.html">Open Assignment 1 →</a>
+        <div class="assignment-grid">
+          <article class="assignment">
+            <p class="assignment-meta">Assignment 1, 50 marks</p>
+            <h3>Security and cryptography foundations</h3>
+            <p>A practice paper for Days 1–4: concept questions, hand calculations, five Python tasks and a short reflection.</p>
+            <div class="day-links">
+              <a class="btn btn-outline btn-sm" href="assessments/assignment-1/index.html">Open the paper</a>
+              <a href="assessments/assignment-1/submission.md" download>Answer sheet</a>
             </div>
           </article>
-          <article class="day-card">
-            <div class="day-card-top">
-              <span class="badge badge-navy">Assignment 2</span>
-              <span class="badge badge-teal">Answers written</span>
-            </div>
-            <h3>RSA, OpenSSL, AES and Brute Force</h3>
-            <p>Five questions with Python programs and notebooks: breaking small RSA keys, OpenSSL, random numbers, AES file encryption, and key-length timing.</p>
-            <div class="day-card-footer">
-              <div class="card-notebook-links">
-                <span>On GitHub</span>
-              </div>
-              <a class="card-link" href="https://github.com/Subhash107k/Cyber_Security_Elective/tree/main/assessments/assignment-2" target="_blank" rel="noopener noreferrer">Open Assignment 2 →</a>
-            </div>
+          <article class="assignment">
+            <p class="assignment-meta">Assignment 2, answers written</p>
+            <h3>RSA, OpenSSL, AES and brute force</h3>
+            <ol class="question-list">
+              <li><a href="https://github.com/Subhash107k/Cyber_Security_Elective/blob/main/assessments/assignment-2/question-1/answer.md" target="_blank" rel="noopener noreferrer">Breaking small RSA keys <span>Notebook and program</span></a></li>
+              <li><a href="https://github.com/Subhash107k/Cyber_Security_Elective/blob/main/assessments/assignment-2/question-2/answer.md" target="_blank" rel="noopener noreferrer">RSA with OpenSSL <span>Notebook and script</span></a></li>
+              <li><a href="https://github.com/Subhash107k/Cyber_Security_Elective/blob/main/assessments/assignment-2/question-3/answer.md" target="_blank" rel="noopener noreferrer">Random numbers <span>Program</span></a></li>
+              <li><a href="https://github.com/Subhash107k/Cyber_Security_Elective/blob/main/assessments/assignment-2/question-4/answer.md" target="_blank" rel="noopener noreferrer">AES-128, AES-192 and AES-256 <span>Notebook and program</span></a></li>
+              <li><a href="https://github.com/Subhash107k/Cyber_Security_Elective/blob/main/assessments/assignment-2/question-5/answer.md" target="_blank" rel="noopener noreferrer">Key length and brute force <span>Notebook and programs</span></a></li>
+            </ol>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="notebooks" class="section section-alt" aria-labelledby="notebooks-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Printable &amp; Editable Study Materials</span>
-            <h2 id="notebooks-heading">Day-by-Day Study Notebooks (PDF &amp; Word)</h2>
-            <p class="section-subtitle">
-              View or download each class day as a printable A4 PDF notebook (with vector diagrams, separate review
-              answer key, and a lined notes page) or as an editable Word (<code>.docx</code>) document to add your own notes.
-            </p>
-          </div>
+    <section id="notebooks" class="section section-wash" aria-labelledby="notebooks-heading">
+      <div class="container notebook-layout">
+        <div class="page-stack">
+          <img src="assets/img/page-aes.webp" alt="" width="640" height="905" loading="lazy">
+          <img src="assets/img/page-alice-bob.webp" alt="" width="640" height="905" loading="lazy">
+          <img src="assets/img/page-cia-triad.webp" alt="Page from the Day 1 notebook with the CIA Triad diagram" width="640" height="905" loading="lazy">
         </div>
-
-        <div class="notebook-featured">
-          <div class="notebook-featured-body">
-            <div class="featured-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9 7h6M9 11h6" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <span class="badge badge-glass">Complete Compiled Edition</span>
-              <h3>Complete Cybersecurity &amp; Cryptography Study Notebook (Days 1–4)</h3>
-              <p>
-                All four class days combined into one polished PDF with a cover page, table of contents, all 11 vector
-                diagrams, Python &amp; OpenSSL references, answer keys, ruled note sheets, and full sources appendix.
-              </p>
-            </div>
-          </div>
-          <div class="notebook-actions">
-            <a class="btn btn-primary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" target="_blank" rel="noopener">
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M2.5 10s3-5.5 7.5-5.5S17.5 10 17.5 10s-3 5.5-7.5 5.5S2.5 10 2.5 10z"/>
-                <circle cx="10" cy="10" r="2.2"/>
-              </svg>
-              <span>View Complete PDF</span>
-            </a>
-            <a class="btn btn-secondary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" download>
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Download Complete PDF</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="notebook-grid">
-          <article class="notebook-card">
-            <div class="notebook-card-head">
-              <span class="badge badge-navy">Day 1 Notebook</span>
-              <span class="badge badge-teal">PDF + DOCX</span>
-            </div>
-            <h3>Cybersecurity Introduction</h3>
-            <p>
-              CIA Triad, AAA, Threat/Vulnerability/Risk, Defense in Depth, data labels, roles, MGM Resorts &amp; Change
-              Healthcare case studies, answer key, and lined notes page.
-            </p>
-            <div class="notebook-actions">
-              <a class="btn btn-navy btn-sm" href="notebooks/pdf/Day-1-Cybersecurity-Introduction.pdf" target="_blank" rel="noopener">View PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/pdf/Day-1-Cybersecurity-Introduction.pdf" download>Download PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/docx/Day-1-Cybersecurity-Introduction.docx" download>Word (.docx)</a>
-            </div>
-          </article>
-
-          <article class="notebook-card">
-            <div class="notebook-card-head">
-              <span class="badge badge-navy">Day 2 Notebook</span>
-              <span class="badge badge-teal">PDF + DOCX</span>
-            </div>
-            <h3>Cryptography Foundations &amp; Classical Ciphers</h3>
-            <p>
-              Encryption vs. integrity, Alice/Bob/Oscar, symmetric vs. asymmetric keys, modular math, Caesar/substitution/affine
-              worked examples, frequency analysis, Kerckhoffs’s principle, and answer key.
-            </p>
-            <div class="notebook-actions">
-              <a class="btn btn-navy btn-sm" href="notebooks/pdf/Day-2-Cryptography-Foundations-and-Classical-Ciphers.pdf" target="_blank" rel="noopener">View PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/pdf/Day-2-Cryptography-Foundations-and-Classical-Ciphers.pdf" download>Download PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/docx/Day-2-Cryptography-Foundations-and-Classical-Ciphers.docx" download>Word (.docx)</a>
-            </div>
-          </article>
-
-          <article class="notebook-card">
-            <div class="notebook-card-head">
-              <span class="badge badge-navy">Day 3 Notebook</span>
-              <span class="badge badge-teal">PDF + DOCX</span>
-            </div>
-            <h3>Stream Ciphers, Randomness &amp; Python Lab</h3>
-            <p>
-              Stream ciphers, ASCII XOR (<code>65 ⊕ 44 = 109</code>), key/nonce/counter rules, TRNG/PRNG/CSPRNG, entropy,
-              one-time pad, Fernet &amp; AES-GCM Python scripts, and Linux/Windows commands.
-            </p>
-            <div class="notebook-actions">
-              <a class="btn btn-navy btn-sm" href="notebooks/pdf/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.pdf" target="_blank" rel="noopener">View PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/pdf/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.pdf" download>Download PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/docx/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.docx" download>Word (.docx)</a>
-            </div>
-          </article>
-
-          <article class="notebook-card">
-            <div class="notebook-card-head">
-              <span class="badge badge-navy">Day 4 Notebook</span>
-              <span class="badge badge-teal">PDF + DOCX</span>
-            </div>
-            <h3>Block Ciphers, AES, RSA &amp; OpenSSL</h3>
-            <p>
-              DES vs. AES four round steps, modes &amp; padding, toy RSA factorization, public-key encryption vs. signatures,
-              hybrid file encryption, OpenSSL commands, and Kali/Windows Jupyter kernel setup.
-            </p>
-            <div class="notebook-actions">
-              <a class="btn btn-navy btn-sm" href="notebooks/pdf/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.pdf" target="_blank" rel="noopener">View PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/pdf/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.pdf" download>Download PDF</a>
-              <a class="btn btn-outline btn-sm" href="notebooks/docx/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.docx" download>Word (.docx)</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-portfolio-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Academic &amp; Engineering Standards</span>
-            <h2 id="about-portfolio-heading">Portfolio Principles</h2>
-            <p class="section-subtitle">
-              Built to stay accurate, readable for beginners, safe to practice locally, and simple to grow after future classes.
-            </p>
-          </div>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M4 6h16M4 12h10M4 18h14" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Plain English &amp; Clear Labels</h3>
-            <p>
-              Technical terms are defined the first time they appear. In real-world case studies, publicly confirmed
-              facts are separated from student analysis so assumptions are never presented as proven facts.
-            </p>
-          </div>
-          <div class="info-card">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" stroke-linejoin="round"/>
-                <path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Safe Educational Practice</h3>
-            <p>
-              Every cipher script, XOR demo, and toy RSA factorization runs locally on synthetic test data. Simplified
-              demos are explicitly labeled as educational and not suitable for production security.
-            </p>
-          </div>
-          <div class="info-card">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <path d="M12 4l8 4-8 4-8-4 8-4z" stroke-linejoin="round"/>
-                <path d="M4 12l8 4 8-4M4 16l8 4 8-4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Ready for Day 5 &amp; Beyond</h3>
-            <p>
-              The site runs with plain HTML, CSS, and vanilla JavaScript—no build tools required. Adding a new class
-              takes copying <code>days/day-template.html</code> and adding one entry in <code>assets/js/site-data.js</code>.
-            </p>
-          </div>
-        </div>
-
-        <div class="callout callout-info admin-notice">
-          <p class="callout-title">Class Administrative Details</p>
-          <p>
-            Course code, instructor name, semester dates, and upcoming Day 5 syllabus:
-            <strong>To be added from class notes.</strong> No unverified class metadata or personal information is stored in this repository.
+        <div class="notebook-copy">
+          <h2 id="notebooks-heading">Take the notes with you</h2>
+          <p class="section-subtitle">
+            All four days in one 46-page PDF, with the diagrams, answer keys and ruled pages for your own notes.
           </p>
+          <div class="day-links">
+            <a class="btn btn-primary" href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" download>Download the full PDF</a>
+            <a href="notebooks/pdf/Complete-Days-1-to-4-Study-Notebook.pdf" target="_blank" rel="noopener">Read it online</a>
+          </div>
+          <table class="notebook-files">
+            <caption class="sr-only">Notebook files for each day</caption>
+            <tbody>
+              <tr>
+                <th scope="row">Day 1: Cybersecurity Introduction</th>
+                <td><a href="notebooks/pdf/Day-1-Cybersecurity-Introduction.pdf" target="_blank" rel="noopener" aria-label="Day 1 PDF">PDF</a></td>
+                <td><a href="notebooks/docx/Day-1-Cybersecurity-Introduction.docx" download aria-label="Day 1 Word file">Word</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 2: Cryptography Foundations &amp; Classical Ciphers</th>
+                <td><a href="notebooks/pdf/Day-2-Cryptography-Foundations-and-Classical-Ciphers.pdf" target="_blank" rel="noopener" aria-label="Day 2 PDF">PDF</a></td>
+                <td><a href="notebooks/docx/Day-2-Cryptography-Foundations-and-Classical-Ciphers.docx" download aria-label="Day 2 Word file">Word</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 3: Stream Ciphers, Randomness &amp; Python Lab</th>
+                <td><a href="notebooks/pdf/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.pdf" target="_blank" rel="noopener" aria-label="Day 3 PDF">PDF</a></td>
+                <td><a href="notebooks/docx/Day-3-Stream-Ciphers-Randomness-and-Python-Lab.docx" download aria-label="Day 3 Word file">Word</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 4: Block Ciphers, AES, RSA &amp; OpenSSL</th>
+                <td><a href="notebooks/pdf/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.pdf" target="_blank" rel="noopener" aria-label="Day 4 PDF">PDF</a></td>
+                <td><a href="notebooks/docx/Day-4-Block-Ciphers-AES-RSA-and-OpenSSL.docx" download aria-label="Day 4 Word file">Word</a></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="principles-heading">
+      <div class="container principles">
+        <h2 id="principles-heading">How these notes are written</h2>
+        <dl>
+          <dt>Plain English first</dt>
+          <dd>Technical terms are explained the first time they appear, with an everyday example.</dd>
+          <dt>Facts kept apart from opinion</dt>
+          <dd>In the real incidents, confirmed public facts are separated from my own analysis. The <a href="references.html">references page</a> lists the sources.</dd>
+          <dt>Safe to practise</dt>
+          <dd>Every lab runs on your own computer with made-up data. Simple ciphers are for learning and must never protect real information.</dd>
+        </dl>
       </div>
     </section>
   </main>

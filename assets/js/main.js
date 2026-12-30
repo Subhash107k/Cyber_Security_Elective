@@ -185,226 +185,187 @@
     });
   }
 
-  /* 6. Home Page Dynamic Cards, Progress, Search & Topic Filtering */
+  /* 6a. Fold the "On This Page" list on small screens (the CSS shows the button there) */
+  function initTocToggle() {
+    var sidebar = document.querySelector(".toc-sidebar");
+    var title = sidebar && sidebar.querySelector(".toc-title");
+    var list = sidebar && sidebar.querySelector(".toc-list");
+    if (!title || !list) return;
+
+    var label = document.createElement("span");
+    label.textContent = title.textContent;
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "toc-toggle";
+    button.textContent = title.textContent;
+    list.id = "toc-list";
+    button.setAttribute("aria-controls", list.id);
+
+    function setOpen(open) {
+      sidebar.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+
+    title.textContent = "";
+    title.appendChild(label);
+    title.appendChild(button);
+    sidebar.classList.add("has-toggle");
+    setOpen(false);
+
+    button.addEventListener("click", function () {
+      setOpen(!sidebar.classList.contains("is-open"));
+    });
+    list.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+  }
+
+  /* 6b. Home page day list and topic search, built from site-data.js */
   function initHomeDirectory() {
-    var grid = document.getElementById("day-cards-grid");
-    if (!grid || !window.SITE_DATA) return;
-
-    var data = window.SITE_DATA;
+    var list = document.getElementById("day-list");
     var searchInput = document.getElementById("topic-search");
-    var chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter-category]"));
     var statusEl = document.getElementById("search-status");
-    var matchesWrap = document.getElementById("topic-matches-wrap");
-    var matchesList = document.getElementById("topic-matches-list");
+    if (!list || !searchInput || !statusEl || !window.SITE_DATA) return;
 
-    // Update progress indicators from SITE_DATA
-    var completedCount = data.days.length;
-    var plannedCount = Math.max(data.totalPlannedDays || completedCount, completedCount);
-    var totalTopics = data.days.reduce(function (sum, d) {
-      return sum + d.topics.length;
-    }, 0);
+    var days = window.SITE_DATA.days;
 
-    var progressText = document.getElementById("progress-summary-text");
-    var progressFill = document.getElementById("progress-bar-fill");
-    var statDays = document.getElementById("stat-days");
-    var statTopics = document.getElementById("stat-topics");
-
-    if (progressText) {
-      progressText.textContent =
-        completedCount + " of " + plannedCount + " documented class days published";
+    function create(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text) el.textContent = text;
+      return el;
     }
-    if (progressFill) {
-      var pct = Math.round((completedCount / plannedCount) * 100);
-      progressFill.style.width = pct + "%";
-      progressFill.parentElement.setAttribute("aria-valuenow", String(pct));
-      var progressPill = document.getElementById("progress-pill");
-      if (progressPill) progressPill.textContent = pct + "%";
-    }
-    if (statDays) statDays.textContent = String(completedCount);
-    if (statTopics) statTopics.textContent = String(totalTopics);
 
-    var activeCategory = "all";
+    function createRow(day, query) {
+      var row = create("article", "day-row");
+      var number = create("span", "day-number", String(day.number));
+      number.setAttribute("aria-hidden", "true");
 
-    function createCard(day) {
-      var article = document.createElement("article");
-      article.className = "day-card";
+      var body = create("div");
+      var heading = create("h3");
+      var titleLink = create("a");
+      titleLink.href = day.path;
+      titleLink.appendChild(create("span", "sr-only", "Day " + day.number + ": "));
+      titleLink.appendChild(document.createTextNode(day.title));
+      heading.appendChild(titleLink);
 
-      var top = document.createElement("div");
-      top.className = "day-card-top";
+      var links = create("div", "day-links");
+      var open = create("a", "btn btn-outline btn-sm", "Read Day " + day.number);
+      open.href = day.path;
+      links.appendChild(open);
+      links.appendChild(create("span", "", day.labLabel));
 
-      var dayBadge = document.createElement("span");
-      dayBadge.className = "badge badge-navy";
-      dayBadge.textContent = "Day " + day.number;
+      body.appendChild(heading);
+      body.appendChild(create("p", "day-summary", day.summary));
+      body.appendChild(links);
 
-      var catBadge = document.createElement("span");
-      catBadge.className = "badge badge-blue";
-      catBadge.textContent = day.categoryLabel;
-
-      top.appendChild(dayBadge);
-      top.appendChild(catBadge);
-
-      var heading = document.createElement("h3");
-      heading.textContent = day.title;
-
-      var summary = document.createElement("p");
-      summary.textContent = day.summary;
-
-      var pillList = document.createElement("ul");
-      pillList.className = "pill-list";
-      pillList.setAttribute("aria-label", "Key topics for Day " + day.number);
-      day.tags.forEach(function (tag) {
-        var li = document.createElement("li");
-        li.textContent = tag;
-        pillList.appendChild(li);
+      var topics = create("ul", "topic-links");
+      topics.setAttribute("aria-label", "Topics in Day " + day.number);
+      day.topics.forEach(function (topic) {
+        var isMatch = query.length >= 2 && topic.label.toLowerCase().indexOf(query) !== -1;
+        var link = create("a", isMatch ? "is-match" : "", topic.label);
+        link.href = day.path + "#" + topic.anchor;
+        var item = create("li");
+        item.appendChild(link);
+        topics.appendChild(item);
       });
 
-      var footer = document.createElement("div");
-      footer.className = "day-card-footer";
+      row.appendChild(number);
+      row.appendChild(body);
+      row.appendChild(topics);
+      return row;
+    }
 
-      var leftWrap = document.createElement("div");
-      leftWrap.className = "card-notebook-links";
-
-      var labMeta = document.createElement("span");
-      labMeta.textContent = day.labLabel;
-      leftWrap.appendChild(labMeta);
-
-      if (day.pdfPath) {
-        var pdfLink = document.createElement("a");
-        pdfLink.className = "mini-pill-link";
-        pdfLink.href = day.pdfPath;
-        pdfLink.target = "_blank";
-        pdfLink.rel = "noopener";
-        pdfLink.textContent = "PDF";
-        pdfLink.setAttribute("aria-label", "Open Day " + day.number + " study notebook PDF");
-        leftWrap.appendChild(pdfLink);
-      }
-
-      if (day.docxPath) {
-        var docxLink = document.createElement("a");
-        docxLink.className = "mini-pill-link";
-        docxLink.href = day.docxPath;
-        docxLink.setAttribute("download", "");
-        docxLink.textContent = "DOCX";
-        docxLink.setAttribute("aria-label", "Download Day " + day.number + " editable Word notebook");
-        leftWrap.appendChild(docxLink);
-      }
-
-      var link = document.createElement("a");
-      link.className = "card-link";
-      link.href = day.path;
-      link.textContent = "Open Day " + day.number + " notes →";
-
-      footer.appendChild(leftWrap);
-      footer.appendChild(link);
-
-      article.appendChild(top);
-      article.appendChild(heading);
-      article.appendChild(summary);
-      article.appendChild(pillList);
-      article.appendChild(footer);
-
-      return article;
+    function matches(day, query) {
+      return ["day " + day.number, day.title, day.categoryLabel, day.summary]
+        .concat(day.tags, day.topics.map(function (topic) { return topic.label; }))
+        .join(" ")
+        .toLowerCase()
+        .indexOf(query) !== -1;
     }
 
     function render() {
-      var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
-      var filteredDays = data.days.filter(function (day) {
-        var catOk = activeCategory === "all" || day.category === activeCategory;
-        if (!catOk) return false;
-        if (!query) return true;
+      var typed = searchInput.value.trim();
+      var query = typed.toLowerCase();
+      var found = days.filter(function (day) { return matches(day, query); });
 
-        var haystack = [
-          "day " + day.number,
-          day.title,
-          day.categoryLabel,
-          day.summary,
-          day.tags.join(" "),
-          day.topics
-            .map(function (t) {
-              return t.label;
-            })
-            .join(" ")
-        ]
-          .join(" ")
-          .toLowerCase();
+      list.textContent = "";
+      found.forEach(function (day) { list.appendChild(createRow(day, query)); });
 
-        return haystack.indexOf(query) !== -1;
+      if (found.length === 0) {
+        list.appendChild(create("p", "no-results", "Nothing matches that yet. Try CIA, Caesar, XOR, nonce, AES or OpenSSL."));
+      }
+      statusEl.textContent = query
+        ? found.length + " of " + days.length + " days match “" + typed + "”"
+        : "";
+    }
+
+    searchInput.addEventListener("input", render);
+    render();
+  }
+
+  /* 6c. Home page cipher slide: the lower alphabet moves by the key */
+  function initCipherSlide() {
+    var slide = document.getElementById("cipher-slide");
+    if (!slide) return;
+
+    var input = document.getElementById("cipher-text");
+    var output = document.getElementById("cipher-output");
+    var keyEl = document.getElementById("cipher-key");
+    var key = 3;
+
+    function letter(index) {
+      return String.fromCharCode(65 + (index % 26));
+    }
+
+    function createRow(className, count) {
+      var row = document.createElement("div");
+      row.className = className;
+      for (var i = 0; i < count; i++) {
+        var cell = document.createElement("span");
+        cell.textContent = letter(i);
+        row.appendChild(cell);
+      }
+      return row;
+    }
+
+    var plainRow = createRow("cipher-row", 26);
+    var keyRow = createRow("cipher-row cipher-row-key", 52); // two alphabets, so it can slide past Z
+    var frame = document.createElement("div");
+    frame.className = "cipher-window";
+    frame.appendChild(keyRow);
+    slide.appendChild(plainRow);
+    slide.appendChild(frame);
+
+    function update() {
+      var used = {};
+      output.textContent = input.value.toUpperCase().replace(/[A-Z]/g, function (ch) {
+        var index = ch.charCodeAt(0) - 65;
+        used[index] = true;
+        return letter(index + key);
       });
-
-      grid.innerHTML = "";
-      if (filteredDays.length === 0) {
-        var empty = document.createElement("div");
-        empty.className = "callout callout-info";
-        empty.style.gridColumn = "1 / -1";
-        empty.textContent =
-          'No class days matched "' +
-          searchInput.value.trim() +
-          '". Try keywords like CIA, Caesar, XOR, nonce, AES, RSA, or OpenSSL.';
-        grid.appendChild(empty);
-      } else {
-        filteredDays.forEach(function (day) {
-          grid.appendChild(createCard(day));
-        });
-      }
-
-      if (statusEl) {
-        var summaryMsg =
-          "Showing " + filteredDays.length + " of " + data.days.length + " class days";
-        if (query) summaryMsg += ' matching "' + searchInput.value.trim() + '"';
-        statusEl.textContent = summaryMsg + ".";
-      }
-
-      // Direct topic jump links when user searches
-      if (matchesWrap && matchesList) {
-        matchesList.innerHTML = "";
-        if (query.length >= 2) {
-          var topicHits = [];
-          data.days.forEach(function (day) {
-            day.topics.forEach(function (t) {
-              if (t.label.toLowerCase().indexOf(query) !== -1) {
-                topicHits.push({
-                  dayNumber: day.number,
-                  href: day.path + "#" + t.anchor,
-                  label: t.label
-                });
-              }
-            });
-          });
-
-          if (topicHits.length > 0) {
-            matchesWrap.hidden = false;
-            topicHits.forEach(function (hit) {
-              var li = document.createElement("li");
-              var a = document.createElement("a");
-              a.href = hit.href;
-              a.textContent = "Day " + hit.dayNumber + ": " + hit.label;
-              li.appendChild(a);
-              matchesList.appendChild(li);
-            });
-          } else {
-            matchesWrap.hidden = true;
-          }
-        } else {
-          matchesWrap.hidden = true;
-        }
-      }
+      keyEl.textContent = String(key);
+      keyRow.style.transform = "translateX(" + (-100 * key) / 52 + "%)";
+      Array.prototype.forEach.call(plainRow.children, function (cell, i) {
+        cell.classList.toggle("is-used", Boolean(used[i]));
+      });
+      Array.prototype.forEach.call(keyRow.children, function (cell, i) {
+        cell.classList.toggle("is-used", i >= key && Boolean(used[i - key]));
+      });
     }
 
-    if (searchInput) {
-      searchInput.addEventListener("input", render);
-    }
-
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        activeCategory = chip.getAttribute("data-filter-category") || "all";
-        chips.forEach(function (c) {
-          c.setAttribute("aria-pressed", String(c === chip));
-        });
-        render();
+    input.addEventListener("input", update);
+    document.querySelectorAll("[data-cipher-step]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        key = (key + Number(button.getAttribute("data-cipher-step")) + 26) % 26;
+        update();
       });
     });
 
-    render();
+    // Start at A = A, then slide to the first key once the page has drawn.
+    slide.getBoundingClientRect();
+    window.requestAnimationFrame(update);
   }
 
   /* 7. Day 1 Interactive Scenario Match Checker */
@@ -730,7 +691,9 @@
     initAnswerToggles();
     initOsTabs();
     initTocHighlight();
+    initTocToggle();
     initHomeDirectory();
+    initCipherSlide();
     initDay1Check();
     initCaesarDemo();
     initXorDemo();
